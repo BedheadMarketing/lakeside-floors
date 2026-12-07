@@ -131,7 +131,8 @@ p{margin:0}
 <!-- ============ NAV ============ -->
 <style>
 .nav{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s,color .4s}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:78px}
+.nav-cta .btn{white-space:nowrap}
 .nav.solid{background:rgba(251,250,247,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav:not(.solid){color:#fff}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
@@ -144,7 +145,7 @@ p{margin:0}
 img.fail{opacity:0}
 @media(max-width:520px){.logo-pill img{height:32px}}
 .links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .25s}
+.links a{text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 11px;white-space:nowrap;border-radius:999px;transition:background .25s}
 .links a:hover{background:rgba(127,127,127,.15)}
 .links a.sale{color:#ff6b75}.nav.solid .links a.sale{color:var(--red)}
 .nav-cta{display:flex;gap:10px;align-items:center;margin-left:auto}
@@ -155,7 +156,7 @@ img.fail{opacity:0}
 .cart-btn.bump{animation:bump .5s var(--ease)}
 @keyframes bump{40%{transform:scale(1.18)}}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit}
-@media(max-width:1180px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav-cta .btn{display:none}}
+@media(max-width:1260px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav-cta .btn{display:none}}
 .mnav{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:80;padding:100px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease)}
 .mnav.open{transform:none}
 .mnav a{font-family:var(--serif);font-size:42px;text-decoration:none;padding:4px 0}
@@ -291,7 +292,7 @@ img.fail{opacity:0}
 </style>
 <section class="unfold" id="unfold" aria-label="Every room starts with the floor">
   <div class="unfold-stick">
-    <div class="unfold-img"><img src="img/unfold-room.jpg" alt="Bright living room with light wood floors" loading="lazy"></div>
+    <div class="unfold-img"><img src="img/unfold-room.jpg" alt="Bright living room with light wood floors" fetchpriority="high"></div>
     <div class="unfold-txt"><h2><span class="l1">Every room starts</span><span class="l2">from the ground up.</span></h2><p>Carpet, hardwood, luxury vinyl, tile, laminate and rugs, chosen with you and installed by crews we've trusted for two decades.</p></div>
   </div>
 </section>
@@ -507,7 +508,7 @@ img.fail{opacity:0}
 .sp-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;max-width:640px}
 .sp-list span{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)}
 .sp-line{position:absolute;top:0;bottom:0;left:var(--wx,100%);width:2px;background:#fff;z-index:3;opacity:var(--lo,0);box-shadow:0 0 30px rgba(255,255,255,.6)}
-.sp-line::after{content:"Residential  ⟷  Commercial";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:var(--ink);font-weight:800;font-size:12px;padding:9px 14px;border-radius:999px}
+.sp-line::after{content:"Residential  |  Commercial";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:var(--ink);font-weight:800;font-size:12px;padding:9px 14px;border-radius:999px}
 .sp-tabs{position:absolute;top:calc(78px + 22px);left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px)}
 .sp-tabs b{font-size:13px;padding:8px 16px;border-radius:999px;transition:.3s;white-space:nowrap}
 .sp-tabs b.on{background:#fff;color:var(--ink)}
@@ -517,7 +518,7 @@ img.fail{opacity:0}
   <div class="sp-stick">
     <div class="sp-tabs" aria-hidden="true"><b class="on" id="tabRes">Residential</b><b id="tabCom">Commercial</b></div>
     <div class="sp-panel sp-res">
-      <img src="img/split-residential.jpg" alt="Family playing together on a living room floor" loading="lazy">
+      <img src="img/split-residential.jpg" alt="Family playing together on a living room floor">
       <div class="sp-body">
         <div class="kicker">For your home</div>
         <h2>Homes, remodels &amp; new builds.</h2>
@@ -527,7 +528,7 @@ img.fail{opacity:0}
       </div>
     </div>
     <div class="sp-panel sp-com">
-      <img src="img/split-commercial.jpg" alt="Modern commercial lobby with polished floors" loading="lazy">
+      <img src="img/split-commercial.jpg" alt="Modern commercial lobby with polished floors">
       <div class="sp-body">
         <div class="kicker">For your business</div>
         <h2>Commercial floors built for traffic.</h2>
@@ -651,7 +652,7 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 <!-- ============ MANIFESTO: words light up as you scroll ============ -->
 <style>
 .mani{background:var(--paper);padding:clamp(80px,12vw,180px) 0}
-.mani p{font-family:var(--serif);font-size:clamp(34px,4.6vw,72px);line-height:1.12;max-width:20ch;letter-spacing:-.01em}
+.mani p{font-family:var(--serif);font-size:clamp(34px,4.4vw,70px);line-height:1.12;max-width:30ch;letter-spacing:-.01em}
 .mani p span{opacity:.14;transition:opacity .25s}
 .mani p span.on{opacity:1}
 .mani p span.em{font-style:italic;color:var(--oak)}
