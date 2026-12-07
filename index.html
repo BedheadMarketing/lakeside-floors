@@ -68,7 +68,9 @@ p{margin:0}
 .no-intro #intro{display:none}
 .intro-on body{overflow:hidden}
 .in-planks{position:absolute;inset:0;display:flex;flex-direction:column}
-#intro{background:#2b2119}
+#intro::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 24vh);background:radial-gradient(ellipse at 50% 30%,#3a2c20,#241a12 70%);transform:translateY(0);border-radius:0;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .42s,border-radius 1.05s cubic-bezier(.76,0,.24,1) .42s;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#intro.out::before{transform:translateY(-100%);border-radius:0 0 50% 50% / 0 0 24vh 24vh}
+#intro.out{pointer-events:none}
 .in-planks i{flex:1;display:block;position:relative;overflow:hidden;transition:transform .85s cubic-bezier(.7,0,.25,1)}
 .in-planks u{display:flex;height:100%;text-decoration:none;animation:inLayL .62s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--r) * 55ms)}
 .in-planks i:nth-child(even) u{animation-name:inLayR}
@@ -894,7 +896,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  else{
   [...intro.querySelectorAll('.in-planks i')].forEach((r,i)=>{r.style.transitionDelay=(i*55)+'ms'});
   let done=false;const end=()=>{if(done)return;done=true;intro.classList.add('out');
-   setTimeout(()=>root.classList.remove('intro-on'),350);setTimeout(()=>intro.remove(),1400)};
+   setTimeout(()=>root.classList.remove('intro-on'),350);setTimeout(()=>intro.remove(),1650)};
   setTimeout(end,3700);intro.addEventListener('click',end);
  }}
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;const pill=t.closest('.logo-pill');if(pill)pill.classList.add('fail');else t.classList.add('fail')},true);
