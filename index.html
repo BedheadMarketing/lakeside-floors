@@ -517,29 +517,6 @@ img.fail{opacity:0}
  </div>
 </section>
 
-<!-- ============ UNFOLD: image opens to full screen on scroll ============ -->
-<style>
-.unfold{position:relative;height:260vh;background:var(--paper)}
-.unfold-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.unfold-img{position:absolute;inset:0;clip-path:inset(var(--cy,24%) var(--cx,30%) var(--cy,24%) var(--cx,30%) round var(--cr,28px));will-change:clip-path}
-.unfold-img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--sc,1.25));will-change:transform}
-.unfold-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,22,.15),rgba(12,18,22,.55));opacity:var(--sh,0)}
-.unfold-txt{position:relative;z-index:2;text-align:center;padding:0 24px;pointer-events:none}
-.unfold-txt h2{font-size:clamp(44px,7vw,120px);color:var(--ink);transition:color .2s}
-.unfold-txt h2 span{display:block}
-.unfold-txt h2 .l1{transform:translateY(calc(var(--ty,0) * -1px))}
-.unfold-txt h2 .l2{transform:translateY(calc(var(--ty,0) * 1px))}
-.unfold-txt p{margin-top:18px;font-size:clamp(16px,1.4vw,20px);opacity:var(--po,0);color:#fff;max-width:46ch;margin-inline:auto}
-.unfold.lit .unfold-txt h2{color:#fff}
-@media (prefers-reduced-motion:reduce){.unfold{height:100vh}.unfold-img{clip-path:none}.unfold-img::after{opacity:1}.unfold .unfold-txt h2{color:#fff}.unfold-txt p{opacity:1}}
-</style>
-<section class="unfold" id="unfold" aria-label="Every room starts with the floor">
-  <div class="unfold-stick">
-    <div class="unfold-img"><img src="img/unfold-room.jpg" alt="Bright living room with light wood floors" fetchpriority="high"></div>
-    <div class="unfold-txt"><h2><span class="l1">Every room starts</span><span class="l2">from the ground up.</span></h2><p>Carpet, hardwood, luxury vinyl, tile, laminate and rugs, chosen with you and installed by crews we've trusted for two decades.</p></div>
-  </div>
-</section>
-
 <!-- ============ STORY (pinned horizontal scroll) ============ -->
 <style>
 .story{background:var(--sand);position:relative}
@@ -610,6 +587,29 @@ img.fail{opacity:0}
       </div>
       <div class="progress"><i id="prog"></i></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ UNFOLD: image opens to full screen on scroll ============ -->
+<style>
+.unfold{position:relative;height:260vh;background:var(--paper)}
+.unfold-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.unfold-img{position:absolute;inset:0;clip-path:inset(var(--cy,24%) var(--cx,30%) var(--cy,24%) var(--cx,30%) round var(--cr,28px));will-change:clip-path}
+.unfold-img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--sc,1.25));will-change:transform}
+.unfold-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,22,.15),rgba(12,18,22,.55));opacity:var(--sh,0)}
+.unfold-txt{position:relative;z-index:2;text-align:center;padding:0 24px;pointer-events:none}
+.unfold-txt h2{font-size:clamp(44px,7vw,120px);color:var(--ink);transition:color .2s}
+.unfold-txt h2 span{display:block}
+.unfold-txt h2 .l1{transform:translateY(calc(var(--ty,0) * -1px))}
+.unfold-txt h2 .l2{transform:translateY(calc(var(--ty,0) * 1px))}
+.unfold-txt p{margin-top:18px;font-size:clamp(16px,1.4vw,20px);opacity:var(--po,0);color:#fff;max-width:46ch;margin-inline:auto}
+.unfold.lit .unfold-txt h2{color:#fff}
+@media (prefers-reduced-motion:reduce){.unfold{height:100vh}.unfold-img{clip-path:none}.unfold-img::after{opacity:1}.unfold .unfold-txt h2{color:#fff}.unfold-txt p{opacity:1}}
+</style>
+<section class="unfold" id="unfold" aria-label="Every room starts with the floor">
+  <div class="unfold-stick">
+    <div class="unfold-img"><img src="img/unfold-room.jpg" alt="Bright living room with light wood floors" fetchpriority="high"></div>
+    <div class="unfold-txt"><h2><span class="l1">Every room starts</span><span class="l2">from the ground up.</span></h2><p>Carpet, hardwood, luxury vinyl, tile, laminate and rugs, chosen with you and installed by crews we've trusted for two decades.</p></div>
   </div>
 </section>
 
