@@ -1,6 +1,13 @@
 countertop-kitchen.jpg https://images.unsplash.com/photo-1682888813913-e13f18692019?auto=format&fit=crop&w=1600&q=82&fm=jpg
 hero-living-room.jpg https://images.unsplash.com/photo-1763827513396-5917fc6c84f3?auto=format&fit=crop&w=2400&q=82&fm=jpg
 hoyt-family-2022.jpg https://lakesidefloors.com/-/media/ftg/membersiteimages/8256/about/lakeside-floors-to-go-family-photo-2022.jpg
+ind-builders.jpg https://images.unsplash.com/photo-1656733911001-16912b79d2bf?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-education.jpg https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-government.jpg https://images.unsplash.com/photo-1762246433153-f928cc4e234a?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-healthcare.jpg https://images.unsplash.com/photo-1777269749032-d8d458ae594d?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-multifamily.jpg https://images.unsplash.com/photo-1738168246881-40f35f8aba0a?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-office.jpg https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=82&fm=jpg
+ind-retail.jpg https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?auto=format&fit=crop&w=1400&q=82&fm=jpg
 lifestyle-room.jpg https://lakesidefloors.com/-/media/impact/parallax/stock/room-scenes/lifestyle_449761111_1920x800.jpg
 local-new-home.jpg https://images.unsplash.com/photo-1714647211955-95c3104dc418?auto=format&fit=crop&w=1600&q=82&fm=jpg
 mat-carpet-bedroom.jpg https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1600&q=82&fm=jpg
@@ -22,8 +29,11 @@ prod-infinity-carpet.jpg https://images.unsplash.com/photo-1770065811597-a21852a
 prod-karndean.jpg https://images.unsplash.com/photo-1611072337226-1140ab367200?auto=format&fit=crop&w=800&q=82&fm=jpg
 prod-petdefense.jpg https://images.unsplash.com/photo-1760615303589-299e2a87c4fa?auto=format&fit=crop&w=800&q=82&fm=jpg
 prod-vicostone.jpg https://images.unsplash.com/photo-1551554781-c46200ea959d?auto=format&fit=crop&w=800&q=82&fm=jpg
+split-commercial.jpg https://images.unsplash.com/photo-1758448721149-aa0ce8e1b2c9?auto=format&fit=crop&w=2200&q=82&fm=jpg
+split-residential.jpg https://images.unsplash.com/photo-1758687126690-dac77ab1e196?auto=format&fit=crop&w=2200&q=82&fm=jpg
 storefront.jpg https://lakesidefloors.com/-/media/ftg/membersiteimages/8256/about/lakeside-floors-to-go-showroom-storefront-hero.jpg
 story-1997-framing.jpg https://images.unsplash.com/photo-1785585508606-36e0b82f4887?auto=format&fit=crop&w=1200&q=82&fm=jpg
 story-2000-planks.jpg https://images.unsplash.com/photo-1693722232769-74b150f0857a?auto=format&fit=crop&w=1200&q=82&fm=jpg
 story-installer.jpg https://images.unsplash.com/photo-1624574470112-46944be68409?auto=format&fit=crop&w=1200&q=82&fm=jpg
 story-samples.jpg https://images.unsplash.com/photo-1655457397686-4dd23e78a918?auto=format&fit=crop&w=1200&q=82&fm=jpg
+unfold-room.jpg https://images.unsplash.com/photo-1682184805271-11671b7ecf4c?auto=format&fit=crop&w=2400&q=82&fm=jpg
