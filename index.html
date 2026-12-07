@@ -845,37 +845,100 @@ img.fail{opacity:0}
   </div>
 </section>
 
-<!-- ============ VISUALIZER ============ -->
+<!-- ============ ROOM VISUALIZER STRIP ============ -->
 <style>
-.viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center}
-.cmp{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);user-select:none;touch-action:pan-y;cursor:ew-resize}
-.cmp .layer{position:absolute;inset:0;background:url("img/lifestyle-room.jpg") center/cover}
-.cmp .after{filter:sepia(.35) saturate(.7) brightness(1.18) hue-rotate(-8deg);clip-path:inset(0 0 0 var(--x,50%))}
-.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
-.cmp .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow)}
-.cmp .lab{position:absolute;top:16px;background:rgba(18,26,31,.75);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
-.swatches{display:flex;gap:10px;margin:22px 0 28px}
-.sw{width:54px;height:54px;border-radius:14px;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
-.sw[aria-pressed=true]{border-color:var(--ink)}
-@media(max-width:900px){.viz{grid-template-columns:1fr}}
+.rv{background:linear-gradient(180deg,var(--paper),#efe7dc);overflow:hidden}
+.rv-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(30px,5vw,80px);align-items:center}
+.rv-steps{display:grid;gap:14px;margin:28px 0 30px}
+.rv-step{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.rv-step i{width:46px;height:46px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;box-shadow:0 10px 20px -10px rgba(18,26,31,.6)}
+.rv-step i svg{width:22px;height:22px}
+.rv-step b{display:block;font-size:16px}
+.rv-step span{color:#5a666d;font-size:14.5px}
+.rv-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rv-note{font-size:13px;color:#6b767c;margin-top:14px}
+/* device */
+.rv-stage{position:relative;padding:4% 3% 8%}
+.rv-dev{position:relative;border-radius:30px;background:#0f1418;padding:14px;box-shadow:0 60px 100px -40px rgba(18,26,31,.6),inset 0 0 0 2px #2a3238;transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);transition:transform .8s var(--ease)}
+.rv-stage:hover .rv-dev{transform:perspective(1600px) rotateY(-2deg) rotateX(1deg)}
+.rv-scr{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#222}
+.rv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-scr .base{filter:var(--f0,none);transition:filter .01s}
+.rv-scr .fl{position:absolute;inset:0;clip-path:polygon(0 60%,var(--rv,0%) 60%,var(--rv,0%) 100%,0 100%)}
+.rv-scr .fl img{filter:var(--f1,none)}
+.rv-scr .fl0{clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%)}
+.rv-scr .fl0 img{filter:var(--f0,none)}
+.rv-scan{position:absolute;top:58%;bottom:0;left:var(--rv,0%);width:3px;background:linear-gradient(180deg,#7fe3ff,#38bdf8);box-shadow:0 0 18px 4px rgba(56,189,248,.65);opacity:var(--so,0);transform:translateX(-1px)}
+.rv-mesh{position:absolute;left:-20%;right:-20%;bottom:-6%;height:46%;background:repeating-linear-gradient(90deg,rgba(127,227,255,.55) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(127,227,255,.55) 0 1px,transparent 1px 46px);transform:perspective(500px) rotateX(58deg);transform-origin:bottom;opacity:var(--mo,0);transition:opacity .6s;mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.rv-ui{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(15,20,24,.72);backdrop-filter:blur(10px);border-radius:14px;padding:8px}
+.rv-ui small{color:#fff;font-size:11px;font-weight:700;margin:0 6px 0 4px;white-space:nowrap}
+.rv-sw{width:40px;height:40px;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:none;transition:transform .25s,border-color .25s}
+.rv-sw[aria-pressed=true]{border-color:#fff;transform:translateY(-3px)}
+.rv-ui .nm{margin-left:auto;color:#fff;font-size:12px;font-weight:700;padding-right:6px;white-space:nowrap}
+.rv-top{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.rv-top span{font-size:11px;font-weight:800;color:#fff;background:rgba(15,20,24,.6);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px}
+.rv-top span.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-right:6px;animation:spPulse 1.6s infinite}
+.rv-chip{position:absolute;z-index:2;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 24px 40px -18px rgba(18,26,31,.45);display:flex;gap:10px;align-items:center;font-size:13px;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 12px));transition:opacity .5s,transform .6s var(--ease)}
+.rv-chip b{display:block;font-size:13.5px}
+.rv-chip small{color:#66727a;font-size:12px}
+.rv-chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900}
+.rv-c1{left:-2%;top:16%}.rv-c1 .ic{background:#dcfce7;color:#16a34a}
+.rv-c2{right:-3%;top:40%}.rv-c2 .ic{background:#e0f2fe;color:#0284c7}
+.rv-phone{position:absolute;right:2%;bottom:-2%;width:22%;aspect-ratio:9/18;border-radius:22px;background:#0f1418;padding:7px;box-shadow:0 30px 50px -20px rgba(18,26,31,.6);transform:rotate(6deg)}
+.rv-phone div{width:100%;height:100%;border-radius:16px;overflow:hidden;position:relative;background:#fff;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:700;color:var(--ink);padding:8px}
+.rv-phone .cam{position:absolute;inset:0;background:url("img/mat-hardwood-living.jpg") center/cover}
+.rv-phone .cam::after{content:"";position:absolute;inset:18% 14%;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.rv-phone .shut{position:absolute;bottom:8%;left:50%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.5);background-clip:content-box;padding:2px;transform:translateX(-50%)}
+@media(max-width:900px){.rv-grid{grid-template-columns:1fr}.rv-dev{transform:none}.rv-c2{right:0}.rv-phone{display:none}}
+/* popup */
+.rvp{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:clamp(0px,3vw,40px);background:rgba(12,18,22,.6);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.rvp.open{opacity:1;visibility:visible;transition:opacity .4s}
+.rvp-box{width:min(1180px,100%);height:min(860px,100%);background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .55s var(--ease)}
+.rvp.open .rvp-box{transform:none}
+.rvp-head{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--line)}
+.rvp-head img{height:30px;width:auto}
+.rvp-head b{font-family:var(--serif);font-weight:400;font-size:22px}
+.rvp-head small{color:#66727a;font-size:13px}
+.rvp-head .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px}
+.rvp-body{flex:1;position:relative;background:#f5f3ef}
+.rvp-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rvp-load{position:absolute;inset:0;display:grid;place-items:center;color:#66727a;font-weight:700;font-size:14px}
+.rvp-load i{display:block;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:spSpin .9s linear infinite}
+@media(max-width:700px){.rvp{padding:0}.rvp-box{border-radius:0;height:100%}}
 </style>
-<section class="band" id="visualize">
-  <div class="wrap viz">
+<section class="band rv" id="visualize">
+  <div class="wrap rv-grid">
     <div class="reveal">
-      <div class="kicker">See it in your home</div>
-      <h2>Try a floor before it's in your house.</h2>
-      <p class="lede" style="margin-top:18px">Upload a photo of your room and swap in real products with our Room Visualizer. Drag the slider to preview a lighter finish on this room.</p>
-      <div class="swatches" id="sws" aria-label="Finish preview">
-        <button class="sw" aria-pressed="true" aria-label="Washed oak" style="background:#d9c3a1" data-f="sepia(.35) saturate(.7) brightness(1.18) hue-rotate(-8deg)"></button>
-        <button class="sw" aria-pressed="false" aria-label="Espresso" style="background:#4a3324" data-f="brightness(.72) contrast(1.15) saturate(1.1)"></button>
-        <button class="sw" aria-pressed="false" aria-label="Driftwood gray" style="background:#a7a39b" data-f="grayscale(.75) brightness(1.08)"></button>
-        <button class="sw" aria-pressed="false" aria-label="Honey" style="background:#c98b47" data-f="sepia(.5) saturate(1.4) brightness(1.04)"></button>
+      <div class="kicker">Room Visualizer</div>
+      <h2>See any floor in your room before it's in your room.</h2>
+      <p class="lede" style="margin-top:18px">Snap a photo of your space and our Room Visualizer finds the floor, matches the angle and lighting, and lets you try hundreds of floors in seconds. Free, right from your phone or computer.</p>
+      <div class="rv-steps">
+        <div class="rv-step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><div><b>Snap or upload a photo</b><span>Use your phone's camera or drag in a picture. No photo handy? Try a demo room.</span></div></div>
+        <div class="rv-step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></i><div><b>Pick a floor</b><span>Browse carpet, hardwood, vinyl, tile and laminate from our catalog.</span></div></div>
+        <div class="rv-step"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></i><div><b>See it instantly</b><span>Swap floors, compare looks and save favorites to bring into the showroom.</span></div></div>
       </div>
-      <a class="btn btn-ink" href="https://lakesidefloors.com/" target="_top">Open Room Visualizer</a>
+      <div class="rv-cta"><button class="btn btn-red" type="button" data-roomvo>Launch the Room Visualizer</button><button class="btn btn-line" type="button" data-roomvo>Try a demo room</button></div>
+      <p class="rv-note">Free to use · Works on phone, tablet and desktop · Powered by Roomvo</p>
     </div>
-    <div class="cmp reveal" id="cmp" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-      <div class="layer"></div><div class="layer after" id="cmpAfter"></div>
-      <div class="handle"></div><span class="lab" style="left:16px">Current</span><span class="lab" style="right:16px">New finish</span>
+    <div class="rv-stage reveal" id="rvStage">
+      <div class="rv-dev">
+        <div class="rv-scr" id="rvScr">
+          <img class="base" src="img/lifestyle-room.jpg" alt="Room Visualizer showing a living room with a new floor applied" loading="lazy">
+          <div class="fl fl0"><img src="img/lifestyle-room.jpg" alt=""></div>
+          <div class="fl"><img src="img/lifestyle-room.jpg" alt=""></div>
+          <div class="rv-mesh"></div><div class="rv-scan"></div>
+          <div class="rv-top"><span class="live">Live preview</span><span id="rvState">Detecting floor…</span></div>
+          <div class="rv-ui" role="group" aria-label="Try a finish"><small>Finish</small>
+            <button class="rv-sw" type="button" aria-pressed="false" aria-label="Washed oak" style="background:#d9c3a1" data-f="sepia(.35) saturate(.6) brightness(1.35)" data-n="Washed oak"></button>
+            <button class="rv-sw" type="button" aria-pressed="false" aria-label="Espresso" style="background:#3f2a1d" data-f="brightness(.55) contrast(1.2) saturate(1.1)" data-n="Espresso"></button>
+            <button class="rv-sw" type="button" aria-pressed="false" aria-label="Driftwood gray" style="background:#a7a39b" data-f="grayscale(.85) brightness(1.15)" data-n="Driftwood gray"></button>
+            <button class="rv-sw" type="button" aria-pressed="false" aria-label="Honey" style="background:#c98b47" data-f="sepia(.6) saturate(1.6) brightness(1.05)" data-n="Honey"></button>
+            <span class="nm" id="rvName">Original floor</span></div>
+        </div>
+      </div>
+      <div class="rv-chip rv-c1" style="--co:var(--c1,0)"><span class="ic">✓</span><div><b>Floor detected</b><small>Angle &amp; lighting matched</small></div></div>
+      <div class="rv-chip rv-c2" style="--co:var(--c2,0)"><span class="ic">⟳</span><div><b id="rvChipN">Swapping finish</b><small>In seconds, no installers</small></div></div>
+      <div class="rv-phone" aria-hidden="true"><div><span class="cam"></span><span class="shut"></span></div></div>
     </div>
   </div>
 </section>
@@ -1090,6 +1153,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </footer>
 
+<!-- ============ ROOMVO POPUP ============ -->
+<div class="rvp" id="rvPop" role="dialog" aria-modal="true" aria-label="Room Visualizer" aria-hidden="true">
+  <div class="rvp-box">
+    <div class="rvp-head"><img src="img/logo-mark.png" alt=""><div><b>Room Visualizer</b><br><small>Upload a photo or pick a demo room to try our floors</small></div><button class="x" type="button" aria-label="Close Room Visualizer">✕</button></div>
+    <div class="rvp-body" id="rvBody"><div class="rvp-load"><div><i></i>Loading the visualizer…</div></div></div>
+  </div>
+</div>
+
 <!-- ============ CART + CHECKOUT ============ -->
 <style>
 .scrim{position:fixed;inset:0;background:rgba(12,18,22,.5);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -1230,7 +1301,7 @@ const shop=`<section class="mp" id="mp-shop" data-k="shop"><div class="wrap mgri
  <div class="mprev st" style="--k:2" id="mPrev">${MATS.map((m,i)=>`<img src="${m.img}" alt="${m.name}" data-pv-img="${m.id}" class="${i?'':'on'}">`).join('')}<div class="cap"><h4 id="mPvT">${MATS[0].name}</h4><p id="mPvD">${MATS[0].desc}</p><div class="row"><a class="btn" style="background:#fff;color:var(--ink)" href="#shop" id="mPvGo">Shop ${MATS[0].name.toLowerCase()}</a><button class="btn btn-ghost" type="button" id="mPvS" data-sample="${MATS[0].name}">Free sample</button></div></div></div>
  <div><p class="mh st" style="--k:3">Shop by need</p><div class="mneed">${NEEDS.map(([t,id],i)=>`<a class="st" style="--k:${i+4}" href="#shop" data-pv="${id}" data-go="${id}">${t}<span>→</span></a>`).join('')}</div>
   <p class="mh st" style="--k:8">Brands we carry</p><div class="mchips st" style="--k:9">${['Karndean','COREtec','Shaw','Mohawk','Hallmark','Mullican','Daltile','Marazzi'].map(b=>`<span>${b}</span>`).join('')}</div>
-  <a class="mviz st" style="--k:10" href="#visualize"><img src="img/lifestyle-room.jpg" alt=""><span><b>See it in your room</b><small>Try floors with the Room Visualizer</small></span></a></div>
+  <a class="mviz st" style="--k:10" href="#visualize" data-roomvo><img src="img/lifestyle-room.jpg" alt=""><span><b>See it in your room</b><small>Try floors with the Room Visualizer</small></span></a></div>
 </div></section>`;
 const sale=`<section class="mp" id="mp-sale" data-k="sale"><div class="wrap mgrid m-sale">
  <a class="mcard red st" style="--k:0" href="#offers"><img src="img/offer-dog-floor.jpg" alt=""><span class="tg">Home for the Holidays Sale</span><h4>Save on Karndean luxury vinyl.</h4><div class="mcd"><div><b id="mcD">00</b><small>DAYS</small></div><div><b id="mcH">00</b><small>HRS</small></div><div><b id="mcM">00</b><small>MIN</small></div></div><span class="go">Shop the sale <span>→</span></span></a>
@@ -1360,15 +1431,27 @@ const rail=$('#rail');const by=d=>rail.scrollBy({left:d*(rail.querySelector('.pr
 $('#prev').onclick=()=>by(-1);$('#next').onclick=()=>by(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='ArrowLeft')by(-1)});
 
-/* ---------- COMPARE SLIDER ---------- */
-const cmp=$('#cmp');const setX=p=>{p=Math.max(0,Math.min(100,p));cmp.style.setProperty('--x',p+'%');cmp.setAttribute('aria-valuenow',Math.round(p))};
-let drag=false;const fromEv=e=>{const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
-cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);fromEv(e)});
-cmp.addEventListener('pointermove',e=>drag&&fromEv(e));cmp.addEventListener('pointerup',()=>drag=false);
-cmp.addEventListener('keydown',e=>{const v=+cmp.getAttribute('aria-valuenow');if(e.key==='ArrowLeft')setX(v-5);if(e.key==='ArrowRight')setX(v+5)});
-$$('#sws .sw').forEach(b=>b.onclick=()=>{$$('#sws .sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#cmpAfter').style.filter=b.dataset.f});
-/* auto-sweep once when visible */
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();let t0=null;const a=t=>{t0??=t;const k=(t-t0)/2200;setX(50+Math.sin(k*Math.PI*2)*28*(1-k));if(k<1)requestAnimationFrame(a);else setX(50)};requestAnimationFrame(a)}),{threshold:.5}).observe(cmp);
+/* ---------- ROOM VISUALIZER DEMO ---------- */
+{const st=$('#rvStage'),scr=$('#rvScr'),sws=$$('.rv-sw'),still2=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=-1,busy=false,timer=null,started=false;
+ const set=(k,v)=>scr.style.setProperty(k,v),setS=(k,v)=>st.style.setProperty(k,v);
+ const apply=n=>{if(busy)return;busy=true;const b=sws[n];sws.forEach(x=>x.setAttribute('aria-pressed',x===b));set('--f1',b.dataset.f);$('#rvChipN').textContent='Trying '+b.dataset.n;setS('--c2',1);$('#rvState').textContent='Applying '+b.dataset.n+'…';
+  set('--so',1);let t0=null;const D=still2?1:1500;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set('--rv',(e*100).toFixed(2)+'%');
+   if(k<1)requestAnimationFrame(step);else{set('--f0',b.dataset.f);set('--rv','0%');set('--so',0);$('#rvName').textContent=b.dataset.n;$('#rvState').textContent='Floor detected';cur=n;busy=false}};requestAnimationFrame(step)};
+ const cycle=()=>{clearTimeout(timer);if(!still2)timer=setTimeout(()=>{apply((cur+1)%sws.length);cycle()},3600)};
+ sws.forEach((b,n)=>b.addEventListener('click',()=>{apply(n);cycle()}));
+ new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;set('--mo',1);
+   setTimeout(()=>{set('--mo',0);setS('--c1',1);$('#rvState').textContent='Floor detected';apply(0);cycle()},still2?0:1300)}else if(!e.isIntersecting){clearTimeout(timer)}else if(started){cycle()}}),{threshold:.35}).observe(st);}
+
+/* ---------- ROOMVO POPUP ---------- */
+{const pop=document.getElementById('rvPop'),body=document.getElementById('rvBody');let loaded=false,lastFocus=null;
+ const url='https://www.roomvo.com/my/lakesidefloors/?locale=en-us&iframe_id=lfRoomvo&domain=www.lakesidefloors.com&version=1';
+ const open=()=>{lastFocus=document.activeElement;if(!loaded){const f=document.createElement('iframe');f.id='lfRoomvo';f.title='Lakeside Room Visualizer';f.allow='camera; fullscreen; clipboard-write';f.src=url;f.addEventListener('load',()=>body.querySelector('.rvp-load')?.remove());body.append(f);loaded=true}
+  pop.classList.add('open');pop.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(()=>pop.querySelector('.x').focus(),50)};
+ const close=()=>{pop.classList.remove('open');pop.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus?.focus?.()};
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-roomvo]');if(t){e.preventDefault();open()}});
+ pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('.x'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('open'))close()});
+ addEventListener('message',e=>{if(/roomvo\.com$/.test(new URL(e.origin).hostname)&&typeof e.data==='string'&&/close/i.test(e.data))close()});}
 
 /* ---------- ESTIMATOR ---------- */
 const calc=()=>{const m=MATS.find(x=>x.id===$('#eMat').value),sf=+$('#eSf').value,term=+$('#eTerm').value;
