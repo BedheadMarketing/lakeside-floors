@@ -317,7 +317,8 @@ img.fail{opacity:0}
 .mlinks{display:grid;gap:6px;margin-bottom:16px}
 .mlinks a{display:flex;justify-content:space-between;padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:.3s var(--ease)}
 .mlinks a:hover{border-color:var(--ink);transform:translateX(4px)}
-.mhours{background:var(--ink);color:#fff;border-radius:16px;padding:16px;font-size:13.5px}
+.mhours{background:var(--ink);color:#fff;border-radius:16px;padding:16px;font-size:13.5px;overflow:hidden}
+.mhours .mh-img{display:block;width:calc(100% + 32px);max-width:none;height:96px;margin:-16px -16px 14px;object-fit:cover;object-position:45% 55%}
 .mhours b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:6px}
 .mhours div{display:flex;justify-content:space-between;opacity:.85;padding:2px 0}
 @media(max-width:1260px){.mega,.mega-scrim{display:none}}
@@ -1246,7 +1247,7 @@ const about=`<section class="mp" id="mp-about" data-k="about"><div class="wrap m
  <a class="mfam st" style="--k:0" href="#story"><img src="img/hoyt-family-2022.jpg" alt="The Hoyt family"><span class="lbl"><b>Meet the Hoyts</b>Family-owned in Huffman since 2000.</span></a>
  <div><p class="mh st" style="--k:1">Our story</p><div class="mtl">${[['1997','A builder walks away','Kenny and Colleen help their neighbors'],['2000','Lakeside Floors opens','A shared space, a big promise'],['2019','The new showroom','Just over the bridge on FM 1960'],['Today','Still family','Floors, countertops and remodels']].map((t,i)=>`<a class="st" style="--k:${i+2}" href="#story"><b>${t[0]}</b><span>${t[1]}</span><small>${t[2]}</small></a>`).join('')}</div></div>
  <div><p class="mh st" style="--k:2">More about us</p><div class="mlinks">${[['Customer reviews','#reviews'],['Why shop local','#unfold'],['Countertops & remodels','#visit'],['Get directions','#visit']].map((l,i)=>`<a class="st" style="--k:${i+3}" href="${l[1]}">${l[0]}<span>→</span></a>`).join('')}</div>
-  <div class="mhours st" style="--k:7"><img src="img/storefront.jpg" alt="Lakeside Floors showroom" style="width:calc(100% + 32px);margin:-16px -16px 12px;height:86px;object-fit:cover;object-position:45% 55%;border-radius:16px 16px 0 0;display:block"><b>Showroom hours</b><div><span>Monday</span><span>10am – 4pm</span></div><div><span>Tue – Fri</span><span>10am – 5pm</span></div><div><span>Saturday</span><span>By appointment</span></div><div style="margin-top:8px;opacity:1"><span>12118 FM 1960 E, Huffman</span></div></div></div>
+  <div class="mhours st" style="--k:7"><img class="mh-img" src="img/storefront.jpg" alt="Lakeside Floors showroom"><b>Showroom hours</b><div><span>Monday</span><span>10am – 4pm</span></div><div><span>Tue – Fri</span><span>10am – 5pm</span></div><div><span>Saturday</span><span>By appointment</span></div><div style="margin-top:8px;opacity:1"><span>12118 FM 1960 E, Huffman</span></div></div></div>
 </div></section>`;
 MI.innerHTML=shop+sale+com+about;
 
