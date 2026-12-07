@@ -1360,7 +1360,7 @@ $('#mats').innerHTML=MATS.map(m=>`<article class="mat reveal ${m.tx}" data-mat="
  {img:'img/off-measure.jpg',t:'Free Measure & Install',d:'We measure every room at your place for free, then our hand-picked crews install it right.',tags:['Free estimate','Trusted crews'],b:'<button class="btn" style="background:#fff;color:var(--ink)" type="button" data-book>Book a free measure</button>'},
  {img:'img/off-financing.jpg',t:'Flexible Financing',d:'Payment plans to fit most budgets, with decisions in seconds. See store for details.',tags:['Fast decisions','Apply 24/7'],b:'<a class="btn" style="background:#fff;color:var(--ink)" href="#estimate">Estimate my payment</a>'}
 ].map(x=>`<article class="mat svc reveal"><img class="tex" src="${x.img}" alt="${x.t}" loading="lazy"><span class="svc-tag">Service</span><h3>${x.t}</h3><p>${x.d}</p><div class="mat-tags">${x.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="mat-act">${x.b}<a class="btn btn-ghost" href="#visit">Visit the showroom</a></div></article>`).join('');
-$('#rail').innerHTML=PRODUCTS.map(p=>`<article class="prod"><div class="prod-img ${p.tx}"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="prod-badge ${p.ex?'ex':''}">${p.badge}</span>`:''}</div><div class="prod-b"><small>${p.brand}</small><h4>${p.name}</h4><p>${p.desc}</p><div class="price"><b>${money2(p.price)}</b><span>/ ${p.unit||'sq ft'}</span>${p.was?`<s>${money2(p.was)}</s>`:''}</div><div class="prod-act"><button data-sample="${p.name}">Free sample</button><button class="pri" data-add="${p.id}">Add to project</button></div></div></article>`).join('');
+$('#rail').innerHTML=[...PRODUCTS,...PRODUCTS,...PRODUCTS].map((p,ix)=>`<article class="prod"${ix<PRODUCTS.length||ix>=PRODUCTS.length*2?' aria-hidden="true"':''}><div class="prod-img ${p.tx}"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="prod-badge ${p.ex?'ex':''}">${p.badge}</span>`:''}</div><div class="prod-b"><small>${p.brand}</small><h4>${p.name}</h4><p>${p.desc}</p><div class="price"><b>${money2(p.price)}</b><span>/ ${p.unit||'sq ft'}</span>${p.was?`<s>${money2(p.was)}</s>`:''}</div><div class="prod-act"><button data-sample="${p.name}">Free sample</button><button class="pri" data-add="${p.id}">Add to project</button></div></div></article>`).join('');
 const rc=r=>`<figure class="rcard" style="margin:0"><div class="stars" aria-label="Five stars">★★★★★</div><q>${r[0]}</q><cite>— ${r[1]}</cite></figure>`;
 $('#rr1').innerHTML=[...REVIEWS.slice(0,3),...REVIEWS.slice(0,3),...REVIEWS.slice(0,3),...REVIEWS.slice(0,3)].map(rc).join('');
 $('#rr2').innerHTML=[...REVIEWS.slice(3),...REVIEWS.slice(3),...REVIEWS.slice(3),...REVIEWS.slice(3)].map(rc).join('');
@@ -1516,10 +1516,23 @@ $$('#fRoom .chip').forEach(b=>b.onclick=()=>{$$('#fRoom .chip').forEach(x=>x.set
 $$('#fLife .chip').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?fState.life.add(b.dataset.v):fState.life.delete(b.dataset.v);finder()});
 finder();
 
-/* ---------- PRODUCT RAIL ---------- */
-const rail=$('#rail');const by=d=>rail.scrollBy({left:d*(rail.querySelector('.prod').offsetWidth+20),behavior:'smooth'});
-$('#prev').onclick=()=>by(-1);$('#next').onclick=()=>by(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='ArrowLeft')by(-1)});
+/* ---------- PRODUCT RAIL: infinite loop ---------- */
+const rail=$('#rail');
+{const N=PRODUCTS.length,cards=()=>rail.children,setW=()=>cards()[N].offsetLeft-cards()[0].offsetLeft,step=()=>cards()[1].offsetLeft-cards()[0].offsetLeft;
+ const jump=dx=>{rail.style.scrollSnapType='none';rail.scrollLeft+=dx;void rail.offsetWidth;rail.style.scrollSnapType=''};
+ const home=()=>jump(setW()-rail.scrollLeft);
+ const wrap=()=>{const w=setW();if(rail.scrollLeft<w*.5)jump(w);else if(rail.scrollLeft>w*1.5)jump(-w)};
+ let st;rail.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(wrap,140)},{passive:true});
+ const by=d=>{wrap();rail.scrollBy({left:d*step(),behavior:'smooth'})};
+ $('#prev').onclick=()=>by(-1);$('#next').onclick=()=>by(1);
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='ArrowLeft')by(-1)});
+ addEventListener('load',home);requestAnimationFrame(home);addEventListener('resize',home);
+ /* gentle auto-advance; pauses on hover, focus, touch, or when off screen */
+ let hold=false,vis=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ['pointerenter','focusin','touchstart'].forEach(ev=>rail.addEventListener(ev,()=>hold=true,{passive:true}));
+ ['pointerleave','focusout'].forEach(ev=>rail.addEventListener(ev,()=>hold=false));
+ new IntersectionObserver(es=>vis=es[0].isIntersecting,{threshold:.3}).observe(rail);
+ if(!rm)setInterval(()=>{if(vis&&!hold&&!document.hidden)by(1)},3200);}
 
 /* ---------- ROOM VISUALIZER DEMO ---------- */
 {const st=$('#rvStage'),scr=$('#rvScr'),sws=$$('.rv-sw'),still2=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=-1,busy=false,timer=null,started=false;
