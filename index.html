@@ -1938,11 +1938,11 @@ addEventListener('load',()=>{sizePin();onScroll()});sizePin();onScroll();
 {const L=document.getElementById('fqList');if(L){const items=[...L.querySelectorAll('.fq-item')],chips=[...document.querySelectorAll('.fq-chip')],inp=document.getElementById('fqSearch'),empty=document.getElementById('fqEmpty');let cat='all';
  items.forEach(d=>{d._q=d.querySelector('.fq-q');d._qt=d._q.textContent;d._p=d.querySelector('.fq-a p');d._ph=d._p.innerHTML;d._t=(d._qt+' '+d._p.textContent).toLowerCase()});
  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- const run=()=>{const q=inp.value.trim().toLowerCase();let n=0;const re=q?new RegExp('('+esc(q)+')','gi'):null;
-  items.forEach(d=>{const ok=(cat==='all'||d.dataset.c===cat)&&(!q||d._t.includes(q));d.classList.toggle('hide',!ok);if(ok)n++;
+ const run=()=>{const q=inp.value.trim().toLowerCase();let n=0;const re=q?new RegExp('\\b('+esc(q)+')','gi'):null,hit=t=>{re.lastIndex=0;return re.test(t)};
+  items.forEach(d=>{const ok=(cat==='all'||d.dataset.c===cat)&&(!q||hit(d._t));d.classList.toggle('hide',!ok);if(ok)n++;
    d._q.innerHTML=re?d._qt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re,'<mark>$1</mark>'):d._qt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
    d._p.innerHTML=re?d._ph.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag||txt.replace(re,'<mark>$1</mark>')):d._ph;
-   if(q&&ok&&d._t.includes(q))d.open=true});
+   if(q&&ok)d.open=true});
   empty.classList.toggle('on',n===0)};
  chips.forEach(c=>c.addEventListener('click',()=>{cat=c.dataset.c;chips.forEach(x=>x.classList.toggle('on',x===c));run()}));
  inp.addEventListener('input',run)}}
