@@ -271,39 +271,43 @@ img.fail{opacity:0}
 <!-- ============ STORY (pinned horizontal scroll) ============ -->
 <style>
 .story{background:var(--sand);position:relative}
-.story-intro{padding:clamp(70px,9vw,120px) 0 40px}
+.story-intro{flex:none;padding:calc(78px + clamp(14px,3vh,36px)) 0 clamp(16px,3vh,34px)}
+.story-intro h2{font-size:clamp(34px,3.7vw,58px)}
+.story-intro .lede{font-size:clamp(15px,1.2vw,18px)}
 .story-intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
 .pin{position:relative}
-.pin-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.pin-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.pin-sticky .track{margin:auto 0}
 .track{display:flex;gap:28px;padding:0 clamp(18px,4vw,48px);will-change:transform}
-.ch{flex:none;width:min(78vw,820px);height:min(68vh,560px);border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.05fr 1fr;background:#fff;box-shadow:var(--shadow)}
+.ch{flex:none;width:min(78vw,820px);height:clamp(360px,calc(100vh - 340px),540px);border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.05fr 1fr;background:#fff;box-shadow:var(--shadow)}
 .ch-img{position:relative;overflow:hidden;background:linear-gradient(135deg,#b88a5a,#7d5a3a)}
 .ch-img>div,.ch-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ch-body{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between}
-.ch-yr{font-family:var(--serif);font-size:clamp(64px,7vw,104px);line-height:.85;color:var(--oak)}
+.ch-body{overflow:hidden}
+.ch-yr{font-family:var(--serif);font-size:clamp(52px,min(6vw,9vh),96px);line-height:.85;color:var(--oak)}
 .ch-body h3{margin:14px 0 12px}
 .ch-body p{color:#4a565d;font-size:16px}
 .ch-body blockquote{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--lake)}
-.progress{height:3px;background:rgba(18,26,31,.1);margin:34px clamp(18px,4vw,48px) 0;border-radius:3px;overflow:hidden}
+.progress{flex:none;margin-bottom:clamp(20px,4vh,44px)!important;height:3px;background:rgba(18,26,31,.1);margin:34px clamp(18px,4vw,48px) 0;border-radius:3px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:var(--oak)}
 .ch-art{display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:30px;text-align:center;padding:30px}
 @media(max-width:820px){
   .story-intro .wrap{grid-template-columns:1fr}
-  .pin{height:auto!important}.pin-sticky{position:static;height:auto;padding-bottom:60px}
+  .pin{height:auto!important}.pin-sticky{position:static;height:auto;padding-bottom:60px}.story-intro{padding:60px 0 30px}
   .track{flex-direction:column;transform:none!important}
   .ch{width:100%;height:auto;grid-template-columns:1fr}.ch-img{height:240px}
   .progress{display:none}
 }
 </style>
 <section class="story" id="story">
-  <div class="story-intro">
-    <div class="wrap">
-      <div class="reveal"><div class="kicker">Our story</div><h2>It started with neighbors who needed a hand.</h2></div>
-      <p class="lede reveal">Lakeside wasn't planned in a boardroom. It grew out of a Huffman street, a builder who walked away, and a family that stepped in. Here's how we got from a garage to the showroom on FM 1960.</p>
-    </div>
-  </div>
   <div class="pin" id="pin">
     <div class="pin-sticky">
+      <div class="story-intro">
+        <div class="wrap">
+          <div><div class="kicker">Our story</div><h2>It started with neighbors who needed a hand.</h2></div>
+          <p class="lede">Lakeside wasn't planned in a boardroom. It grew out of a Huffman street, a builder who walked away, and a family that stepped in. Here's how we got from a garage to the showroom on FM 1960.</p>
+        </div>
+      </div>
       <div class="track" id="track">
         <article class="ch">
           <div class="ch-img"><img src="img/story-1997-framing.jpg" alt="New home framing under construction" loading="lazy"></div>
