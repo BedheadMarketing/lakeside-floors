@@ -605,6 +605,8 @@ img.fail{opacity:0}
 .mat-act{display:flex;gap:8px;flex-wrap:wrap}
 .mat-act a,.mat-act button{min-height:42px;padding:0 16px;font-size:14px}
 .mat.match{outline:3px solid var(--oak2);outline-offset:3px}
+.svc-tag{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
+.mat.svc::after{background:linear-gradient(180deg,rgba(12,18,22,.1) 25%,rgba(12,18,22,.85))}
 .match-badge{position:absolute;top:16px;right:16px;background:var(--oak2);color:var(--ink);font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;display:none}
 .mat.match .match-badge{display:block}
 @media(max-width:900px){.mat,.mat:nth-child(1),.mat:nth-child(2){grid-column:span 6;min-height:320px}}
@@ -1137,7 +1139,10 @@ const SALE_END=new Date(2026,11,31,23,59,59); /* placeholder: confirm with store
 
 /* ---------- RENDER ---------- */
 $('#marq').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${b}</span>`).join('');
-$('#mats').innerHTML=MATS.map(m=>`<article class="mat reveal ${m.tx}" data-mat="${m.id}"><img class="tex" src="${m.img}" alt="${m.name} flooring room scene" loading="lazy"><span class="match-badge">Great match</span><h3>${m.name}</h3><p>${m.desc}</p><div class="mat-tags">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="mat-act"><a class="btn btn-ghost" href="#featured">Shop ${m.name.toLowerCase()}</a><button class="btn" style="background:#fff;color:var(--ink)" data-sample="${m.name}">Free sample</button></div></article>`).join('');
+$('#mats').innerHTML=MATS.map(m=>`<article class="mat reveal ${m.tx}" data-mat="${m.id}"><img class="tex" src="${m.img}" alt="${m.name} flooring room scene" loading="lazy"><span class="match-badge">Great match</span><h3>${m.name}</h3><p>${m.desc}</p><div class="mat-tags">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="mat-act"><a class="btn btn-ghost" href="#featured">Shop ${m.name.toLowerCase()}</a><button class="btn" style="background:#fff;color:var(--ink)" data-sample="${m.name}">Free sample</button></div></article>`).join('')+[
+ {img:'img/off-measure.jpg',t:'Free Measure & Install',d:'We measure every room at your place for free, then our hand-picked crews install it right.',tags:['Free estimate','Trusted crews'],b:'<button class="btn" style="background:#fff;color:var(--ink)" type="button" data-book>Book a free measure</button>'},
+ {img:'img/off-financing.jpg',t:'Flexible Financing',d:'Payment plans to fit most budgets, with decisions in seconds. See store for details.',tags:['Fast decisions','Apply 24/7'],b:'<a class="btn" style="background:#fff;color:var(--ink)" href="#estimate">Estimate my payment</a>'}
+].map(x=>`<article class="mat svc reveal"><img class="tex" src="${x.img}" alt="${x.t}" loading="lazy"><span class="svc-tag">Service</span><h3>${x.t}</h3><p>${x.d}</p><div class="mat-tags">${x.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="mat-act">${x.b}<a class="btn btn-ghost" href="#visit">Visit the showroom</a></div></article>`).join('');
 $('#rail').innerHTML=PRODUCTS.map(p=>`<article class="prod"><div class="prod-img ${p.tx}"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="prod-badge ${p.ex?'ex':''}">${p.badge}</span>`:''}</div><div class="prod-b"><small>${p.brand}</small><h4>${p.name}</h4><p>${p.desc}</p><div class="price"><b>${money2(p.price)}</b><span>/ ${p.unit||'sq ft'}</span>${p.was?`<s>${money2(p.was)}</s>`:''}</div><div class="prod-act"><button data-sample="${p.name}">Free sample</button><button class="pri" data-add="${p.id}">Add to project</button></div></div></article>`).join('');
 const rc=r=>`<figure class="rcard" style="margin:0"><div class="stars" aria-label="Five stars">★★★★★</div><q>${r[0]}</q><cite>— ${r[1]}</cite></figure>`;
 $('#rr1').innerHTML=[...REVIEWS.slice(0,3),...REVIEWS.slice(0,3),...REVIEWS.slice(0,3),...REVIEWS.slice(0,3)].map(rc).join('');
@@ -1335,6 +1340,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-sample]');
  const a=e.target.closest('[data-add]');if(a){const p=PRODUCTS.find(x=>x.id===a.dataset.add);addItem(p,p.unit?40:300);a.textContent='Added ✓';a.classList.add('done');setTimeout(()=>{a.textContent='Add to project';a.classList.remove('done')},1800)}});
 $('#eAdd').onclick=()=>{const {m,sf}=calc();addItem({id:'est-'+m.id,name:m.name+' (estimate)',img:m.img,price:m.rate,inst:m.inst},sf)};
 $('#eBook').onclick=()=>{stage=1;openCart()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-book]')){stage=1;openCart()}});
 const totals=()=>{const mat=cart.items.reduce((a,i)=>a+i.rate*i.sf,0),inst=cart.items.reduce((a,i)=>a+i.inst*i.sf,0);return{mat,inst,t:mat+inst}};
 const openCart=()=>{render();drawer.classList.add('open');scrim.classList.add('open');drawer.setAttribute('aria-hidden','false')};
 const closeCart=()=>{drawer.classList.remove('open');scrim.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(stage===4){stage=0;cart.samples=[];cart.items=[];syncCount()}};
