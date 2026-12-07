@@ -1359,6 +1359,35 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 <!-- ============ VISIT ============ -->
 <style>
 .visit{background:var(--mist)}
+.v-inside{margin-top:clamp(40px,5vw,64px)}
+.v-inside-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.v-inside-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.05;margin:0}
+.v-inside-h p{margin:0;max-width:46ch;font-size:15px;color:#5a666d}
+.v-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.v-shot{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:#d9dfe2;box-shadow:0 14px 34px -18px rgba(18,26,31,.45);font:inherit;text-align:left}
+.v-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease),filter .5s}
+.v-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,17,.72) 0%,rgba(10,14,17,.1) 48%,transparent 70%);transition:opacity .4s}
+.v-shot .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff}
+.v-shot .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.05}
+.v-shot .cap small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.v-shot .zm{position:absolute;top:12px;right:12px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-size:16px;opacity:0;transform:scale(.8);transition:.35s var(--ease)}
+.v-shot:hover img,.v-shot:focus-visible img{transform:scale(1.07)}
+.v-shot:hover .zm,.v-shot:focus-visible .zm{opacity:1;transform:none}
+.v-shot.reveal{transition-delay:calc(var(--i)*90ms)}
+@media(max-width:900px){.v-gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.v-gal{gap:10px}.v-shot .cap b{font-size:19px}}
+.slb{position:fixed;inset:0;z-index:300;background:rgba(8,10,12,.9);backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.slb.open{opacity:1;visibility:visible}
+.slb figure{margin:0;max-width:min(1000px,92vw);transform:scale(.96);transition:transform .45s var(--ease)}
+.slb.open figure{transform:none}
+.slb img{width:100%;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#111}
+.slb figcaption{color:#fff;display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:14px}
+.slb figcaption b{font-family:var(--serif);font-weight:400;font-size:26px}
+.slb figcaption span{opacity:.65;align-self:end}
+.slb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;transition:background .2s}
+.slb button:hover{background:rgba(255,255,255,.25)}
+.slb .x{top:22px;right:22px}.slb .pv{left:22px;top:50%;translate:0 -50%}.slb .nx{right:22px;top:50%;translate:0 -50%}
+@media(max-width:700px){.slb .pv,.slb .nx{top:auto;bottom:22px;translate:none}}
 .v-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:44px}
 .v-card{background:#fff;border-radius:24px;padding:clamp(22px,3vw,40px);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
 @media(max-width:900px){.v-card{grid-template-columns:1fr}}
@@ -1377,6 +1406,7 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 @media(max-width:900px){.v-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
 </style>
+<div class="slb" id="slb" role="dialog" aria-modal="true" aria-label="Showroom photos" aria-hidden="true"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous photo">←</button><button class="nx" type="button" aria-label="Next photo">→</button><figure><img alt=""><figcaption><b></b><span></span></figcaption></figure></div>
 <section class="band visit" id="visit">
   <div class="wrap">
     <div class="reveal"><div class="kicker">Visit the showroom</div><h2>Come walk the floors.</h2></div>
@@ -1401,6 +1431,10 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
           <p class="full" id="formMsg" style="font-size:14px;color:var(--lake);font-weight:700" aria-live="polite"></p>
         </form>
       </div>
+    </div>
+    <div class="v-inside">
+      <div class="v-inside-h reveal"><h3>Step inside before you visit.</h3><p>Rugs, vinyl, hardwood, carpet and tile, all under one roof, with a design desk ready when you walk in.</p></div>
+      <div class="v-gal" id="vGal"><button type="button" class="v-shot reveal" style="--i:0" data-i="0" aria-label="View larger: Area rugs"><img src="img/showroom-rugs.jpg" alt="Area rugs in the Lakeside Floors showroom" loading="lazy"><span class="zm" aria-hidden="true">⤢</span><span class="cap"><b>Area rugs</b><small>Rug gallery at the entrance</small></span></button><button type="button" class="v-shot reveal" style="--i:1" data-i="1" aria-label="View larger: Luxury vinyl"><img src="img/showroom-vinyl.jpg" alt="Luxury vinyl in the Lakeside Floors showroom" loading="lazy"><span class="zm" aria-hidden="true">⤢</span><span class="cap"><b>Luxury vinyl</b><small>COREtec &amp; SONO displays</small></span></button><button type="button" class="v-shot reveal" style="--i:2" data-i="2" aria-label="View larger: Hardwood &amp; carpet"><img src="img/showroom-hardwood.jpg" alt="Hardwood &amp; carpet in the Lakeside Floors showroom" loading="lazy"><span class="zm" aria-hidden="true">⤢</span><span class="cap"><b>Hardwood &amp; carpet</b><small>Design desk &amp; sample wings</small></span></button><button type="button" class="v-shot reveal" style="--i:3" data-i="3" aria-label="View larger: Tile &amp; mosaics"><img src="img/showroom-tile.jpg" alt="Tile &amp; mosaics in the Lakeside Floors showroom" loading="lazy"><span class="zm" aria-hidden="true">⤢</span><span class="cap"><b>Tile &amp; mosaics</b><small>Backsplash &amp; accent wall</small></span></button></div>
     </div>
   </div>
 </section>
@@ -1686,6 +1720,14 @@ const onScroll=()=>{scrollFx();
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 addEventListener('resize',()=>{sizePin();onScroll()});
 addEventListener('load',()=>{sizePin();onScroll()});sizePin();onScroll();
+
+/* showroom gallery lightbox */
+{const lb=document.getElementById('slb'),shots=[...document.querySelectorAll('#vGal .v-shot')];if(lb&&shots.length){let i=0,last=null;const im=lb.querySelector('img'),cb=lb.querySelector('figcaption b'),cs=lb.querySelector('figcaption span');
+ const show=n=>{i=(n+shots.length)%shots.length;const s=shots[i];im.src=s.querySelector('img').src;im.alt=s.querySelector('img').alt;cb.textContent=s.querySelector('.cap b').textContent;cs.textContent=(i+1)+' / '+shots.length+' · '+s.querySelector('.cap small').textContent};
+ const open=n=>{last=document.activeElement;show(n);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.x').focus()};
+ const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus()};
+ shots.forEach((s,n)=>s.addEventListener('click',()=>open(n)));lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)})}}
 
 /* mobile menu */
 const mnav=$('#mnav');$('#menuBtn').onclick=()=>{mnav.classList.add('open');mnav.setAttribute('aria-hidden','false')};
