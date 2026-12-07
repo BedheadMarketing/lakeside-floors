@@ -100,7 +100,7 @@ img.fail{opacity:0}
 .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .25s}
 .links a:hover{background:rgba(127,127,127,.15)}
 .links a.sale{color:#ff6b75}.nav.solid .links a.sale{color:var(--red)}
-.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta{display:flex;gap:10px;align-items:center;margin-left:auto}
 .cart-btn{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center}
 .cart-btn svg{width:20px;height:20px}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .35s var(--ease)}
@@ -108,7 +108,7 @@ img.fail{opacity:0}
 .cart-btn.bump{animation:bump .5s var(--ease)}
 @keyframes bump{40%{transform:scale(1.18)}}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit}
-@media(max-width:1060px){.links{display:none}.menu-btn{display:grid;place-items:center;margin-left:auto}.nav-cta .btn{display:none}}
+@media(max-width:1060px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav-cta .btn{display:none}}
 .mnav{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:80;padding:100px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease)}
 .mnav.open{transform:none}
 .mnav a{font-family:var(--serif);font-size:42px;text-decoration:none;padding:4px 0}
@@ -148,7 +148,7 @@ img.fail{opacity:0}
 .hero{position:relative;min-height:min(100svh,980px);margin-top:-78px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:-6% 0 0;z-index:-2;background-color:#6b5340;background:url("img/hero-living-room.jpg") center 60%/cover no-repeat;transform-origin:center 70%;animation:kenburns 22s ease-out both}
 @keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1.02)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,18,22,.55) 0%,rgba(12,18,22,.15) 35%,rgba(12,18,22,.82) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,18,22,.62) 0%,rgba(12,18,22,.25) 55%,rgba(12,18,22,0) 80%),linear-gradient(180deg,rgba(12,18,22,.5) 0%,rgba(12,18,22,.1) 35%,rgba(12,18,22,.8) 100%)}
 .hero .wrap{width:100%;padding-bottom:clamp(36px,6vw,72px);padding-top:150px}
 .hero h1{font-size:clamp(52px,8.4vw,128px);max-width:11ch}
 .hero h1 em{font-style:italic;color:var(--oak2)}
