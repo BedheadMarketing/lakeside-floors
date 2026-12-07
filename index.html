@@ -377,7 +377,7 @@ img.fail{opacity:0}
         <h1><span class="ln"><span>Floors for the way</span></span><span class="ln"><span><em>Huffman</em> lives.</span></span></h1>
         <p>Your local, family-owned flooring store since 2000. Quality products at competitive prices, expert installation and five-star service from neighbors who treat you like family.</p>
         <div class="hero-btns">
-          <a class="btn btn-red" href="#offers">Shop the Holiday Sale</a>
+          <a class="btn btn-red" href="#special">Shop the Holiday Sale</a>
           <a class="btn btn-ghost" href="#estimate">Book a free in-home measure</a>
         </div>
         <div class="hero-stats">
@@ -413,6 +413,84 @@ img.fail{opacity:0}
 @keyframes marq{to{transform:translateX(-50%)}}
 </style>
 <section class="brands" aria-label="Brands we carry"><div class="marq" id="marq"></div></section>
+
+<!-- ============ MONTHLY SPECIAL ============ -->
+<style>
+.special{padding:clamp(18px,2vw,28px) 0;background:var(--paper);overflow:hidden}
+.sp-frame{position:relative;margin:0 auto;width:calc(100% - var(--gx,48px));border-radius:var(--gr,36px);overflow:hidden;color:#fff;isolation:isolate;
+ background:radial-gradient(ellipse 60% 80% at 85% 20%,#ff3b47 0%,transparent 60%),radial-gradient(ellipse 70% 70% at 0% 100%,#6d0710 0%,transparent 60%),linear-gradient(135deg,#d1222f,#a3121d 60%,#7e0c16);transition:width .1s linear,border-radius .1s linear}
+.sp-frame::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(90deg,transparent 0 158px,rgba(0,0,0,.6) 158px 160px),repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 1px,transparent 1px 7px);mask-image:linear-gradient(180deg,transparent,#000 70%)}
+.sp-word{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:-1;white-space:nowrap;font-family:var(--serif);font-size:clamp(160px,24vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);animation:spWord 38s linear infinite;pointer-events:none}
+@keyframes spWord{to{transform:translate(-50%,-50%)}}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding-block:clamp(56px,8vw,110px)}
+.sp-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);padding:8px 14px 8px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.sp-pill i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:spPulse 1.8s infinite}
+@keyframes spPulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.sp-h{font-size:clamp(46px,6.2vw,100px);margin:20px 0 18px;line-height:.98}
+.sp-h em{font-style:italic;color:#ffd7a8}
+.sp-lede{font-size:clamp(16px,1.3vw,19px);opacity:.92;max-width:44ch}
+.sp-price{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:28px 0 22px}
+.sp-now{font-family:var(--serif);font-size:clamp(76px,9vw,140px);line-height:.8;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sp-now sup{font-size:.4em;vertical-align:top;position:relative;top:.15em;margin-right:2px}
+.sp-unit{font-weight:700;font-size:15px;opacity:.85;padding-bottom:8px}
+.sp-was{font-size:18px;opacity:.75;padding-bottom:8px}
+.sp-was s{text-decoration-thickness:2px}
+.sp-save{align-self:center;background:#fff;color:var(--red);font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.sp-perks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.sp-perks span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:9px 14px;border-radius:12px;background:rgba(0,0,0,.18)}
+.sp-perks span::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--red);font-size:12px}
+.sp-cd{display:flex;gap:10px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.sp-cd small{font-weight:800;font-size:12px;opacity:.85;margin-right:4px}
+.flip{position:relative;width:72px;height:80px;border-radius:14px;background:linear-gradient(180deg,#2a0a0e 50%,#1d0609 50%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.6);display:grid;place-items:center;perspective:300px}
+.flip b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.flip em{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-style:normal;font-size:10px;font-weight:800;opacity:.75}
+.flip.tick b{animation:flipIn .5s var(--ease)}
+@keyframes flipIn{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+.sp-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.sp-btns .btn-white{background:#fff;color:var(--red);box-shadow:0 16px 34px -14px rgba(0,0,0,.5)}
+.sp-note{font-size:12px;opacity:.65;margin-top:16px}
+.sp-vis{position:relative;min-height:clamp(380px,44vw,560px);perspective:1200px}
+.sp-card{position:absolute;inset:6% 8% 10% 4%;border-radius:28px;overflow:hidden;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);box-shadow:0 50px 80px -30px rgba(40,0,5,.7);background:#2a0a0e}
+.sp-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.sp-card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx2,30%) var(--gy2,20%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
+.sp-card .tag{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(251,250,247,.95);color:var(--ink);border-radius:16px;padding:14px 16px;transform:translateZ(40px)}
+.sp-card .tag b{display:block;font-size:15px}.sp-card .tag small{color:#5a666d;font-size:12.5px}
+.sp-card .tag span{font-weight:800;color:var(--red);white-space:nowrap}
+.sp-badge{position:absolute;right:0;top:0;width:clamp(120px,13vw,170px);aspect-ratio:1;z-index:3;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+.sp-badge svg{width:100%;height:100%;animation:spSpin 16s linear infinite}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+.sp-badge .mid{position:absolute;inset:22%;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;text-align:center;line-height:1}
+.sp-badge .mid b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);display:block}
+.sp-badge .mid small{font-size:10px;font-weight:800}
+.sp-sw{position:absolute;width:clamp(70px,8vw,110px);aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);border:3px solid #fff;z-index:2;transform:translateY(var(--py,0px)) rotate(var(--rot))}
+.sp-sw img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.sp-grid{grid-template-columns:1fr}.sp-vis{min-height:420px}.flip{width:60px;height:68px}.flip b{font-size:38px}}
+</style>
+<section class="special" id="special" aria-label="Monthly special">
+  <div class="sp-frame" id="spFrame">
+    <div class="sp-word" aria-hidden="true">December Special · December Special · December Special · December Special ·</div>
+    <div class="wrap sp-grid">
+      <div>
+        <span class="sp-pill"><i></i>December special · Home for the Holidays Sale</span>
+        <h2 class="sp-h">Karndean luxury vinyl, <em>for less.</em></h2>
+        <p class="sp-lede">This month only: our favorite waterproof floor at holiday pricing. The realistic look of wood or stone, warm and quiet underfoot, and tough enough for kids and pets.</p>
+        <div class="sp-price"><div class="sp-now" id="spNow"><sup>$</sup>5.19</div><div class="sp-unit">per sq ft</div><div class="sp-was">was <s>$5.19</s></div><div class="sp-save" id="spSave">Save 17%</div></div>
+        <div class="sp-perks"><span>Waterproof</span><span>Pet &amp; kid-proof</span><span>Free in-home measure</span><span>Financing available</span></div>
+        <div class="sp-cd" aria-label="Special ends in"><small>ENDS IN</small><div class="flip"><b id="fD">00</b><em>DAYS</em></div><div class="flip"><b id="fH">00</b><em>HRS</em></div><div class="flip"><b id="fM">00</b><em>MIN</em></div><div class="flip"><b id="fS">00</b><em>SEC</em></div></div>
+        <div class="sp-btns"><button class="btn btn-white" type="button" id="spClaim">Claim this special</button><button class="btn btn-ghost" type="button" data-sample="Karndean LVP">Get a free sample</button></div>
+        <p class="sp-note">Sample pricing and dates for this concept. Lakeside to supply each month's special.</p>
+      </div>
+      <div class="sp-vis" id="spVis">
+        <div class="sp-card" id="spCard"><img src="img/mat-vinyl-kitchen.jpg" alt="Kitchen with wood-look luxury vinyl flooring" loading="lazy"><div class="glare"></div><div class="tag"><div><b>Karndean Designflooring</b><small>Wood &amp; stone looks · Waterproof</small></div><span>Holiday price</span></div></div>
+        <div class="sp-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="spc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="98" fill="#1d0609"/><text fill="#fff" font-family="Manrope,sans-serif" font-size="15" font-weight="800" letter-spacing="3.2"><textPath href="#spc">HOME FOR THE HOLIDAYS · LIMITED TIME ·</textPath></text></svg><div class="mid"><div><b>17%</b><small>OFF</small></div></div></div>
+        <div class="sp-sw" style="--rot:-12deg;left:-2%;top:18%" data-par="-.12"><img src="img/prod-karndean.jpg" alt=""></div>
+        <div class="sp-sw" style="--rot:9deg;left:6%;bottom:0" data-par=".1"><img src="img/prod-coretec.jpg" alt=""></div>
+        <div class="sp-sw" style="--rot:-6deg;right:2%;bottom:4%" data-par="-.08"><img src="img/prod-hallmark.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ UNFOLD: image opens to full screen on scroll ============ -->
 <style>
@@ -1179,6 +1257,8 @@ const scrollFx=()=>{
    const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect(),cover=clamp01((a.bottom-b.top)/a.height);
    c.style.transform=`scale(${(1-cover*.08).toFixed(4)})`;c.style.filter=`brightness(${(1-cover*.45).toFixed(3)})`})}
  }
+ /* monthly special: frame grows to full bleed, swatches drift */
+ {const f=document.getElementById('spFrame');if(f&&!still){const r=f.getBoundingClientRect(),k=clamp01((innerHeight-r.top)/(innerHeight*.7)),e=1-Math.pow(1-k,3);const gx=Math.min(48,innerWidth*.04);f.style.setProperty('--gx',(gx*(1-e)*2).toFixed(1)+'px');f.style.setProperty('--gr',(36*(1-e)).toFixed(1)+'px');document.querySelectorAll('.sp-sw').forEach(sw=>sw.style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*(+sw.dataset.par)).toFixed(1)+'px'))}}
  /* manifesto words */
  {const ws=maniW(),r=document.getElementById('mani').getBoundingClientRect(),k=clamp01((innerHeight*.85-r.top)/(r.height+innerHeight*.35)),n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',still||i<n))}
 };
@@ -1199,7 +1279,7 @@ const mclose=()=>{mnav.classList.remove('open');mnav.setAttribute('aria-hidden',
 const msgs=$$('#ribMsgs span');let mi=0;setInterval(()=>{msgs[mi].classList.remove('on');mi=(mi+1)%msgs.length;msgs[mi].classList.add('on')},4200);
 const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{let s=Math.max(0,(SALE_END-new Date())/1000|0);const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0,sec=s%60;
- $('#cdD').textContent=pad(d);{const a=$('#mcD');if(a){a.textContent=pad(d);$('#mcH').textContent=pad(h);$('#mcM').textContent=pad(m)}}$('#cdH').textContent=pad(h);$('#cdM').textContent=pad(m);$('#bD').textContent=pad(d);$('#bH').textContent=pad(h);$('#bM').textContent=pad(m);$('#bS').textContent=pad(sec)};
+ {const set=(id,v)=>{const e=document.getElementById(id);if(!e||e.textContent===v)return;e.textContent=v;const f=e.parentElement;f.classList.remove('tick');void f.offsetWidth;f.classList.add('tick')};set('fD',pad(d));set('fH',pad(h));set('fM',pad(m));set('fS',pad(sec))}$('#cdD').textContent=pad(d);{const a=$('#mcD');if(a){a.textContent=pad(d);$('#mcH').textContent=pad(h);$('#mcM').textContent=pad(m)}}$('#cdH').textContent=pad(h);$('#cdM').textContent=pad(m);$('#bD').textContent=pad(d);$('#bH').textContent=pad(h);$('#bM').textContent=pad(m);$('#bS').textContent=pad(sec)};
 tick();setInterval(tick,1000);
 
 /* ---------- FLOOR FINDER ---------- */
@@ -1233,6 +1313,15 @@ const calc=()=>{const m=MATS.find(x=>x.id===$('#eMat').value),sf=+$('#eSf').valu
 $$('#eRooms .chip').forEach(b=>b.onclick=()=>{$$('#eRooms .chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#eSf').value=b.dataset.sf;calc()});
 calc();
 
+
+/* ---------- MONTHLY SPECIAL ---------- */
+{const now=4.29,was=5.19,el=$('#spNow');$('#spSave').textContent='Save '+Math.round((1-now/was)*100)+'%';
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();let t0=null;const st=t=>{t0??=t;const k=Math.min(1,(t-t0)/1500),v=was-(was-now)*(1-Math.pow(1-k,4));el.innerHTML='<sup>$</sup>'+v.toFixed(2);if(k<1)requestAnimationFrame(st)};setTimeout(()=>requestAnimationFrame(st),300)}),{threshold:.5}).observe(el);
+ $('#spClaim').onclick=()=>{const p=PRODUCTS.find(x=>x.id==='p-karndean');addItem(p,300);openCart()};
+ const card=$('#spCard'),vis=$('#spVis');
+ vis.addEventListener('pointermove',e=>{const r=vis.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--ry',(x*14).toFixed(2)+'deg');card.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');card.style.setProperty('--gx2',((x+.5)*100).toFixed(0)+'%');card.style.setProperty('--gy2',((y+.5)*100).toFixed(0)+'%')});
+ vis.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+}
 /* ---------- CART / CHECKOUT ---------- */
 const cart={samples:[],items:[]};let stage=0;const order={slot:null,pay:'measure'};
 const drawer=$('#drawer'),scrim=$('#scrim'),body=$('#dBody'),foot=$('#dFoot');
