@@ -1,4 +1,6 @@
 countertop-kitchen.jpg https://images.unsplash.com/photo-1682888813913-e13f18692019?auto=format&fit=crop&w=1600&q=82&fm=jpg
+hero-hall.jpg https://images.unsplash.com/photo-1533477579100-e9a9fdf5be71?auto=format&fit=crop&w=2400&q=82&fm=jpg
+hero-kitchen.jpg https://images.unsplash.com/photo-1718030323555-214805b7f884?auto=format&fit=crop&w=2400&q=82&fm=jpg
 hero-living-room.jpg https://images.unsplash.com/photo-1763827513396-5917fc6c84f3?auto=format&fit=crop&w=2400&q=82&fm=jpg
 hoyt-family-2022.jpg https://lakesidefloors.com/-/media/ftg/membersiteimages/8256/about/lakeside-floors-to-go-family-photo-2022.jpg
 ind-builders.jpg https://images.unsplash.com/photo-1656733911001-16912b79d2bf?auto=format&fit=crop&w=1400&q=82&fm=jpg
