@@ -74,12 +74,13 @@ p{margin:0}
 .in-planks i:nth-child(even) u{animation-name:inLayR}
 @keyframes inLayL{from{transform:translateX(-104%)}to{transform:none}}
 @keyframes inLayR{from{transform:translateX(104%)}to{transform:none}}
-.in-planks b{flex:none;height:100%;width:var(--w);background:url("img/intro-oak.jpg") var(--bx) var(--by)/1700px auto,linear-gradient(90deg,#e6d2b2,#dcc39d);filter:sepia(var(--se)) brightness(var(--br)) saturate(1.08);box-shadow:inset 0 2px 0 rgba(255,250,240,.38),inset 0 -2px 0 rgba(60,35,12,.32),inset 2px 0 0 rgba(255,250,240,.2),inset -2px 0 0 rgba(60,35,12,.34)}
+.in-planks b{flex:none;height:100%;width:var(--w);background:url("img/intro-oak.jpg") var(--bx) var(--by)/1700px auto,linear-gradient(90deg,#e6d2b2,#dcc39d);filter:sepia(var(--se)) brightness(var(--br)) saturate(1.2) contrast(1.04);box-shadow:inset 0 2px 0 rgba(255,250,240,.38),inset 0 -2px 0 rgba(60,35,12,.32),inset 2px 0 0 rgba(255,250,240,.2),inset -2px 0 0 rgba(60,35,12,.34)}
 .in-sheen,.in-vig{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .4s}
 .in-sheen{background:linear-gradient(105deg,transparent 32%,rgba(255,248,236,.42) 47%,rgba(255,248,236,.08) 55%,transparent 64%);background-size:260% 100%;animation:inSheen 2.8s .55s ease-in-out both}
 @keyframes inSheen{from{background-position:115% 0}to{background-position:-15% 0}}
-.in-vig{background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(255,250,242,.62),rgba(255,250,242,.2) 55%,transparent 75%),radial-gradient(ellipse at center,transparent 55%,rgba(45,26,10,.38))}
-#intro.out .in-sheen,#intro.out .in-vig{opacity:0}
+.in-vig{animation:inVig .6s .55s ease both;background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(255,250,242,.62),rgba(255,250,242,.2) 55%,transparent 75%),radial-gradient(ellipse at center,transparent 55%,rgba(45,26,10,.38))}
+@keyframes inVig{from{opacity:0}to{opacity:1}}
+#intro.out .in-sheen,#intro.out .in-vig{opacity:0;animation:none}
 #intro.out .in-planks i:nth-child(odd){transform:translateX(-102%)}
 #intro.out .in-planks i:nth-child(even){transform:translateX(102%)}
 .in-logo{position:relative;z-index:2;display:flex;align-items:center;gap:calc(var(--H)*.06);transition:opacity .45s,transform .6s var(--ease)}
@@ -116,7 +117,7 @@ p{margin:0}
 <script>
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}
 /* build oak planks of random lengths, each cut from a different part of the oak photo */
-document.querySelectorAll('#inPlanks i').forEach((row,r)=>{let x=-Math.random()*22,h='';const total=135;while(x<total){const w=16+Math.random()*26;h+=`<b style="--w:${w.toFixed(2)}vw;--bx:${(-Math.random()*900).toFixed(0)}px;--by:${(-Math.random()*900).toFixed(0)}px;--se:${(.12+Math.random()*.22).toFixed(2)};--br:${(.9+Math.random()*.14).toFixed(3)}"></b>`;x+=w}row.innerHTML=`<u style="--r:${r};margin-left:${(-Math.random()*20).toFixed(1)}vw">${h}</u>`});
+document.querySelectorAll('#inPlanks i').forEach((row,r)=>{let x=-Math.random()*22,h='';const total=135;while(x<total){const w=16+Math.random()*26;h+=`<b style="--w:${w.toFixed(2)}vw;--bx:${(-Math.random()*900).toFixed(0)}px;--by:${(-Math.random()*900).toFixed(0)}px;--se:${(.32+Math.random()*.26).toFixed(2)};--br:${(.86+Math.random()*.13).toFixed(3)}"></b>`;x+=w}row.innerHTML=`<u style="--r:${r};margin-left:${(-Math.random()*20).toFixed(1)}vw">${h}</u>`});
 </script>
 
 
