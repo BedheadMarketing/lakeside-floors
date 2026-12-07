@@ -415,7 +415,7 @@ img.fail{opacity:0}
           <button class="chip" aria-pressed="false" data-v="pets">Pets</button><button class="chip" aria-pressed="false" data-v="kids">Kids</button><button class="chip" aria-pressed="false" data-v="water">Spills / water</button><button class="chip" aria-pressed="false" data-v="soft">Soft underfoot</button>
         </div>
         <div class="finder-out" id="fOut" aria-live="polite"></div>
-        <a class="btn btn-ink" id="fGo" href="#shop">See my matches →</a>
+        <a class="btn btn-ink" id="fGo" href="#floormatch">See my matches →</a>
       </aside>
     </div>
   </div>
@@ -646,6 +646,111 @@ img.fail{opacity:0}
     </div>
     <div class="mats" id="mats"></div>
     
+  </div>
+</section>
+
+<!-- ============ FLOOR MATCH QUIZ ============ -->
+<style>
+.fm{background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(216,180,138,.16),transparent 60%),var(--ink);color:#fff;position:relative;overflow:hidden}
+.fm-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.fm-head h2{max-width:16ch}
+.fm-head .lede{color:rgba(255,255,255,.72)}
+.fm-shell{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:22px;align-items:start}
+.fm-card{background:#fbfaf7;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,40px);box-shadow:0 40px 80px -40px rgba(0,0,0,.7);min-height:600px;display:flex;flex-direction:column}
+.fm-prog{display:flex;gap:6px;margin-bottom:22px}
+.fm-prog i{flex:1;height:5px;border-radius:5px;background:#e6e0d6;overflow:hidden;position:relative}
+.fm-prog i::after{content:"";position:absolute;inset:0;background:var(--oak);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.fm-prog i.done::after{transform:none}
+.fm-step{font-size:12.5px;font-weight:800;color:var(--oak);margin-bottom:8px}
+.fm-q{font-family:var(--serif);font-size:clamp(32px,3.4vw,48px);line-height:1.02;margin:0 0 8px}
+.fm-hint{color:#66727a;font-size:15px;margin-bottom:22px}
+.fm-body{flex:1;animation:fmIn .5s var(--ease)}
+@keyframes fmIn{from{opacity:0;transform:translateX(24px)}}
+.fm-body.back{animation-name:fmBack}
+@keyframes fmBack{from{opacity:0;transform:translateX(-24px)}}
+.fm-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fm-opt{position:relative;border:2px solid #e6e0d6;background:#fff;border-radius:18px;padding:0;text-align:left;overflow:hidden;min-height:64px;transition:border-color .25s,transform .3s var(--ease),box-shadow .3s}
+.fm-opt:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(18,26,31,.45)}
+.fm-opt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 16px 30px -18px rgba(18,26,31,.55)}
+.fm-opt .ph{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--sand)}
+.fm-opt .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fm-opt:hover .ph img{transform:scale(1.07)}
+.fm-opt .lb{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.fm-opt .lb b{font-size:15px;display:block}
+.fm-opt .lb small{display:block;color:#66727a;font-size:12.5px;font-weight:500}
+.fm-opt .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:20px}
+.fm-opt .ck{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fm-opt[aria-pressed=true] .ck{transform:none}
+.fm-opts.icons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm-range{margin-top:22px;background:#fff;border:2px solid #e6e0d6;border-radius:18px;padding:16px 18px}
+.fm-range label{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.fm-range input{width:100%;accent-color:var(--oak);height:30px}
+.fm-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid #ebe5db}
+.fm-nav .btn[disabled]{opacity:.35;pointer-events:none}
+.fm-nav .back{background:none;border:0;font-weight:800;font-size:14px;color:#5a666d;min-height:44px;padding:0 6px}
+.fm-nav small{color:#8a949a;font-size:12.5px}
+/* live panel */
+.fm-live{position:sticky;top:100px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px;backdrop-filter:blur(8px)}
+.fm-live h4{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:24px}
+.fm-live p{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:16px}
+.fm-rank{position:relative;height:calc(5 * 58px)}
+.fm-row{position:absolute;left:0;right:0;height:50px;transition:transform .7s var(--ease);display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
+.fm-row img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.fm-row b{font-size:14px;display:block}
+.fm-row .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.fm-row .bar i{display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--oak),var(--oak2));transition:width .7s var(--ease)}
+.fm-row .pct{font-weight:800;font-size:13px;color:var(--oak2);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.fm-row.top b::after{content:" · leading";font-size:11px;color:var(--oak2);font-weight:700}
+.fm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);min-height:30px}
+.fm-tags span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);animation:fmIn .4s var(--ease)}
+/* results */
+.fm-res{animation:fmIn .6s var(--ease)}
+.fm-win{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.fm-win .pic{position:relative;border-radius:20px;overflow:hidden;min-height:280px}
+.fm-win .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fm-ring{position:absolute;left:14px;top:14px;width:92px;height:92px;border-radius:50%;background:rgba(251,250,247,.95);display:grid;place-items:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.fm-ring svg{position:absolute;inset:6px;transform:rotate(-90deg)}
+.fm-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.fm-ring .bg{stroke:#eee6da}.fm-ring .fg{stroke:var(--oak);stroke-dasharray:251;stroke-dashoffset:251;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+.fm-ring b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1;position:relative}
+.fm-ring small{display:block;font-size:9px;font-weight:800;text-align:center;color:#66727a}
+.fm-win h3{font-size:clamp(34px,3.4vw,50px);margin:4px 0 10px}
+.fm-why{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.fm-why li{display:flex;gap:10px;font-size:14.5px}
+.fm-why li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--oak);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900}
+.fm-est{background:var(--sand);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:6px}
+.fm-est b{font-size:20px}
+.fm-alts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.fm-alt{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border:1.5px solid #e6e0d6;border-radius:16px;padding:10px}
+.fm-alt img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.fm-alt b{display:block;font-size:15px}.fm-alt small{color:#66727a;font-size:12.5px}
+.fm-alt span{font-weight:800;color:var(--oak);font-size:14px}
+.fm-prods{display:flex;gap:10px;overflow-x:auto;padding:4px 0 6px;margin-top:16px}
+.fm-prods div{flex:none;width:180px;background:#fff;border:1.5px solid #e6e0d6;border-radius:14px;overflow:hidden}
+.fm-prods img{width:100%;height:90px;object-fit:cover}
+.fm-prods p{padding:8px 10px;font-size:13px;font-weight:700;line-height:1.3}
+.fm-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.fm-mail{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fm-mail input{flex:1;min-width:200px;min-height:48px;border-radius:12px;border:1.5px solid #e6e0d6;padding:0 14px;font:inherit;font-size:16px}
+.fm-note{font-size:12px;color:#8a949a;margin-top:10px}
+@media(max-width:1000px){.fm-shell{grid-template-columns:1fr}.fm-live{position:static;order:-1}.fm-rank{height:calc(3 * 58px);overflow:hidden}}
+@media(max-width:640px){.fm-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-opts.icons{grid-template-columns:1fr}.fm-win,.fm-alts{grid-template-columns:1fr}.fm-card{min-height:0}}
+</style>
+<section class="band fm" id="floormatch" aria-label="Floor Match quiz">
+  <div class="wrap">
+    <div class="fm-head">
+      <div class="reveal"><div class="kicker" style="color:var(--oak2)">Floor Match · 60 seconds</div><h2>Not sure which floor? Let's figure it out together.</h2></div>
+      <p class="lede reveal">Six quick questions about your rooms, your household and your style. We'll match you with the floors that fit, explain why, and get your samples ready.</p>
+    </div>
+    <div class="fm-shell">
+      <div class="fm-card" id="fmCard" aria-live="polite"></div>
+      <aside class="fm-live" aria-label="Your live floor ranking">
+        <h4>Your floor ranking</h4>
+        <p>Updates as you answer.</p>
+        <div class="fm-rank" id="fmRank"></div>
+        <div class="fm-tags" id="fmTags"></div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -1452,6 +1557,7 @@ const shop=`<section class="mp" id="mp-shop" data-k="shop"><div class="wrap mgri
  <div class="mprev st" style="--k:2" id="mPrev">${MATS.map((m,i)=>`<img src="${m.img}" alt="${m.name}" data-pv-img="${m.id}" class="${i?'':'on'}">`).join('')}<div class="cap"><h4 id="mPvT">${MATS[0].name}</h4><p id="mPvD">${MATS[0].desc}</p><div class="row"><a class="btn" style="background:#fff;color:var(--ink)" href="#shop" id="mPvGo">Shop ${MATS[0].name.toLowerCase()}</a><button class="btn btn-ghost" type="button" id="mPvS" data-sample="${MATS[0].name}">Free sample</button></div></div></div>
  <div><p class="mh st" style="--k:3">Shop by need</p><div class="mneed">${NEEDS.map(([t,id],i)=>`<a class="st" style="--k:${i+4}" href="#shop" data-pv="${id}" data-go="${id}">${t}<span>→</span></a>`).join('')}</div>
   <p class="mh st" style="--k:8">Brands we carry</p><div class="mchips st" style="--k:9">${['Karndean','COREtec','Shaw','Mohawk','Hallmark','Mullican','Daltile','Marazzi'].map(b=>`<span>${b}</span>`).join('')}</div>
+  <a class="mviz st" style="--k:10;margin-bottom:8px;background:var(--oak)" href="#floormatch"><img src="img/prod-karndean.jpg" alt=""><span><b>Not sure? Take Floor Match</b><small>6 questions, 60 seconds</small></span></a>
   <a class="mviz st" style="--k:10" href="#visualize" data-roomvo><img src="img/lifestyle-room.jpg" alt=""><span><b>See it in your room</b><small>Try floors with the Room Visualizer</small></span></a></div>
 </div></section>`;
 const sale=`<section class="mp" id="mp-sale" data-k="sale"><div class="wrap mgrid m-sale">
@@ -1711,6 +1817,112 @@ drawer.addEventListener('click',e=>{
 });
 drawer.addEventListener('change',e=>{const q=e.target.closest('[data-q]');if(q){cart.items[+q.dataset.q].sf=Math.max(10,+q.value||10);render()}
  if(e.target.name==='pay')order.pay=e.target.value});
+
+/* ---------- FLOOR MATCH QUIZ ---------- */
+{
+const IDS=['vinyl','hardwood','carpet','tile','laminate'];
+const NAME={vinyl:'Luxury Vinyl',hardwood:'Hardwood',carpet:'Carpet',tile:'Tile & Stone',laminate:'Laminate'};
+const IMG=Object.fromEntries(MATS.map(m=>[m.id,m.img]));
+/* points each answer gives each floor (v=vinyl h=hardwood c=carpet t=tile l=laminate) */
+const STEPS=[
+ {k:'rooms',type:'multi',q:'Which rooms are you updating?',hint:'Pick all that apply.',opts:[
+  ['living','Living & family room','img/hero-living-room.jpg',{v:2,h:3,c:2,t:1,l:2}],
+  ['bed','Bedrooms','img/mat-carpet-bedroom.jpg',{v:1,h:2,c:3,t:0,l:2}],
+  ['kitchen','Kitchen & dining','img/mat-vinyl-kitchen.jpg',{v:3,h:1,c:0,t:3,l:1}],
+  ['bath','Bathroom & laundry','img/mat-tile-bath.jpg',{v:3,h:0,c:0,t:3,l:0}],
+  ['whole','Whole home','img/unfold-room.jpg',{v:3,h:2,c:1,t:1,l:2}],
+  ['com','Commercial space','img/ind-office.jpg',{v:3,h:0,c:2,t:2,l:1}]]},
+ {k:'life',type:'multi',q:'Who lives there?',hint:'Tell us about the traffic your floors will see.',icons:1,opts:[
+  ['kids','Kids','👟','Spills, toys, lots of running',{v:3,h:0,c:1,t:2,l:3}],
+  ['pets','Dogs or cats','🐾','Claws, accidents and fur',{v:3,h:0,c:1,t:2,l:2}],
+  ['adults','Just adults','☕','Lighter everyday wear',{v:1,h:3,c:1,t:1,l:1}],
+  ['rental','A rental or tenants','🔑','Durable, easy turnovers',{v:3,h:0,c:1,t:1,l:2}],
+  ['aging','Aging in place','🤍','Comfort and sure footing',{v:2,h:1,c:2,t:0,l:1}]]},
+ {k:'pri',type:'multi',max:2,q:'What matters most to you?',hint:'Choose up to two.',icons:1,opts:[
+  ['water','Waterproof','💧','Kitchens, baths, pets',{v:3,h:0,c:0,t:3,l:0}],
+  ['soft','Soft & warm underfoot','☁️','Cozy and quiet',{v:1,h:0,c:3,t:0,l:0}],
+  ['wood','Real, natural wood','🌳','Authentic grain and character',{v:0,h:3,c:0,t:0,l:1}],
+  ['clean','Easy to clean','🧽','Sweep, mop, done',{v:3,h:1,c:0,t:2,l:2}],
+  ['budget','Budget-friendly','💲','Most floor for the money',{v:2,h:0,c:2,t:0,l:3}],
+  ['last','Built to last decades','⏳','Long-term investment',{v:1,h:3,c:0,t:3,l:1}]]},
+ {k:'style',type:'single',q:'Which style feels like you?',hint:'Go with your gut.',opts:[
+  ['light','Light & airy','img/prod-karndean.jpg',{v:2,h:2,c:0,t:1,l:2}],
+  ['warm','Warm & natural','img/mat-hardwood-living.jpg',{v:2,h:3,c:0,t:0,l:2}],
+  ['dark','Rich & dramatic','img/prod-hallmark.jpg',{v:2,h:3,c:0,t:0,l:1}],
+  ['gray','Cool & modern','img/mat-laminate.jpg',{v:3,h:1,c:1,t:1,l:2}],
+  ['stone','Stone & tile look','img/prod-daltile.jpg',{v:2,h:0,c:0,t:3,l:0}],
+  ['soft','Soft & cozy','img/prod-infinity-carpet.jpg',{v:0,h:0,c:3,t:0,l:0}]]},
+ {k:'budget',type:'single',q:"What's your budget comfort zone?",hint:'Ballpark is fine. We price everything at your free measure.',icons:1,opts:[
+  ['value','Keep it affordable','💵','Best value per square foot',{v:1,h:0,c:2,t:0,l:3}],
+  ['mid','Middle of the road','⚖️','Quality without the splurge',{v:3,h:1,c:2,t:2,l:1}],
+  ['prem','Premium is worth it','✨','Top materials, long life',{v:1,h:3,c:1,t:2,l:0}],
+  ['unsure','Not sure yet','🤔','Help me understand options',{v:0,h:0,c:0,t:0,l:0}]]},
+ {k:'time',type:'single',q:'When are you hoping to start?',hint:'And roughly how big is the space?',icons:1,sqft:1,opts:[
+  ['asap','As soon as possible','⚡','Within the next month',{}],
+  ['soon','In 1 to 3 months','📅','Planning ahead',{}],
+  ['explore','Just exploring','🔎','Gathering ideas',{}]]}
+];
+const KEY={v:'vinyl',h:'hardwood',c:'carpet',t:'tile',l:'laminate'};
+const SQ={living:320,bed:360,kitchen:220,bath:80,whole:1800,com:2000};
+const A={rooms:new Set(),life:new Set(),pri:new Set(),style:null,budget:null,time:null,sqft:null};let step=0,dir=1,sqTouched=false;
+const card=$('#fmCard'),rank=$('#fmRank'),tags=$('#fmTags');
+const scores=()=>{const sc=Object.fromEntries(IDS.map(i=>[i,0]));STEPS.forEach(st=>{const picked=st.type==='multi'?[...A[st.k]]:(A[st.k]?[A[st.k]]:[]);picked.forEach(v=>{const o=st.opts.find(x=>x[0]===v);const w=o[o.length-1];const mult=st.k==='pri'?1.6:1;Object.entries(w).forEach(([kk,n])=>sc[KEY[kk]]+=n*mult)})});return sc};
+const ranked=()=>{const sc=scores(),top=Math.max(1,...Object.values(sc));return IDS.map(i=>({id:i,s:sc[i],p:Math.round(48+50*sc[i]/top)})).sort((a,b)=>b.s-a.s||IDS.indexOf(a.id)-IDS.indexOf(b.id))};
+const any=()=>A.rooms.size||A.life.size||A.pri.size||A.style||A.budget;
+rank.innerHTML=IDS.map(i=>`<div class="fm-row" data-id="${i}"><img src="${IMG[i]}" alt=""><div><b>${NAME[i]}</b><div class="bar"><i></i></div></div><span class="pct">–</span></div>`).join('');
+const live=()=>{const r=ranked(),has=any();r.forEach((x,idx)=>{const el=rank.querySelector(`[data-id="${x.id}"]`);el.style.transform=`translateY(${idx*58}px)`;el.style.setProperty('--w',has?x.p+'%':'0%');el.querySelector('.pct').textContent=has?x.p+'%':'–';el.classList.toggle('top',has&&idx===0)});
+ const lab=[];STEPS.forEach(st=>{const v=st.type==='multi'?[...A[st.k]]:(A[st.k]?[A[st.k]]:[]);v.forEach(x=>{const o=st.opts.find(y=>y[0]===x);lab.push(o[1])})});tags.innerHTML=lab.map(t=>`<span>${t}</span>`).join('')};
+const valid=()=>{const st=STEPS[step];return st.type==='multi'?A[st.k].size>0:!!A[st.k]};
+const defSq=()=>Math.max(80,[...A.rooms].reduce((a,r)=>Math.max(a,r==='whole'||r==='com'?SQ[r]:a+SQ[r]),0)||400);
+const render=()=>{const st=STEPS[step];
+ const prog=STEPS.map((_,i)=>`<i class="${i<step||(i===step&&valid())?'done':''}"></i>`).join('');
+ const opts=st.opts.map(o=>{const on=st.type==='multi'?A[st.k].has(o[0]):A[st.k]===o[0];
+  return st.icons?`<button type="button" class="fm-opt" aria-pressed="${on}" data-v="${o[0]}"><span class="lb"><span class="ic">${o[2]}</span><span><b>${o[1]}</b><small>${o[3]}</small></span></span><span class="ck">✓</span></button>`
+   :`<button type="button" class="fm-opt" aria-pressed="${on}" data-v="${o[0]}"><span class="ph"><img src="${o[2]}" alt="" loading="lazy"></span><span class="lb"><b>${o[1]}</b></span><span class="ck">✓</span></button>`}).join('');
+ if(st.sqft&&!sqTouched)A.sqft=defSq();
+ card.innerHTML=`<div class="fm-prog">${prog}</div><div class="fm-body ${dir<0?'back':''}"><div class="fm-step">Question ${step+1} of ${STEPS.length}</div><h3 class="fm-q">${st.q}</h3><p class="fm-hint">${st.hint}</p><div class="fm-opts ${st.icons?'icons':''}">${opts}</div>
+  ${st.sqft?`<div class="fm-range"><label for="fmSq"><span>Approximate square feet</span><span><span id="fmSqV">${A.sqft.toLocaleString()}</span> sq ft</span></label><input type="range" id="fmSq" min="50" max="3500" step="10" value="${A.sqft}"></div>`:''}</div>
+  <div class="fm-nav"><button class="back" type="button" id="fmBack" ${step?'':'style="visibility:hidden"'}>← Back</button><small>${st.max?`Up to ${st.max}`:st.type==='multi'?'Select all that apply':'Choose one'}</small><button class="btn btn-ink" type="button" id="fmNext" ${valid()?'':'disabled'}>${step===STEPS.length-1?'See my match →':'Next →'}</button></div>`;
+ live()};
+const est=id=>{const m=MATS.find(x=>x.id===id);const t=(m.rate+m.inst)*A.sqft;return [t*.85,t*1.15]};
+const money0=n=>'$'+Math.round(n/50)*50>=0?'$'+(Math.round(n/50)*50).toLocaleString():'';
+const reasons=id=>{const r=[];const has=(k,v)=>A[k] instanceof Set?A[k].has(v):A[k]===v;
+ const R={vinyl:[['pri','water','100% waterproof, made for kitchens, baths and accidents'],['life','pets','Scratch-resistant wear layer stands up to claws'],['life','kids','Tough, quiet and easy to wipe clean'],['rooms','whole','Flows beautifully through a whole home'],['budget','mid','Great value for a premium look']],
+  hardwood:[['pri','wood','Genuine wood grain and character'],['pri','last','Can be refinished to last for generations'],['style','warm','Warm, natural tones that never date'],['budget','prem','A premium investment that adds value'],['rooms','living','A classic choice for living spaces']],
+  carpet:[['pri','soft','Softest and warmest underfoot'],['rooms','bed','Perfect for quiet, cozy bedrooms'],['life','pets','Pet Defense options built for four-legged family'],['life','aging','Cushioned comfort with sure footing'],['budget','value','Comfort at a friendly price']],
+  tile:[['pri','water','Fully waterproof and stain-proof'],['pri','last','Lasts for decades with the right care'],['rooms','bath','Made for bathrooms and laundry'],['style','stone','Real stone and porcelain looks'],['rooms','kitchen','Handles heavy kitchen traffic']],
+  laminate:[['pri','budget','The most wood look for the money'],['life','kids','Highly scratch-resistant surface'],['life','rental','Durable and fast to install between tenants'],['budget','value','Budget-friendly without looking it'],['style','gray','Clean, modern finishes']]}[id];
+ R.forEach(([k,v,t])=>{if(has(k,v))r.push(t)});if(r.length<3)r.push(...[`Installed by our hand-picked crews`,`Free in-home measure and estimate`,`See it in your room with our Room Visualizer`].slice(0,3-r.length));return r.slice(0,4)};
+const results=()=>{const r=ranked(),w=r[0],[lo,hi]=est(w.id),m=MATS.find(x=>x.id===w.id);const prods=PRODUCTS.filter(p=>p.mat===w.id);
+ card.innerHTML=`<div class="fm-prog">${STEPS.map(()=>'<i class="done"></i>').join('')}</div><div class="fm-res"><div class="fm-step">Your Floor Match</div>
+ <div class="fm-win"><div class="pic"><img src="${m.img}" alt="${m.name}"><div class="fm-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="40" cy="40" r="40" transform="translate(6 6)"/><circle class="fg" id="fmRingFg" cx="40" cy="40" r="40" transform="translate(6 6)"/></svg><div><b>${w.p}%</b><small>MATCH</small></div></div></div>
+ <div><h3>${m.name}</h3><ul class="fm-why">${reasons(w.id).map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="fm-est">Ballpark for ~${A.sqft.toLocaleString()} sq ft, installed: <b>${'$'+(Math.round(lo/50)*50).toLocaleString()} – ${'$'+(Math.round(hi/50)*50).toLocaleString()}</b></div><p class="fm-note">Sample estimate for this concept. Your free in-home measure gives exact pricing.</p></div></div>
+ ${prods.length?`<div class="fm-prods">${prods.map(p=>`<div><img src="${p.img}" alt=""><p>${p.name}</p></div>`).join('')}</div>`:''}
+ <div class="fm-alts">${r.slice(1,3).map(x=>`<div class="fm-alt"><img src="${IMG[x.id]}" alt=""><div><b>${NAME[x.id]}</b><small>Also a strong fit</small></div><span>${x.p}%</span></div>`).join('')}</div>
+ <div class="fm-acts"><button class="btn btn-red" type="button" id="fmBook">Book a free measure with these samples</button><button class="btn btn-line" type="button" id="fmSamples">Just send me samples</button><button class="btn" style="background:none" type="button" id="fmRestart">Start over</button></div>
+ <form class="fm-mail" id="fmMail"><input type="email" required placeholder="Email me my results" aria-label="Email address"><button class="btn btn-ink" type="submit">Send</button></form><p class="fm-note" id="fmMailMsg" aria-live="polite"></p></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const fg=$('#fmRingFg');if(fg)fg.style.strokeDashoffset=251*(1-w.p/100)}));
+ const sampleNames=()=>[w.id,r[1].id].map(id=>MATS.find(x=>x.id===id).name);
+ $('#fmBook').onclick=()=>{sampleNames().forEach(n=>{if(!cart.samples.includes(n)&&cart.samples.length<5)cart.samples.push(n)});syncCount();stage=1;openCart()};
+ $('#fmSamples').onclick=()=>sampleNames().forEach(n=>addSample(n));
+ $('#fmRestart').onclick=()=>{A.rooms.clear();A.life.clear();A.pri.clear();A.style=A.budget=A.time=null;sqTouched=false;step=0;dir=-1;render()};
+ $('#fmMail').onsubmit=e=>{e.preventDefault();$('#fmMailMsg').textContent='Sent! Check your inbox for your Floor Match. (Concept demo: connect to Wix forms.)';e.target.reset()};
+ live()};
+card.addEventListener('click',e=>{const o=e.target.closest('.fm-opt');if(o){const st=STEPS[step],v=o.dataset.v;
+  if(st.type==='multi'){const s=A[st.k];if(s.has(v))s.delete(v);else{if(st.max&&s.size>=st.max)s.delete([...s][0]);s.add(v)}}else A[st.k]=v;
+  card.querySelectorAll('.fm-opt').forEach(b=>b.setAttribute('aria-pressed',st.type==='multi'?A[st.k].has(b.dataset.v):A[st.k]===b.dataset.v));
+  $('#fmNext').disabled=!valid();card.querySelectorAll('.fm-prog i')[step].classList.toggle('done',valid());live();
+  if(st.type==='single'&&!st.sqft)setTimeout(()=>{if(STEPS[step]===st&&valid()){step++;dir=1;render()}},420);return}
+ if(e.target.id==='fmNext'&&valid()){if(step<STEPS.length-1){step++;dir=1;render()}else results()}
+ if(e.target.id==='fmBack'&&step>0){step--;dir=-1;render()}});
+card.addEventListener('input',e=>{if(e.target.id==='fmSq'){sqTouched=true;A.sqft=+e.target.value;$('#fmSqV').textContent=A.sqft.toLocaleString()}});
+render();
+/* hero finder hands its answers to Floor Match */
+$('#fGo').addEventListener('click',()=>{const map={living:'living',kitchen:'kitchen',bath:'bath',bed:'bed'};A.rooms.clear();A.rooms.add(map[fState.room]||'living');A.life.clear();A.pri.clear();
+ fState.life.forEach(l=>{if(l==='pets')A.life.add('pets');if(l==='kids')A.life.add('kids');if(l==='water')A.pri.add('water');if(l==='soft')A.pri.add('soft')});
+ step=A.life.size?2:1;dir=1;render()});
+}
 
 /* ---------- CONTACT + OPEN NOW ---------- */
 $('#ocForm').addEventListener('submit',e=>{e.preventDefault();$('#ocMsg').textContent='Thanks! A Lakeside flooring expert will call you back during showroom hours. (Concept demo: connect to Wix forms.)';e.target.reset()});
