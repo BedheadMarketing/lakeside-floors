@@ -599,7 +599,7 @@ img.fail{opacity:0}
           <div class="ch-body"><div><div class="ch-yr">20 yrs</div><h3>The same trusted crews.</h3><p>Our tile, wood and countertop installers are hand-picked and have worked with the Hoyts for about two decades, known for attention to detail, punctuality and professionalism. No strangers in your home.</p></div></div>
         </article>
         <article class="ch">
-          <div class="ch-img"><img src="img/storefront.jpg" alt="Lakeside Floors To Go showroom storefront in Huffman, Texas" loading="lazy"></div>
+          <div class="ch-img"><img src="img/storefront.jpg" alt="Lakeside Floors To Go showroom storefront in Huffman, Texas" loading="lazy" style="object-position:44% 50%"></div>
           <div class="ch-body"><div><div class="ch-yr">2019</div><h3>A new home, just over the bridge.</h3><p>Customers kept coming back, so we built a bigger showroom on FM 1960, just over the bridge into Huffman. More room to see, touch and compare every floor in person.</p></div></div>
         </article>
         <article class="ch">
@@ -1019,11 +1019,12 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 <!-- ============ VISIT ============ -->
 <style>
 .visit{background:var(--mist)}
-.v-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:44px}
-.v-card{background:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);border:1px solid var(--line)}
-.v-store{border-radius:24px;overflow:hidden;position:relative;min-height:300px}
-.v-store img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.v-store .pin-card{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(251,250,247,.95);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.v-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:44px}
+.v-card{background:#fff;border-radius:24px;padding:clamp(22px,3vw,40px);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.v-card{grid-template-columns:1fr}}
+.v-store{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:1900/698;min-height:260px;box-shadow:var(--shadow)}
+.v-store img{width:100%;height:100%;object-fit:cover;object-position:45% 60%;position:absolute;inset:0}
+.v-store .pin-card{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);right:auto;width:min(460px,calc(100% - 28px));box-shadow:var(--shadow);background:rgba(251,250,247,.95);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .hours{display:grid;gap:8px;margin:16px 0 24px}
 .hours div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:15px}
 .hours b{white-space:nowrap}
@@ -1045,9 +1046,12 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
         <div class="pin-card"><div><b>12118 FM 1960 E</b><br><span style="font-size:14px;color:#5a666d">Huffman, TX 77336</span></div><a class="btn btn-ink" style="min-height:44px" href="https://www.google.com/maps/search/Lakeside%20Floors%20To%20Go,%2012118%20FM%201960%20E,%20HUFFMAN,%20TX%2077336" target="_blank" rel="noopener">Directions</a></div>
       </div>
       <div class="v-card reveal">
+       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Showroom hours</h3><span class="open-now" id="openNow">Checking…</span></div>
         <div class="hours"><div><span>Monday</span><b>10am – 4pm</b></div><div><span>Tuesday – Friday</span><b>10am – 5pm</b></div><div><span>Saturday</span><b>By appointment</b></div><div><span>Sunday</span><b>Closed</b></div></div>
-        <form class="form" id="contactForm">
+        <p style="font-size:15px">Call <a href="tel:2813249032"><b>(281) 324-9032</b></a> or stop by 12118 FM 1960 E, just over the bridge into Huffman.</p>
+       </div>
+        <form class="form" id="contactForm" style="align-content:start">
           <input class="full" required placeholder="Your name" aria-label="Your name" autocomplete="name">
           <input required type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel">
           <input required type="email" placeholder="Email" aria-label="Email" autocomplete="email">
@@ -1056,7 +1060,6 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
           <button class="btn btn-red full" type="submit">Request a call back</button>
           <p class="full" id="formMsg" style="font-size:14px;color:var(--lake);font-weight:700" aria-live="polite"></p>
         </form>
-        <p style="font-size:15px;margin-top:6px">Or call <a href="tel:2813249032"><b>(281) 324-9032</b></a></p>
       </div>
     </div>
   </div>
@@ -1243,7 +1246,7 @@ const about=`<section class="mp" id="mp-about" data-k="about"><div class="wrap m
  <a class="mfam st" style="--k:0" href="#story"><img src="img/hoyt-family-2022.jpg" alt="The Hoyt family"><span class="lbl"><b>Meet the Hoyts</b>Family-owned in Huffman since 2000.</span></a>
  <div><p class="mh st" style="--k:1">Our story</p><div class="mtl">${[['1997','A builder walks away','Kenny and Colleen help their neighbors'],['2000','Lakeside Floors opens','A shared space, a big promise'],['2019','The new showroom','Just over the bridge on FM 1960'],['Today','Still family','Floors, countertops and remodels']].map((t,i)=>`<a class="st" style="--k:${i+2}" href="#story"><b>${t[0]}</b><span>${t[1]}</span><small>${t[2]}</small></a>`).join('')}</div></div>
  <div><p class="mh st" style="--k:2">More about us</p><div class="mlinks">${[['Customer reviews','#reviews'],['Why shop local','#unfold'],['Countertops & remodels','#visit'],['Get directions','#visit']].map((l,i)=>`<a class="st" style="--k:${i+3}" href="${l[1]}">${l[0]}<span>→</span></a>`).join('')}</div>
-  <div class="mhours st" style="--k:7"><b>Showroom hours</b><div><span>Monday</span><span>10am – 4pm</span></div><div><span>Tue – Fri</span><span>10am – 5pm</span></div><div><span>Saturday</span><span>By appointment</span></div><div style="margin-top:8px;opacity:1"><span>12118 FM 1960 E, Huffman</span></div></div></div>
+  <div class="mhours st" style="--k:7"><img src="img/storefront.jpg" alt="Lakeside Floors showroom" style="width:calc(100% + 32px);margin:-16px -16px 12px;height:86px;object-fit:cover;object-position:45% 55%;border-radius:16px 16px 0 0;display:block"><b>Showroom hours</b><div><span>Monday</span><span>10am – 4pm</span></div><div><span>Tue – Fri</span><span>10am – 5pm</span></div><div><span>Saturday</span><span>By appointment</span></div><div style="margin-top:8px;opacity:1"><span>12118 FM 1960 E, Huffman</span></div></div></div>
 </div></section>`;
 MI.innerHTML=shop+sale+com+about;
 
