@@ -1446,9 +1446,10 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='Ar
 /* ---------- ROOMVO POPUP ---------- */
 {const pop=document.getElementById('rvPop'),body=document.getElementById('rvBody');let loaded=false,lastFocus=null;
  const url='https://www.roomvo.com/my/lakesidefloors/?locale=en-us&iframe_id=lfRoomvo&domain=www.lakesidefloors.com&version=1';
- const load=()=>{if(loaded)return;loaded=true;const f=document.createElement('iframe');f.id='lfRoomvo';f.title='Lakeside Room Visualizer';f.allow='camera; fullscreen; clipboard-write';f.src=url;f.addEventListener('load',()=>setTimeout(()=>{const l=body.querySelector('.rvp-load');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),400)}},2600));body.prepend(f)};
+ let fl=false,shownAt=0;const tryHide=()=>{if(!fl||!shownAt)return;const wait=Math.max(0,shownAt+3800-Date.now());setTimeout(()=>{const l=body.querySelector('.rvp-load');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),400)}},wait)};
+ const load=()=>{if(loaded)return;loaded=true;const f=document.createElement('iframe');f.id='lfRoomvo';f.title='Lakeside Room Visualizer';f.allow='camera; fullscreen; clipboard-write';f.src=url;f.addEventListener('load',()=>{fl=true;tryHide()});body.prepend(f)};
  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(load,800)}}),{rootMargin:'300px'}).observe(document.getElementById('visualize'));
- const open=()=>{lastFocus=document.activeElement;load();
+ const open=()=>{lastFocus=document.activeElement;load();if(!shownAt){shownAt=Date.now();tryHide()}
   pop.classList.add('open');pop.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(()=>pop.querySelector('.x').focus(),50)};
  const close=()=>{pop.classList.remove('open');pop.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus?.focus?.()};
  document.addEventListener('click',e=>{const t=e.target.closest('[data-roomvo]');if(t){e.preventDefault();open()}});
