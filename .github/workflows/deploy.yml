@@ -5,21 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -30,10 +24,9 @@ jobs:
             [ -z "$name" ] && continue
             if [ ! -s "img/$name" ]; then
               echo "Downloading $name"
-              curl -fsSL -A "Mozilla/5.0" -o "img/$name" "$url" || echo "FAILED: $name"
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o "img/$name" "$url" || echo "FAILED: $name"
             fi
           done < images.txt
-          ls -la img
 
       - name: Commit new images back to the repo
         run: |
@@ -42,9 +35,19 @@ jobs:
           git add img
           git diff --cached --quiet || (git commit -m "Add downloaded site images [skip ci]" && git push)
 
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
