@@ -1437,6 +1437,7 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 @media(max-width:900px){.v-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
 </style>
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="trk" cx="29" cy="29" r="25"/><circle class="bar" cx="29" cy="29" r="25"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip">Back to top</span></button>
 <div class="slb" id="slb" role="dialog" aria-modal="true" aria-label="Showroom photos" aria-hidden="true"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous photo">←</button><button class="nx" type="button" aria-label="Next photo">→</button><figure><img alt=""><figcaption><b></b><span></span></figcaption><a class="fbl" href="https://www.facebook.com/lakesidefloorstogo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2C16.5 2.1 15.4 2 14.3 2 11.8 2 10 3.5 10 6.3V8H7v3.6h3V22h4V11.6h2.9l.5-3.6z"/></svg>See it on Facebook &amp; join the conversation →</a></figure></div>
 <section class="band visit" id="visit">
   <div class="wrap">
@@ -1545,6 +1546,20 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .done-box{text-align:center;padding:30px 6px}
 .done-box .ck{width:84px;height:84px;border-radius:50%;background:var(--lake);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 20px;animation:pop .6s var(--ease)}
 @keyframes pop{from{transform:scale(0)}}
+.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(12,18,22,.55);opacity:0;visibility:hidden;transform:translateY(18px) scale(.85);transition:opacity .4s,visibility .4s,transform .5s var(--ease),background .3s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--red)}
+.totop svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop .ring circle{fill:none;stroke-width:2.5}
+.totop .ring .trk{stroke:rgba(255,255,255,.14)}
+.totop .ring .bar{stroke:var(--oak2);stroke-linecap:round;stroke-dasharray:157.08;stroke-dashoffset:calc(157.08 * (1 - var(--tp,0)));transition:stroke .3s}
+.totop:hover .ring .bar{stroke:#fff}
+.totop .ar{width:20px;height:20px;transition:transform .35s var(--ease)}
+.totop:hover .ar{transform:translateY(-3px)}
+.totop .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;padding:7px 11px;border-radius:8px;opacity:0;pointer-events:none;transform:translateX(6px);transition:.3s var(--ease)}
+.totop:hover .tip,.totop:focus-visible .tip{opacity:1;transform:none}
+body.lb-open .totop,body:has(.drawer.open) .totop{opacity:0;visibility:hidden}
+@media(max-width:600px){.totop{width:50px;height:50px}.totop .tip{display:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;z-index:99;font-weight:600;font-size:14px;transition:transform .5s var(--ease);display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:92vw}
 .toast.show{transform:translate(-50%,0)}
 .toast button{background:none;border:0;color:var(--oak2);font-weight:800;min-height:36px}
@@ -1751,6 +1766,11 @@ const onScroll=()=>{scrollFx();
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 addEventListener('resize',()=>{sizePin();onScroll()});
 addEventListener('load',()=>{sizePin();onScroll()});sizePin();onScroll();
+
+/* back to top: appears after the hero, ring shows page progress */
+{const b=document.getElementById('toTop');if(b){const upd=()=>{const max=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('show',scrollY>innerHeight*.9);b.style.setProperty('--tp',(max>0?Math.min(1,scrollY/max):0).toFixed(4))};
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+ b.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:rm?'auto':'smooth'});document.documentElement.style.scrollBehavior='';(document.querySelector('.skip,.logo,a')||document.body).focus({preventScroll:true})})}}
 
 /* lightbox: showroom gallery + facebook feed */
 {const lb=document.getElementById('slb');if(lb){let L=[],i=0,last=null;const im=lb.querySelector('img'),cb=lb.querySelector('figcaption b'),cs=lb.querySelector('figcaption span');
