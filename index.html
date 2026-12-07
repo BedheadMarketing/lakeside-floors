@@ -339,6 +339,18 @@ img.fail{opacity:0}
 .hs{position:absolute;inset:0;background-position:center 60%;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.6s ease;transform-origin:center 70%}
 .hs.on{opacity:1;z-index:1}
 .hs.zoom{animation:kenburns 9s ease-out both}
+.htimer{position:absolute;left:0;right:0;top:calc(78px + 18px);z-index:3}
+.htimer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.htimer button.ht{background:none;border:0;color:#fff;text-align:left;padding:0;min-height:44px;display:flex;flex-direction:column;gap:10px;cursor:pointer;opacity:.6;transition:opacity .4s}
+.htimer button.ht.on,.htimer button.ht:hover{opacity:1}
+.htimer .bar{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.htimer .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:3px}
+.htimer .ht.on .bar i{width:calc(var(--hp,0) * 100%)}
+.htimer .ht.done .bar i{width:100%}
+.htimer .lb{display:flex;gap:10px;align-items:baseline;font-size:13px;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.htimer .lb b{font-family:var(--serif);font-weight:400;font-size:18px}
+.htimer .lb small{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.htimer .lb small{display:none}}
 .intro-on .hs,.intro-on .hero h1 .ln span,.intro-on .finder{animation-play-state:paused}
 @keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1.02)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,18,22,.62) 0%,rgba(12,18,22,.25) 55%,rgba(12,18,22,0) 80%),linear-gradient(180deg,rgba(12,18,22,.5) 0%,rgba(12,18,22,.1) 35%,rgba(12,18,22,.8) 100%)}
@@ -366,24 +378,8 @@ img.fail{opacity:0}
 .hero-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25)}
 .hero-stats div{font-size:13px;opacity:.85}
 .hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;opacity:1}
-.htimer{position:absolute;right:clamp(18px,3vw,40px);top:calc(78px + 5vh);z-index:3;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
-.htimer button.ht{background:none;border:0;color:#fff;display:grid;grid-template-columns:auto 3px;gap:12px;align-items:center;text-align:right;padding:4px 0;min-height:44px;opacity:.55;transition:opacity .4s}
-.htimer button.ht.on,.htimer button.ht:hover{opacity:1}
-.htimer .lb b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1}
-.htimer .lb small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s}
-.htimer .ht.on .lb small{max-height:20px;opacity:.9;margin-top:4px}
-.htimer .bar{width:3px;height:52px;border-radius:3px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
-.htimer .bar i{position:absolute;left:0;right:0;top:0;height:0;background:#fff;border-radius:3px}
-.htimer .ht.on .bar i{height:calc(var(--hp,0) * 100%)}
-.htimer .hctl{display:flex;gap:6px;margin-top:4px}
-.htimer .hctl button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;font-size:12px;transition:background .3s}
-.htimer .hctl button:hover{background:rgba(255,255,255,.25)}
-.hring{position:relative;width:36px;height:36px}
-.hring svg{position:absolute;inset:0;transform:rotate(-90deg);pointer-events:none}
-.hring circle{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:107;stroke-dashoffset:calc(107 - var(--hp,0) * 107)}
-.htimer .hcount{font-size:12px;font-weight:700;color:#fff;opacity:.8;font-variant-numeric:tabular-nums;margin-top:2px}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:900px){.hero-row{grid-template-columns:1fr}.htimer{top:auto;bottom:auto;top:110px;transform:none;flex-direction:row;gap:6px;align-items:center}.htimer .lb{display:none}.htimer button.ht{grid-template-columns:28px;min-height:30px}.htimer .bar{width:28px;height:3px}.htimer .ht.on .bar i{height:100%;width:calc(var(--hp,0) * 100%)}.htimer .bar i{bottom:0;right:auto;height:100%;width:0}.htimer .hctl,.htimer .hcount{display:none}}
+@media(max-width:900px){.hero-row{grid-template-columns:1fr}}
 </style>
 <header class="hero" id="top">
   <div class="hero-bg" id="heroBg" role="img" aria-label="Rooms with beautiful new floors">
@@ -391,13 +387,7 @@ img.fail{opacity:0}
     <div class="hs" style="background-image:url('img/hero-kitchen.jpg')"></div>
     <div class="hs" style="background-image:url('img/hero-hall.jpg');background-position:center 70%"></div>
   </div>
-  <div class="htimer" id="htimer" aria-label="Hero slideshow">
-    <button class="ht on" type="button" data-s="0" aria-label="Slide 1: Living room"><span class="lb"><b>01</b><small>Living room · Hardwood</small></span><span class="bar"><i></i></span></button>
-    <button class="ht" type="button" data-s="1" aria-label="Slide 2: Open kitchen"><span class="lb"><b>02</b><small>Open kitchen · Wide-plank oak</small></span><span class="bar"><i></i></span></button>
-    <button class="ht" type="button" data-s="2" aria-label="Slide 3: Formal hall"><span class="lb"><b>03</b><small>Formal hall · Polished hardwood</small></span><span class="bar"><i></i></span></button>
-    <div class="hctl"><button type="button" id="hPrev" aria-label="Previous slide">‹</button><span class="hring"><button type="button" id="hPlay" aria-label="Pause slideshow" style="width:36px;height:36px">❚❚</button><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17"/></svg></span><button type="button" id="hNext" aria-label="Next slide">›</button></div>
-    <div class="hcount" id="hCount">0:07</div>
-  </div>
+  <div class="htimer" id="htimer" aria-label="Hero slideshow"><div class="wrap"><button class="ht on" type="button" data-s="0" aria-label="Slide 1: Living room"><span class="bar"><i></i></span><span class="lb"><b>01</b><small>Living room · Hardwood</small></span></button><button class="ht" type="button" data-s="1" aria-label="Slide 2: Open kitchen"><span class="bar"><i></i></span><span class="lb"><b>02</b><small>Open kitchen · Wide-plank oak</small></span></button><button class="ht" type="button" data-s="2" aria-label="Slide 3: Formal hall"><span class="bar"><i></i></span><span class="lb"><b>03</b><small>Formal hall · Polished hardwood</small></span></button></div></div>
   <div class="wrap">
     <div class="hero-row">
       <div>
@@ -1359,13 +1349,11 @@ calc();
 
 /* ---------- HERO SLIDER ---------- */
 {const slides=$$('#heroBg .hs'),btns=$$('#htimer .ht'),T=7000,box=$('#htimer'),root=document.documentElement;let i=0,t0=performance.now(),paused=false,acc=0,last=performance.now();
- const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on','zoom')}else s.classList.remove('on')});btns.forEach((b,k)=>b.classList.toggle('on',k===i));acc=0};
+ const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on','zoom')}else s.classList.remove('on')});btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});acc=0};
  btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.s)));
- $('#hPrev').onclick=()=>go(i-1);$('#hNext').onclick=()=>go(i+1);
- const play=$('#hPlay');play.onclick=()=>{paused=!paused;play.textContent=paused?'▶':'❚❚';play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){paused=true;play.textContent='▶'}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){paused=true}
  const loop=now=>{const dt=now-last;last=now;if(!paused&&!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight)acc+=dt;
-  if(acc>=T)go(i+1);const k=Math.min(1,acc/T);box.style.setProperty('--hp',k.toFixed(4));$('#hCount').textContent='0:0'+Math.max(0,Math.ceil((T-acc)/1000));requestAnimationFrame(loop)};
+  if(acc>=T)go(i+1);const k=Math.min(1,acc/T);box.style.setProperty('--hp',k.toFixed(4));requestAnimationFrame(loop)};
  requestAnimationFrame(loop);}
 /* ---------- MONTHLY SPECIAL ---------- */
 {const now=4.29,was=5.19,el=$('#spNow');$('#spSave').textContent='Save '+Math.round((1-now/was)*100)+'%';
