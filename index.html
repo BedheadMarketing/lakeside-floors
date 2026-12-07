@@ -1097,13 +1097,13 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 
 <!-- ============ MANIFESTO: words light up as you scroll ============ -->
 <style>
-.mani{position:relative;height:230vh;background:#0e0c0a;color:#fff;--g:1;--z:1.14;--ov:.7;--so:0}
+.mani{position:relative;height:230vh;background:#0e0c0a;color:#fff;--g:1;--z:1.14;--ov:.6;--so:0}
 .mani .mani-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center}
 .mani .mani-bg{position:absolute;inset:0;overflow:hidden}
 .mani .mani-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:grayscale(var(--g)) contrast(calc(1 + var(--g)*.12)) brightness(calc(.92 + (1 - var(--g))*.08));transform:scale(var(--z));will-change:transform,filter}
-.mani .mani-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at 50% 50%,rgba(10,9,8,calc(var(--ov) + .08)) 0%,rgba(10,9,8,calc(var(--ov) - .12)) 70%,rgba(10,9,8,calc(var(--ov) + .1)) 100%)}
+.mani .mani-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 52%,rgba(8,7,6,.55) 0%,rgba(8,7,6,.2) 75%,rgba(8,7,6,0) 100%),linear-gradient(rgba(8,7,6,var(--ov)),rgba(8,7,6,var(--ov)))}
 .mani .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.mani .kicker{color:var(--oak2);justify-content:center}
+.mani .kicker{color:#e9cfa8;text-shadow:0 1px 12px rgba(0,0,0,.5);justify-content:center}
 .mani .kicker::after{content:"";width:28px;height:1px;background:currentColor;display:inline-block}
 .mani p{font-family:var(--serif);font-size:clamp(32px,4.3vw,68px);line-height:1.14;max-width:24ch;letter-spacing:-.01em;margin:.35em auto 0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .mani p span{opacity:.2;transition:opacity .3s,color .3s}
@@ -1114,7 +1114,7 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 .mani .mani-sign b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
 .mani .mani-sign small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 @media(max-width:700px){.mani{height:200vh}.mani p{max-width:none}}
-@media(prefers-reduced-motion:reduce){.mani{height:auto;--g:0;--z:1;--ov:.6;--so:1}.mani .mani-stick{position:relative;height:auto;padding:140px 0}}
+@media(prefers-reduced-motion:reduce){.mani{height:auto;--g:0;--z:1;--ov:.45;--so:1}.mani .mani-stick{position:relative;height:auto;padding:140px 0}}
 </style>
 <section class="mani" id="promise" aria-label="Our promise"><div class="mani-stick">
   <div class="mani-bg"><img src="img/lifestyle-room.jpg" alt="" loading="lazy"></div>
@@ -1676,7 +1676,7 @@ const scrollFx=()=>{
  /* manifesto words */
  {const sec=document.getElementById('promise'),ws=maniW();if(sec){if(still){ws.forEach(w=>w.classList.add('on'))}else{const r=sec.getBoundingClientRect(),p=clamp01(-r.top/(sec.offsetHeight-innerHeight)),pre=clamp01((innerHeight-r.top)/innerHeight),
    k=clamp01((p-.02)/.55),n=Math.round(k*ws.length),c=clamp01((p-.5)/.38),ce=c*c*(3-2*c);ws.forEach((w,i)=>w.classList.toggle('on',i<n));
-   sec.style.setProperty('--g',(1-ce).toFixed(3));sec.style.setProperty('--z',(1.14-.06*pre-.08*p).toFixed(4));sec.style.setProperty('--ov',(.72-.2*ce).toFixed(3));sec.style.setProperty('--so',clamp01((p-.6)/.14).toFixed(3))}}}
+   sec.style.setProperty('--g',(1-ce).toFixed(3));sec.style.setProperty('--z',(1.14-.06*pre-.08*p).toFixed(4));sec.style.setProperty('--ov',(.6-.18*ce).toFixed(3));sec.style.setProperty('--so',clamp01((p-.6)/.14).toFixed(3))}}}
 };
 const onScroll=()=>{scrollFx();
   const y=scrollY;nav.classList.toggle('solid',y>innerHeight*.75-80);
