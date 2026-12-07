@@ -68,32 +68,44 @@ p{margin:0}
 .no-intro #intro{display:none}
 .intro-on body{overflow:hidden}
 .in-planks{position:absolute;inset:0;display:flex;flex-direction:column}
-.in-planks i{flex:1;--pw:38vw;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--pw) - 2px),rgba(92,62,30,.28) calc(var(--pw) - 2px) var(--pw)),linear-gradient(180deg,rgba(255,255,255,.35),transparent 35%,rgba(70,45,20,.08)),repeating-linear-gradient(0deg,rgba(120,80,40,.06) 0 1px,transparent 1px 5px),linear-gradient(90deg,#ecdcc2,#e4d0b1 40%,#eedfc6 70%,#e2cdaa);background-position:var(--off,0) 0;border-bottom:1px solid rgba(92,62,30,.2);transition:transform .85s cubic-bezier(.7,0,.25,1)}
+#intro{background:#2b2119}
+.in-planks i{flex:1;display:block;position:relative;overflow:hidden;transition:transform .85s cubic-bezier(.7,0,.25,1)}
+.in-planks u{display:flex;height:100%;text-decoration:none;animation:inLayL .62s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--r) * 55ms)}
+.in-planks i:nth-child(even) u{animation-name:inLayR}
+@keyframes inLayL{from{transform:translateX(-104%)}to{transform:none}}
+@keyframes inLayR{from{transform:translateX(104%)}to{transform:none}}
+.in-planks b{flex:none;height:100%;width:var(--w);background:url("img/intro-oak.jpg") var(--bx) var(--by)/1700px auto,linear-gradient(90deg,#e6d2b2,#dcc39d);filter:sepia(var(--se)) brightness(var(--br)) saturate(1.08);box-shadow:inset 0 2px 0 rgba(255,250,240,.38),inset 0 -2px 0 rgba(60,35,12,.32),inset 2px 0 0 rgba(255,250,240,.2),inset -2px 0 0 rgba(60,35,12,.34)}
+.in-sheen,.in-vig{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .4s}
+.in-sheen{background:linear-gradient(105deg,transparent 32%,rgba(255,248,236,.42) 47%,rgba(255,248,236,.08) 55%,transparent 64%);background-size:260% 100%;animation:inSheen 2.8s .55s ease-in-out both}
+@keyframes inSheen{from{background-position:115% 0}to{background-position:-15% 0}}
+.in-vig{background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(255,250,242,.62),rgba(255,250,242,.2) 55%,transparent 75%),radial-gradient(ellipse at center,transparent 55%,rgba(45,26,10,.38))}
+#intro.out .in-sheen,#intro.out .in-vig{opacity:0}
 #intro.out .in-planks i:nth-child(odd){transform:translateX(-102%)}
 #intro.out .in-planks i:nth-child(even){transform:translateX(102%)}
 .in-logo{position:relative;z-index:2;display:flex;align-items:center;gap:calc(var(--H)*.06);transition:opacity .45s,transform .6s var(--ease)}
 #intro.out .in-logo{opacity:0;transform:scale(1.05) translateY(-10px)}
 .in-mark{position:relative;height:var(--H);width:calc(var(--H)*.91);flex:none}
-.in-mark img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.6) rotate(-14deg);animation:inMark .75s .85s cubic-bezier(.3,1.5,.5,1) forwards}
+.in-mark img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.6) rotate(-14deg);animation:inMark .75s 1.4s cubic-bezier(.3,1.5,.5,1) forwards}
 .in-sw{position:absolute;left:6%;bottom:6%;width:68%;height:68%;border-radius:3px;transform-origin:2% 98%;opacity:0;box-shadow:0 6px 14px rgba(60,35,10,.25);animation:inFan 1.25s var(--ease) forwards}
-.in-sw:nth-child(1){background:#a5112c;--r:-44deg;animation-delay:.15s}
-.in-sw:nth-child(2){background:#12408f;--r:-32deg;animation-delay:.25s}
-.in-sw:nth-child(3){background:#d9737d;--r:-20deg;animation-delay:.35s}
-.in-sw:nth-child(4){background:#6f97c9;--r:-8deg;animation-delay:.45s}
+.in-sw:nth-child(1){background:#a5112c;--r:-44deg;animation-delay:.7s}
+.in-sw:nth-child(2){background:#12408f;--r:-32deg;animation-delay:.8s}
+.in-sw:nth-child(3){background:#d9737d;--r:-20deg;animation-delay:.9s}
+.in-sw:nth-child(4){background:#6f97c9;--r:-8deg;animation-delay:1s}
 @keyframes inFan{0%{opacity:0;transform:translateY(30px) rotate(0)}25%{opacity:1;transform:rotate(0)}65%{opacity:1;transform:rotate(var(--r))}100%{opacity:0;transform:rotate(calc(var(--r)*.3))}}
 @keyframes inMark{to{opacity:1;transform:none}}
 .in-word{position:relative;height:calc(var(--H)*1.03)}
-.in-word img{height:100%;width:auto;display:block;clip-path:inset(0 100% 0 0);animation:inWipe 1.05s 1.15s cubic-bezier(.75,0,.2,1) forwards}
-.in-roll{position:absolute;top:-8%;bottom:-8%;left:0;width:clamp(6px,.8vw,11px);border-radius:6px;background:linear-gradient(90deg,#6f4520,#d8b48a 45%,#8a5a2b);box-shadow:4px 8px 18px rgba(60,35,10,.35);opacity:0;animation:inRoll 1.05s 1.15s cubic-bezier(.75,0,.2,1) forwards}
+.in-word img{height:100%;width:auto;display:block;clip-path:inset(0 100% 0 0);animation:inWipe 1.05s 1.7s cubic-bezier(.75,0,.2,1) forwards}
+.in-roll{position:absolute;top:-8%;bottom:-8%;left:0;width:clamp(6px,.8vw,11px);border-radius:6px;background:linear-gradient(90deg,#6f4520,#d8b48a 45%,#8a5a2b);box-shadow:4px 8px 18px rgba(60,35,10,.35);opacity:0;animation:inRoll 1.05s 1.7s cubic-bezier(.75,0,.2,1) forwards}
 @keyframes inWipe{to{clip-path:inset(0 0 0 0)}}
 @keyframes inRoll{0%{opacity:1;left:0}88%{opacity:1}100%{opacity:0;left:100%}}
-.in-tag{position:absolute;left:0;right:0;top:calc(100% + clamp(14px,2vw,26px));text-align:center;font-weight:700;font-size:clamp(11px,1.1vw,14px);letter-spacing:.22em;color:#6a4b2c;opacity:0;animation:inTag .7s 2.05s var(--ease) forwards;white-space:nowrap}
+.in-tag{position:absolute;left:0;right:0;top:calc(100% + clamp(14px,2vw,26px));text-align:center;font-weight:700;font-size:clamp(11px,1.1vw,14px);letter-spacing:.22em;color:#6a4b2c;opacity:0;animation:inTag .7s 2.6s var(--ease) forwards;white-space:nowrap}
 @keyframes inTag{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .in-skip{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(18,26,31,.08);border:1px solid rgba(18,26,31,.2);color:#3b2a18;border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;min-height:44px}
 #intro.out .in-skip{opacity:0}
 </style>
 <div id="intro" aria-hidden="true">
   <div class="in-planks" id="inPlanks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="in-sheen"></div><div class="in-vig"></div>
   <div class="in-logo">
     <div class="in-mark"><span class="in-sw"></span><span class="in-sw"></span><span class="in-sw"></span><span class="in-sw"></span><img src="img/logo-mark.png" alt=""></div>
     <div class="in-word"><img src="img/logo-word.png" alt=""><span class="in-roll"></span></div>
@@ -101,7 +113,11 @@ p{margin:0}
   </div>
   <button class="in-skip" id="inSkip" type="button">Skip intro</button>
 </div>
-<script>try{if((sessionStorage.getItem('lfIntro')&&!/intro/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}</script>
+<script>
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}
+/* build oak planks of random lengths, each cut from a different part of the oak photo */
+document.querySelectorAll('#inPlanks i').forEach((row,r)=>{let x=-Math.random()*22,h='';const total=135;while(x<total){const w=16+Math.random()*26;h+=`<b style="--w:${w.toFixed(2)}vw;--bx:${(-Math.random()*900).toFixed(0)}px;--by:${(-Math.random()*900).toFixed(0)}px;--se:${(.12+Math.random()*.22).toFixed(2)};--br:${(.9+Math.random()*.14).toFixed(3)}"></b>`;x+=w}row.innerHTML=`<u style="--r:${r};margin-left:${(-Math.random()*20).toFixed(1)}vw">${h}</u>`});
+</script>
 
 
 <!-- ============ PROMO RIBBON ============ -->
@@ -875,10 +891,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 {const intro=document.getElementById('intro'),root=document.documentElement;
  if(root.classList.contains('no-intro')){intro.remove()}
  else{
-  [...intro.querySelectorAll('.in-planks i')].forEach((r,i)=>{r.style.setProperty('--off',(Math.random()*38).toFixed(1)+'vw');r.style.transitionDelay=(i*55)+'ms'});
-  let done=false;const end=()=>{if(done)return;done=true;intro.classList.add('out');try{sessionStorage.setItem('lfIntro','1')}catch(e){}
+  [...intro.querySelectorAll('.in-planks i')].forEach((r,i)=>{r.style.transitionDelay=(i*55)+'ms'});
+  let done=false;const end=()=>{if(done)return;done=true;intro.classList.add('out');
    setTimeout(()=>root.classList.remove('intro-on'),350);setTimeout(()=>intro.remove(),1400)};
-  setTimeout(end,3000);intro.addEventListener('click',end);
+  setTimeout(end,3700);intro.addEventListener('click',end);
  }}
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;const pill=t.closest('.logo-pill');if(pill)pill.classList.add('fail');else t.classList.add('fail')},true);
 {
