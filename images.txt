@@ -32,6 +32,7 @@ prod-infinity-carpet.jpg https://images.unsplash.com/photo-1770065811597-a21852a
 prod-karndean.jpg https://images.unsplash.com/photo-1611072337226-1140ab367200?auto=format&fit=crop&w=800&q=82&fm=jpg
 prod-petdefense.jpg https://images.unsplash.com/photo-1760615303589-299e2a87c4fa?auto=format&fit=crop&w=800&q=82&fm=jpg
 prod-vicostone.jpg https://images.unsplash.com/photo-1551554781-c46200ea959d?auto=format&fit=crop&w=800&q=82&fm=jpg
+rv-room.jpg https://images.unsplash.com/photo-1787539386490-85a97302af03?auto=format&fit=crop&w=1600&h=1200&q=82&fm=jpg
 split-commercial.jpg https://images.unsplash.com/photo-1758448721149-aa0ce8e1b2c9?auto=format&fit=crop&w=2200&q=82&fm=jpg
 split-residential.jpg https://images.unsplash.com/photo-1758687126690-dac77ab1e196?auto=format&fit=crop&w=2200&q=82&fm=jpg
 story-1997-framing.jpg https://images.unsplash.com/photo-1785585508606-36e0b82f4887?auto=format&fit=crop&w=1200&q=82&fm=jpg
