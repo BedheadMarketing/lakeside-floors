@@ -201,11 +201,10 @@ img.fail{opacity:0}
     </a>
     <div class="links">
       <button type="button" data-mega="shop" aria-expanded="false" aria-controls="mp-shop">Shop floors<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
-      <button type="button" data-mega="sale" class="sale" aria-expanded="false" aria-controls="mp-sale">Holiday sale<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
       <button type="button" data-mega="svc" aria-expanded="false" aria-controls="mp-svc">Services<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
       <button type="button" data-mega="com" aria-expanded="false" aria-controls="mp-com">Commercial<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
       <button type="button" data-mega="about" aria-expanded="false" aria-controls="mp-about">About<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
-      <a href="#visit">Visit</a>
+      <button type="button" data-mega="sale" class="sale" aria-expanded="false" aria-controls="mp-sale">Sale<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
       <span class="nav-ind" id="navInd"></span>
     </div>
     <div class="nav-cta">
@@ -353,7 +352,7 @@ img.fail{opacity:0}
 </div>
 <div class="mnav" id="mnav" aria-hidden="true">
   <button class="close" id="mClose" aria-label="Close menu">✕</button>
-  <a href="#shop">Shop floors</a><div class="mtiles" id="mTiles"></div><a href="#offers">Holiday sale</a><a href="#services">Services</a><a href="#story">Our story</a><a href="#spaces">Commercial</a><a href="#industries">Industries</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+  <a href="#shop">Shop floors</a><div class="mtiles" id="mTiles"></div><a href="#services">Services</a><a href="#story">Our story</a><a href="#spaces">Commercial</a><a href="#industries">Industries</a><a href="#reviews">Reviews</a><a href="#offers">Sale</a>
   <a class="btn btn-red" style="margin-top:24px;font-family:var(--sans);font-size:16px" href="tel:2813249032">Call (281) 324-9032</a>
 </div>
 
@@ -1772,7 +1771,7 @@ MI.innerHTML=shop+sale+svc+com+about;
 /* mobile tiles */
 $('#mTiles').innerHTML=MATS.map(m=>`<a href="#shop" data-go="${m.id}"><img src="${m.img}" alt="">${m.name}</a>`).join('');
 
-const order=['shop','sale','svc','com','about'];let cur=null,tO,tC;
+const order=['shop','svc','com','about','sale'];let cur=null,tO,tC;
 const trig=$$('[data-mega]');
 const moveInd=b=>{if(!b){IND.style.opacity=0;return}const lr=b.parentElement.getBoundingClientRect(),r=b.getBoundingClientRect();IND.style.left=(r.left-lr.left+12)+'px';IND.style.width=(r.width-24)+'px';IND.style.opacity=1};
 const fit=()=>{const p=MI.querySelector('.mp.on');if(p)MEGA.style.setProperty('--mh',p.scrollHeight+'px')};
