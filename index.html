@@ -903,7 +903,7 @@ img.fail{opacity:0}
 .rvp-head .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px}
 .rvp-body{flex:1;position:relative;background:#f5f3ef}
 .rvp-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.rvp-load{position:absolute;inset:0;display:grid;place-items:center;color:#66727a;font-weight:700;font-size:14px}
+.rvp-load{position:absolute;inset:0;z-index:2;background:#f5f3ef;display:grid;place-items:center;color:#66727a;font-weight:700;font-size:14px;transition:opacity .4s}
 .rvp-load i{display:block;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:spSpin .9s linear infinite}
 @media(max-width:700px){.rvp{padding:0}.rvp-box{border-radius:0;height:100%}}
 </style>
@@ -1446,7 +1446,9 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='Ar
 /* ---------- ROOMVO POPUP ---------- */
 {const pop=document.getElementById('rvPop'),body=document.getElementById('rvBody');let loaded=false,lastFocus=null;
  const url='https://www.roomvo.com/my/lakesidefloors/?locale=en-us&iframe_id=lfRoomvo&domain=www.lakesidefloors.com&version=1';
- const open=()=>{lastFocus=document.activeElement;if(!loaded){const f=document.createElement('iframe');f.id='lfRoomvo';f.title='Lakeside Room Visualizer';f.allow='camera; fullscreen; clipboard-write';f.src=url;f.addEventListener('load',()=>body.querySelector('.rvp-load')?.remove());body.append(f);loaded=true}
+ const load=()=>{if(loaded)return;loaded=true;const f=document.createElement('iframe');f.id='lfRoomvo';f.title='Lakeside Room Visualizer';f.allow='camera; fullscreen; clipboard-write';f.src=url;f.addEventListener('load',()=>setTimeout(()=>{const l=body.querySelector('.rvp-load');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),400)}},2600));body.prepend(f)};
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(load,800)}}),{rootMargin:'300px'}).observe(document.getElementById('visualize'));
+ const open=()=>{lastFocus=document.activeElement;load();
   pop.classList.add('open');pop.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(()=>pop.querySelector('.x').focus(),50)};
  const close=()=>{pop.classList.remove('open');pop.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus?.focus?.()};
  document.addEventListener('click',e=>{const t=e.target.closest('[data-roomvo]');if(t){e.preventDefault();open()}});
