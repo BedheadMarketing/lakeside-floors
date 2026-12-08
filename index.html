@@ -1913,7 +1913,7 @@ const INDUSTRIES=[
  {n:'Government & municipal',img:'img/ind-government-v2.jpg',d:'Public buildings, offices and meeting spaces that need professional finishes and long service life.',c:['Carpet','LVT','Stone & tile']},
  {n:'Healthcare & senior living',img:'img/ind-healthcare.jpg',d:'Cleanable, comfortable floors for clinics, offices and senior living, with slip resistance and quiet underfoot in mind.',c:['Sheet & plank vinyl','Low-pile carpet','Porcelain']},
  {n:'Multifamily & property management',img:'img/ind-multifamily.jpg',d:'Fast turns between residents and consistent finishes across units, with waterproof options that hold up to move-ins and move-outs.',c:['Waterproof LVP','Carpet','Unit turns']},
- {n:'Retail & restaurants',img:'img/ind-retail.jpg',d:'Floors that look great to customers and stand up to spills, carts and long hours.',c:['Porcelain tile','Commercial LVT','Entry matting']}
+ {n:'Retail & restaurants',img:'img/ind-retail-v2.jpg',d:'Floors that look great to customers and stand up to spills, carts and long hours.',c:['Porcelain tile','Commercial LVT','Entry matting']}
 ];
 document.getElementById('stack').innerHTML=INDUSTRIES.map((x,i)=>`<article class="icard" style="--i:${i}"><div class="im"><img src="${x.img}" alt="${x.n} flooring" loading="lazy"></div><div class="tx"><div><div class="num">${String(i+1).padStart(2,'0')} / ${String(INDUSTRIES.length).padStart(2,'0')}</div><h3>${x.n}</h3><p>${x.d}</p></div><div><div class="chips2">${x.c.map(t=>`<span>${t}</span>`).join('')}</div><a href="#visit" style="display:inline-block;margin-top:18px">Talk to us about your project →</a></div></div></article>`).join('');
 
