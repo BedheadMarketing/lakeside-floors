@@ -364,7 +364,7 @@ img.fail{opacity:0}
 .hs.on{opacity:1;z-index:1}
 .hs.zoom{animation:kenburns 9s ease-out both}
 .htimer{position:absolute;left:0;right:0;top:calc(78px + 16px);z-index:3}
-.hero .htimer .wrap{padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.hero .htimer .wrap{padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
 .htimer button.ht{background:none;border:0;color:#fff;text-align:left;padding:0;min-height:44px;display:flex;flex-direction:column;gap:10px;cursor:pointer;opacity:.6;transition:opacity .4s}
 .htimer button.ht.on,.htimer button.ht:hover{opacity:1}
 .htimer .bar{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
@@ -426,20 +426,40 @@ img.fail{opacity:0}
 .vcard .vc-hrs div.today{font-weight:800}.vcard .vc-hrs div.today span:first-child{color:var(--ink)}
 .vcard .vc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vcard .vc-btns .btn{min-height:48px;font-size:14px;padding:0 14px}
 .hero-row>aside.hcs{align-self:end}
+.hs-fin{background-position:62% 30%}
+@media(min-width:901px){.hs-fin{background-size:auto 118%;background-position:100% 22%}}
+.fcard .fc-tag{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--sand);color:var(--lake)}
+.fc-amt{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#5a666d;margin:2px 0 6px}
+.fc-amt output{font-family:var(--serif);font-size:30px;color:var(--ink)}
+.fcard input[type=range]{width:100%;accent-color:var(--oak);margin:0 0 12px}
+.fc-terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.fc-terms button{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:38px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.25s}
+.fc-terms button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fc-out{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--sand);border-radius:14px;padding:12px;margin-bottom:8px;font-size:14px;color:#5a666d}
+.fc-out b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--ink)}
+.fc-fine{font-size:11.5px!important;color:#7a858b!important;margin:0 0 12px!important;line-height:1.4}
 </style>
 <header class="hero" id="top">
-  <div class="hero-bg" id="heroBg" role="img" aria-label="The Lakeside Floors To Go showroom in Huffman, and rooms with beautiful new floors">
-    <div class="hs hs-vid on" data-mode="visit"><video id="heroVid" muted playsinline preload="auto" poster="img/hero-visit-poster.jpg" aria-hidden="true"><source src="img/hero-visit.mp4" type="video/mp4"></video></div>
-    <div class="hs" data-mode="floors" style="background-image:url('img/hero-living-room.jpg')"></div>
-    <div class="hs" data-mode="floors" style="background-image:url('img/hero-kitchen.jpg')"></div>
-    <div class="hs" data-mode="floors" style="background-image:url('img/hero-hall.jpg');background-position:center 70%"></div>
+  <div class="hero-bg" id="heroBg" role="img" aria-label="A new kitchen floor, the Lakeside Floors To Go showroom in Huffman, and a couple reviewing financing">
+    <div class="hs on zoom" data-mode="floors" style="background-image:url('img/hero-kitchen.jpg')"></div>
+    <div class="hs hs-vid" data-mode="visit"><video id="heroVid" muted playsinline preload="auto" poster="img/hero-visit-v2-poster.jpg" aria-hidden="true"><source src="img/hero-visit-v2.mp4" type="video/mp4"></video></div>
+    <div class="hs hs-fin" data-mode="finance" style="background-image:url('img/hero-finance.jpg')"></div>
   </div>
-  <div class="htimer" id="htimer" aria-label="Hero slideshow"><div class="wrap"><button class="ht on" type="button" data-s="0" aria-label="Slide 1: Visit us"><span class="bar"><i></i></span><span class="lb"><b>01</b><small>Visit us · Our Huffman showroom</small></span></button><button class="ht" type="button" data-s="1" aria-label="Slide 2: Living room"><span class="bar"><i></i></span><span class="lb"><b>02</b><small>Living room · Hardwood</small></span></button><button class="ht" type="button" data-s="2" aria-label="Slide 3: Open kitchen"><span class="bar"><i></i></span><span class="lb"><b>03</b><small>Open kitchen · Wide-plank oak</small></span></button><button class="ht" type="button" data-s="3" aria-label="Slide 4: Formal hall"><span class="bar"><i></i></span><span class="lb"><b>04</b><small>Formal hall · Polished hardwood</small></span></button></div></div>
+  <div class="htimer" id="htimer" aria-label="Hero slideshow"><div class="wrap"><button class="ht on" type="button" data-s="0" aria-label="Slide 1: Shop floors"><span class="bar"><i></i></span><span class="lb"><b>01</b><small>Shop floors · Find your floor</small></span></button><button class="ht" type="button" data-s="1" aria-label="Slide 2: Visit us"><span class="bar"><i></i></span><span class="lb"><b>02</b><small>Visit us · Our Huffman showroom</small></span></button><button class="ht" type="button" data-s="2" aria-label="Slide 3: Financing"><span class="bar"><i></i></span><span class="lb"><b>03</b><small>Financing · Easy monthly payments</small></span></button></div></div>
   <div class="wrap">
     <div class="hero-row">
       <div>
         <div class="hcs" id="heroCopy">
-          <div class="hc on" data-mode="visit">
+          <div class="hc on" data-mode="floors">
+            <div class="hk">Family-owned in Huffman since 2000</div>
+            <h1><span class="ln"><span>Floors for the way</span></span><span class="ln"><span><em>you</em> live.</span></span></h1>
+            <p>Quality floors at competitive prices, expert installation and five-star service from neighbors who treat you like family.</p>
+            <div class="hero-btns">
+              <a class="btn btn-red" href="#shop">Shop floors</a>
+              <a class="btn btn-ghost" href="#estimate">Book a free in-home measure</a>
+            </div>
+          </div>
+          <div class="hc" data-mode="visit">
             <div class="hk">Visit our Huffman showroom</div>
             <h2 class="hh"><span class="ln"><span>Come see it</span></span><span class="ln"><span><em>in person.</em></span></span></h2>
             <p>Walk the showroom, feel every texture and talk with the family who'll stand behind your floors. Just over the bridge on FM 1960.</p>
@@ -448,12 +468,13 @@ img.fail{opacity:0}
               <a class="btn btn-ghost" href="#visit">Plan your visit</a>
             </div>
           </div>
-          <div class="hc" data-mode="floors">
-            <h1><span class="ln"><span>Floors for the way</span></span><span class="ln"><span><em>Huffman</em> lives.</span></span></h1>
-            <p>Your local, family-owned flooring store since 2000. Quality products at competitive prices, expert installation and five-star service from neighbors who treat you like family.</p>
+          <div class="hc" data-mode="finance">
+            <div class="hk">Flexible financing</div>
+            <h2 class="hh"><span class="ln"><span>New floors now.</span></span><span class="ln"><span><em>Easy payments.</em></span></span></h2>
+            <p>Payment plans that fit most budgets, with decisions in seconds. Apply in the showroom or at your free in-home measure.</p>
             <div class="hero-btns">
-              <a class="btn btn-red" href="#special">Shop the Holiday Sale</a>
-              <a class="btn btn-ghost" href="#estimate">Book a free in-home measure</a>
+              <a class="btn btn-red" href="#estimate">Estimate my project</a>
+              <a class="btn btn-ghost" href="tel:2813249032">Ask about financing</a>
             </div>
           </div>
         </div>
@@ -465,13 +486,7 @@ img.fail{opacity:0}
         </div>
       </div>
       <aside class="hcs" id="heroSide">
-      <div class="hc on vcard" data-mode="visit" aria-label="Showroom hours and address">
-        <div class="vc-top"><h3>The showroom</h3><span class="open-now" id="hvOpen">Checking…</span></div>
-        <div class="vc-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>12118 FM 1960 E, Huffman, TX 77336<small>Free parking right out front</small></span></div>
-        <div class="vc-hrs" id="hvHrs"><div data-d="1"><span>Monday</span><span>10am – 4pm</span></div><div data-d="2-5"><span>Tuesday – Friday</span><span>10am – 5pm</span></div><div data-d="6"><span>Saturday</span><span>By appointment</span></div><div data-d="0"><span>Sunday</span><span>Closed</span></div></div>
-        <div class="vc-btns"><a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lakeside+Floors+To+Go,+12118+FM+1960+E,+Huffman,+TX+77336" target="_blank" rel="noopener">Directions</a><a class="btn btn-line" href="tel:2813249032">Call us</a></div>
-      </div>
-      <div class="hc" data-mode="floors">
+      <div class="hc on" data-mode="floors">
       <aside class="finder" aria-label="Floor finder">
         <h3>Find your floor in 10 seconds</h3>
         <p>Tell us the room and what life looks like in it.</p>
@@ -484,6 +499,21 @@ img.fail{opacity:0}
         <div class="finder-out" id="fOut" aria-live="polite"></div>
         <a class="btn btn-ink" id="fGo" href="#floormatch">See my matches →</a>
       </aside>
+      </div>
+      <div class="hc vcard" data-mode="visit" aria-label="Showroom hours and address">
+        <div class="vc-top"><h3>The showroom</h3><span class="open-now" id="hvOpen">Checking…</span></div>
+        <div class="vc-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>12118 FM 1960 E, Huffman, TX 77336<small>Free parking right out front</small></span></div>
+        <div class="vc-hrs" id="hvHrs"><div data-d="1"><span>Monday</span><span>10am – 4pm</span></div><div data-d="2-5"><span>Tuesday – Friday</span><span>10am – 5pm</span></div><div data-d="6"><span>Saturday</span><span>By appointment</span></div><div data-d="0"><span>Sunday</span><span>Closed</span></div></div>
+        <div class="vc-btns"><a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lakeside+Floors+To+Go,+12118+FM+1960+E,+Huffman,+TX+77336" target="_blank" rel="noopener">Directions</a><a class="btn btn-line" href="tel:2813249032">Call us</a></div>
+      </div>
+      <div class="hc vcard fcard" data-mode="finance" aria-label="Monthly payment estimator">
+        <div class="vc-top"><h3>Estimate a payment</h3><span class="fc-tag">Decisions in seconds</span></div>
+        <label class="fc-amt"><span>Project total</span><output id="fcAmt">$6,000</output></label>
+        <input type="range" id="fcRange" min="1000" max="25000" step="500" value="6000" aria-label="Project total">
+        <div class="fc-terms" id="fcTerms" role="group" aria-label="Payment term"><button type="button" data-m="12">12 mo</button><button type="button" data-m="24">24 mo</button><button type="button" data-m="36" class="on">36 mo</button><button type="button" data-m="60">60 mo</button></div>
+        <div class="fc-out"><span>About</span><b id="fcPay">$167</b><span>/ month</span></div>
+        <p class="fc-fine">Example only, before interest. Plans, rates and terms vary and are subject to credit approval. Ask us for current offers.</p>
+        <a class="btn btn-ink" href="#estimate" style="width:100%">Get my free estimate</a>
       </div>
       </aside>
     </div>
@@ -2123,8 +2153,12 @@ calc();
   const onVid=vid&&slides[i].classList.contains('hs-vid');
   if(onVid){if(!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight&&!reduce){if(vid.paused&&!vid.ended)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
   if(run)acc+=dt;const D=T(i);if(acc>=D)go(i+1);box.style.setProperty('--hp',Math.min(1,acc/D).toFixed(4));requestAnimationFrame(loop)};
- setMode('visit');if(vid&&reduce){vid.addEventListener('loadeddata',()=>{try{vid.currentTime=vid.duration-.05}catch(e){}},{once:true})}
+ setMode(slides[0].dataset.mode);if(vid&&reduce){vid.addEventListener('loadeddata',()=>{try{vid.currentTime=vid.duration-.05}catch(e){}},{once:true})}
  requestAnimationFrame(loop);
+ /* payment estimator on the financing card (simple principal / months, no interest) */
+ {const r=$('#fcRange'),amt=$('#fcAmt'),pay=$('#fcPay'),tb=$$('#fcTerms button');let m=36;const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const up=()=>{amt.textContent=fmt(+r.value);pay.textContent=fmt(+r.value/m)};r.addEventListener('input',up);
+  tb.forEach(b=>b.addEventListener('click',()=>{m=+b.dataset.m;tb.forEach(x=>x.classList.toggle('on',x===b));up()}));up()}
  /* today's hours + open status on the visit card */
  {const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,close=d===1?16:(d>=2&&d<=5?17:0),open=d>=1&&d<=5&&h>=10&&h<close,el=$('#hvOpen');
   el.textContent=open?`Open now · until ${close-12}pm`:(d===6?'Saturday by appointment':'Closed now');el.style.setProperty('--c',open?'#2e9d5b':'#c0392b');
