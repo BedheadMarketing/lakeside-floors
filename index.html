@@ -1686,6 +1686,27 @@ input[type=range]{width:100%;accent-color:var(--oak);height:30px}
 @media(max-width:900px){.v-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.form{grid-template-columns:1fr}}
 </style>
+<style>
+/* ============ PAGE JUMP TRANSITION: walnut planks sweep in the direction of travel ============ */
+.jfx{position:fixed;inset:0;z-index:190;pointer-events:none;display:grid;grid-template-columns:repeat(6,1fr)}
+.jfx.on{pointer-events:auto}
+.jfx i{display:block;transform:translateY(var(--from,101%));background:
+ repeating-linear-gradient(var(--ga,92deg),rgba(255,255,255,0) 0 7px,rgba(255,255,255,.025) 7px 9px,rgba(0,0,0,0) 9px 17px,rgba(0,0,0,.05) 17px 18px),
+ linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset -1px 0 0 rgba(0,0,0,.25),inset 1px 0 0 rgba(255,255,255,.04)}
+.jfx i:nth-child(1){--c1:#2f241b;--c2:#241b14;--ga:91deg}.jfx i:nth-child(2){--c1:#3b2d21;--c2:#2c2118;--ga:89deg}.jfx i:nth-child(3){--c1:#33271d;--c2:#271d15;--ga:92deg}
+.jfx i:nth-child(4){--c1:#3e2f22;--c2:#2e2219;--ga:88deg}.jfx i:nth-child(5){--c1:#31251b;--c2:#251c15;--ga:90deg}.jfx i:nth-child(6){--c1:#392b20;--c2:#2a1f17;--ga:91deg}
+.jfx .lbl{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#fff;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s var(--ease)}
+.jfx.show .lbl{opacity:1;transform:none}
+.jfx .lbl img{width:54px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.4))}
+.jfx .lbl small{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--oak2)}
+.jfx .lbl b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,58px);line-height:1}
+.jfx .lbl .ar{width:22px;height:22px;color:var(--oak2);animation:jfxArr 1s var(--ease) infinite}
+.jfx.up .lbl .ar{transform:rotate(180deg);animation-name:jfxArrUp}
+@keyframes jfxArr{0%,100%{translate:0 -3px;opacity:.5}50%{translate:0 4px;opacity:1}}
+@keyframes jfxArrUp{0%,100%{translate:0 3px;opacity:.5}50%{translate:0 -4px;opacity:1}}
+.jfx.fade{display:block;background:var(--paper);opacity:0;transition:opacity .22s}.jfx.fade.cover{opacity:1}.jfx.fade i,.jfx.fade .lbl{display:none}
+</style>
+<div class="jfx" id="jfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><div class="lbl"><img src="img/logo-mark.png" alt=""><small id="jfxK">Heading to</small><b id="jfxT"></b><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="trk" cx="29" cy="29" r="25"/><circle class="bar" cx="29" cy="29" r="25"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip">Back to top</span></button>
 <div class="slb" id="slb" role="dialog" aria-modal="true" aria-label="Showroom photos" aria-hidden="true"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous photo">←</button><button class="nx" type="button" aria-label="Next photo">→</button><figure><img alt=""><figcaption><b></b><span></span></figcaption><a class="fbl" href="https://www.facebook.com/lakesidefloorstogo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2C16.5 2.1 15.4 2 14.3 2 11.8 2 10 3.5 10 6.3V8H7v3.6h3V22h4V11.6h2.9l.5-3.6z"/></svg>See it on Facebook &amp; join the conversation →</a></figure></div>
 <section class="band visit" id="visit">
@@ -2050,10 +2071,34 @@ addEventListener('load',()=>{sizePin();onScroll()});sizePin();onScroll();
  document.getElementById('fqClear').addEventListener('click',()=>{inp.value='';render(true);inp.focus()});
  addEventListener('resize',movePill);new ResizeObserver(movePill).observe(tabsEl);render(true);movePill()}}
 
+/* ---------- PAGE JUMPS: plank curtain for long jumps, gentle scroll for short ones ---------- */
+{const fx=document.getElementById('jfx'),planks=[...fx.querySelectorAll('i')],T=document.getElementById('jfxT'),K=document.getElementById('jfxK'),root=document.documentElement;
+ const NAMES={top:'the top',shop:'Shop floors',floormatch:'Floor Match',offers:'Offers',services:'Services',featured:'Featured floors',spaces:'Commercial',industries:'Industries',visualize:'Room visualizer',estimate:'Your estimate',promise:'Our promise',compare:'Why Lakeside',reviews:'Reviews',feed:'Our feed',journal:'The journal',partners:'Trusted partners',faq:'FAQ',visit:'Visit us',special:'The holiday special',story:'Our story',unfold:'Why shop local'};
+ const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const anim=(el,from,to,dur,delay)=>el.animate([{transform:`translateY(${from})`},{transform:`translateY(${to})`}],{duration:dur,delay,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished;
+ const land=(el,y)=>{root.style.scrollBehavior='auto';if(el&&el.id!=='top')el.scrollIntoView({block:'start'});else scrollTo(0,y||0);root.style.scrollBehavior=''};
+ const jump=async(el,id)=>{if(busy)return;const targetY=el&&el.id!=='top'?el.getBoundingClientRect().top+scrollY-90:0,dist=Math.abs(targetY-scrollY);
+  if(id)history.pushState(null,'',id==='top'?location.pathname+location.search:'#'+id);
+  if(dist<innerHeight*1.4){root.style.scrollBehavior='';el&&el.id!=='top'?el.scrollIntoView({behavior:'smooth',block:'start'}):scrollTo({top:0,behavior:'smooth'});return}
+  busy=true;const down=targetY>scrollY;
+  if(reduce()){fx.classList.add('fade','on');await wait(10);fx.classList.add('cover');await wait(230);land(el,targetY);fx.classList.remove('cover');await wait(240);fx.classList.remove('fade','on');busy=false;return}
+  T.textContent=NAMES[id]||(el&&el.getAttribute('aria-label'))||'';K.textContent=id==='top'?'Back to':'Heading to';fx.classList.toggle('up',!down);fx.classList.add('on');
+  const a=down?'101%':'-101%',b=down?'-101%':'101%',order=planks.map((p,k)=>[p,down?k:planks.length-1-k]);
+  await Promise.all(order.map(([p,k])=>anim(p,a,'0%',430,k*45)));
+  fx.classList.add('show');land(el,targetY);await wait(380);fx.classList.remove('show');
+  await Promise.all(order.map(([p,k])=>anim(p,'0%',b,480,k*45)));
+  planks.forEach(p=>p.getAnimations().forEach(x=>x.cancel()));fx.classList.remove('on','up');busy=false};
+ window.lfJump=jump;
+ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-roomvo'))return;
+  const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;
+  if(root.classList.contains('intro-on'))return;e.preventDefault();setTimeout(()=>jump(el,id),a.closest('.mega,.mnav')?60:0)});
+}
+
 /* back to top: appears after the hero, ring shows page progress */
 {const b=document.getElementById('toTop');if(b){const upd=()=>{const max=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('show',scrollY>innerHeight*.9);b.style.setProperty('--tp',(max>0?Math.min(1,scrollY/max):0).toFixed(4))};
  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
- b.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:rm?'auto':'smooth'});document.documentElement.style.scrollBehavior='';(document.querySelector('.skip,.logo,a')||document.body).focus({preventScroll:true})})}}
+ b.addEventListener('click',()=>{if(window.lfJump){window.lfJump(document.getElementById('top'),'top');return}const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:rm?'auto':'smooth'});document.documentElement.style.scrollBehavior='';(document.querySelector('.skip,.logo,a')||document.body).focus({preventScroll:true})})}}
 
 /* lightbox: showroom gallery + facebook feed */
 {const lb=document.getElementById('slb');if(lb){let L=[],i=0,last=null;const im=lb.querySelector('img'),cb=lb.querySelector('figcaption b'),cs=lb.querySelector('figcaption span');
