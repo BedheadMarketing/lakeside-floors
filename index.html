@@ -364,7 +364,7 @@ img.fail{opacity:0}
 .hs.on{opacity:1;z-index:1}
 .hs.zoom{animation:kenburns 9s ease-out both}
 .htimer{position:absolute;left:0;right:0;top:calc(78px + 16px);z-index:3}
-.hero .htimer .wrap{padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.hero .htimer .wrap{padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
 .htimer button.ht{background:none;border:0;color:#fff;text-align:left;padding:0;min-height:44px;display:flex;flex-direction:column;gap:10px;cursor:pointer;opacity:.6;transition:opacity .4s}
 .htimer button.ht.on,.htimer button.ht:hover{opacity:1}
 .htimer .bar{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
@@ -375,16 +375,16 @@ img.fail{opacity:0}
 .htimer .lb b{font-family:var(--serif);font-weight:400;font-size:18px}
 .htimer .lb small{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.htimer .lb small{display:none}}
-.intro-on .hs,.intro-on .hero h1 .ln span,.intro-on .finder{animation-play-state:paused}
+.intro-on .hs,.intro-on .hero :is(h1,.hh) .ln span,.intro-on .finder,.intro-on .vcard{animation-play-state:paused}
 @keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1.02)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,18,22,.62) 0%,rgba(12,18,22,.25) 55%,rgba(12,18,22,0) 80%),linear-gradient(180deg,rgba(12,18,22,.5) 0%,rgba(12,18,22,.1) 35%,rgba(12,18,22,.8) 100%)}
 .hero .wrap{width:100%;padding-bottom:clamp(36px,6vw,72px);padding-top:150px}
-.hero h1{font-size:clamp(44px,5.9vw,98px);line-height:1}
-@media(min-width:700px){.hero h1 .ln span{white-space:nowrap}}
-.hero h1 em{font-style:italic;color:var(--oak2)}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
-.hero h1 .ln:nth-child(2) span{animation-delay:.12s}.hero h1 .ln:nth-child(3) span{animation-delay:.24s}
+.hero :is(h1,.hh){font-size:clamp(44px,5.9vw,98px);line-height:1}
+@media(min-width:700px){.hero :is(h1,.hh) .ln span{white-space:nowrap}}
+.hero :is(h1,.hh) em{font-style:italic;color:var(--oak2)}
+.hero :is(h1,.hh) .ln{display:block;overflow:hidden}
+.hero :is(h1,.hh) .ln span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero :is(h1,.hh) .ln:nth-child(2) span{animation-delay:.12s}.hero :is(h1,.hh) .ln:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
 .hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
 .hero p{font-size:clamp(17px,1.5vw,20px);max-width:46ch;opacity:.92;margin:22px 0 30px}
@@ -404,22 +404,57 @@ img.fail{opacity:0}
 .hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;opacity:1}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:900px){.hero-row{grid-template-columns:1fr}}
+/* hero: video "visit us" slide + per-slide copy */
+.hs-vid{background:#2a2520}
+.hs-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hcs{display:grid}.hcs>.hc{grid-area:1/1;transition:opacity .7s ease,visibility .7s,transform .8s var(--ease)}
+.hcs>.hc:not(.on){opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none}
+.hero .hk{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.hero .hk::before{content:"";width:28px;height:1.5px;background:var(--oak2)}
+.hero .hc .btn svg{width:18px;height:18px}
+.vcard{background:rgba(251,250,247,.96);color:var(--ink);border-radius:24px;padding:24px;box-shadow:var(--shadow);animation:fadeUp 1s .5s var(--ease) both}
+.vcard .vc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.vcard h3{font-size:28px;margin:0}
+.vcard .open-now{font-size:12px}
+.vcard .vc-addr{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.4;padding:12px 14px;background:var(--sand);border-radius:14px;margin-bottom:12px}
+.vcard .vc-addr svg{width:20px;height:20px;flex:none;color:var(--red);margin-top:1px}
+.vcard .vc-addr small{display:block;font-weight:500;color:#5a666d;font-size:13px}
+.vcard .vc-hrs{display:grid;gap:4px;font-size:14px;margin-bottom:16px}
+.vcard .vc-hrs div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0}
+.vcard .vc-hrs div span:first-child{color:#5a666d}
+.vcard .vc-hrs div.today{font-weight:800}.vcard .vc-hrs div.today span:first-child{color:var(--ink)}
+.vcard .vc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vcard .vc-btns .btn{min-height:48px;font-size:14px;padding:0 14px}
+.hero-row>aside.hcs{align-self:end}
 </style>
 <header class="hero" id="top">
-  <div class="hero-bg" id="heroBg" role="img" aria-label="Rooms with beautiful new floors">
-    <div class="hs on zoom" style="background-image:url('img/hero-living-room.jpg')"></div>
-    <div class="hs" style="background-image:url('img/hero-kitchen.jpg')"></div>
-    <div class="hs" style="background-image:url('img/hero-hall.jpg');background-position:center 70%"></div>
+  <div class="hero-bg" id="heroBg" role="img" aria-label="The Lakeside Floors To Go showroom in Huffman, and rooms with beautiful new floors">
+    <div class="hs hs-vid on" data-mode="visit"><video id="heroVid" muted playsinline preload="auto" poster="img/hero-visit-poster.jpg" aria-hidden="true"><source src="img/hero-visit.mp4" type="video/mp4"></video></div>
+    <div class="hs" data-mode="floors" style="background-image:url('img/hero-living-room.jpg')"></div>
+    <div class="hs" data-mode="floors" style="background-image:url('img/hero-kitchen.jpg')"></div>
+    <div class="hs" data-mode="floors" style="background-image:url('img/hero-hall.jpg');background-position:center 70%"></div>
   </div>
-  <div class="htimer" id="htimer" aria-label="Hero slideshow"><div class="wrap"><button class="ht on" type="button" data-s="0" aria-label="Slide 1: Living room"><span class="bar"><i></i></span><span class="lb"><b>01</b><small>Living room · Hardwood</small></span></button><button class="ht" type="button" data-s="1" aria-label="Slide 2: Open kitchen"><span class="bar"><i></i></span><span class="lb"><b>02</b><small>Open kitchen · Wide-plank oak</small></span></button><button class="ht" type="button" data-s="2" aria-label="Slide 3: Formal hall"><span class="bar"><i></i></span><span class="lb"><b>03</b><small>Formal hall · Polished hardwood</small></span></button></div></div>
+  <div class="htimer" id="htimer" aria-label="Hero slideshow"><div class="wrap"><button class="ht on" type="button" data-s="0" aria-label="Slide 1: Visit us"><span class="bar"><i></i></span><span class="lb"><b>01</b><small>Visit us · Our Huffman showroom</small></span></button><button class="ht" type="button" data-s="1" aria-label="Slide 2: Living room"><span class="bar"><i></i></span><span class="lb"><b>02</b><small>Living room · Hardwood</small></span></button><button class="ht" type="button" data-s="2" aria-label="Slide 3: Open kitchen"><span class="bar"><i></i></span><span class="lb"><b>03</b><small>Open kitchen · Wide-plank oak</small></span></button><button class="ht" type="button" data-s="3" aria-label="Slide 4: Formal hall"><span class="bar"><i></i></span><span class="lb"><b>04</b><small>Formal hall · Polished hardwood</small></span></button></div></div>
   <div class="wrap">
     <div class="hero-row">
       <div>
-        <h1><span class="ln"><span>Floors for the way</span></span><span class="ln"><span><em>Huffman</em> lives.</span></span></h1>
-        <p>Your local, family-owned flooring store since 2000. Quality products at competitive prices, expert installation and five-star service from neighbors who treat you like family.</p>
-        <div class="hero-btns">
-          <a class="btn btn-red" href="#special">Shop the Holiday Sale</a>
-          <a class="btn btn-ghost" href="#estimate">Book a free in-home measure</a>
+        <div class="hcs" id="heroCopy">
+          <div class="hc on" data-mode="visit">
+            <div class="hk">Visit our Huffman showroom</div>
+            <h2 class="hh"><span class="ln"><span>Come see it</span></span><span class="ln"><span><em>in person.</em></span></span></h2>
+            <p>Walk the showroom, feel every texture and talk with the family who'll stand behind your floors. Just over the bridge on FM 1960.</p>
+            <div class="hero-btns">
+              <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lakeside+Floors+To+Go,+12118+FM+1960+E,+Huffman,+TX+77336" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</a>
+              <a class="btn btn-ghost" href="#visit">Plan your visit</a>
+            </div>
+          </div>
+          <div class="hc" data-mode="floors">
+            <h1><span class="ln"><span>Floors for the way</span></span><span class="ln"><span><em>Huffman</em> lives.</span></span></h1>
+            <p>Your local, family-owned flooring store since 2000. Quality products at competitive prices, expert installation and five-star service from neighbors who treat you like family.</p>
+            <div class="hero-btns">
+              <a class="btn btn-red" href="#special">Shop the Holiday Sale</a>
+              <a class="btn btn-ghost" href="#estimate">Book a free in-home measure</a>
+            </div>
+          </div>
         </div>
         <div class="hero-stats">
           <div><b data-count="25" data-suffix="+">0</b>years helping neighbors</div>
@@ -428,6 +463,14 @@ img.fail{opacity:0}
           <div><b>5★</b>customer service</div>
         </div>
       </div>
+      <aside class="hcs" id="heroSide">
+      <div class="hc on vcard" data-mode="visit" aria-label="Showroom hours and address">
+        <div class="vc-top"><h3>The showroom</h3><span class="open-now" id="hvOpen">Checking…</span></div>
+        <div class="vc-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>12118 FM 1960 E, Huffman, TX 77336<small>Free parking right out front</small></span></div>
+        <div class="vc-hrs" id="hvHrs"><div data-d="1"><span>Monday</span><span>10am – 4pm</span></div><div data-d="2-5"><span>Tuesday – Friday</span><span>10am – 5pm</span></div><div data-d="6"><span>Saturday</span><span>By appointment</span></div><div data-d="0"><span>Sunday</span><span>Closed</span></div></div>
+        <div class="vc-btns"><a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lakeside+Floors+To+Go,+12118+FM+1960+E,+Huffman,+TX+77336" target="_blank" rel="noopener">Directions</a><a class="btn btn-line" href="tel:2813249032">Call us</a></div>
+      </div>
+      <div class="hc" data-mode="floors">
       <aside class="finder" aria-label="Floor finder">
         <h3>Find your floor in 10 seconds</h3>
         <p>Tell us the room and what life looks like in it.</p>
@@ -439,6 +482,8 @@ img.fail{opacity:0}
         </div>
         <div class="finder-out" id="fOut" aria-live="polite"></div>
         <a class="btn btn-ink" id="fGo" href="#floormatch">See my matches →</a>
+      </aside>
+      </div>
       </aside>
     </div>
   </div>
@@ -2064,14 +2109,26 @@ calc();
 
 
 
-/* ---------- HERO SLIDER ---------- */
-{const slides=$$('#heroBg .hs'),btns=$$('#htimer .ht'),T=7000,box=$('#htimer'),root=document.documentElement;let i=0,t0=performance.now(),paused=false,acc=0,last=performance.now();
- const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on','zoom')}else s.classList.remove('on')});btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});acc=0};
+/* ---------- HERO SLIDER (slide 1 = drone video "visit us", then 3 rooms) ---------- */
+{const slides=$$('#heroBg .hs'),btns=$$('#htimer .ht'),box=$('#htimer'),root=document.documentElement,vid=$('#heroVid'),hcs=$$('#heroCopy .hc, #heroSide .hc');
+ const T=k=>slides[k].classList.contains('hs-vid')?Math.max(8000,((vid&&vid.duration)||7.9)*1000+1800):7000;
+ let i=0,acc=0,last=performance.now(),mode=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduce;
+ const setMode=m=>{if(m===mode)return;mode=m;hcs.forEach(h=>{const on=h.dataset.mode===m;h.classList.toggle('on',on);h.inert=!on;if(on)h.querySelectorAll('.ln span').forEach(sp=>{sp.style.animation='none';void sp.offsetWidth;sp.style.animation=''})})};
+ const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on');if(!s.classList.contains('hs-vid'))s.classList.add('zoom')}else s.classList.remove('on')});
+  btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});acc=0;setMode(slides[i].dataset.mode);
+  if(vid){if(slides[i].classList.contains('hs-vid')){try{vid.currentTime=0}catch(e){}}else vid.pause()}};
  btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.s)));
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){paused=true}
- const loop=now=>{const dt=now-last;last=now;if(!paused&&!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight)acc+=dt;
-  if(acc>=T)go(i+1);const k=Math.min(1,acc/T);box.style.setProperty('--hp',k.toFixed(4));requestAnimationFrame(loop)};
- requestAnimationFrame(loop);}
+ const loop=now=>{const dt=now-last;last=now;const run=!paused&&!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight;
+  const onVid=vid&&slides[i].classList.contains('hs-vid');
+  if(onVid){if(!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight&&!reduce){if(vid.paused&&!vid.ended)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
+  if(run)acc+=dt;const D=T(i);if(acc>=D)go(i+1);box.style.setProperty('--hp',Math.min(1,acc/D).toFixed(4));requestAnimationFrame(loop)};
+ setMode('visit');if(vid&&reduce){vid.addEventListener('loadeddata',()=>{try{vid.currentTime=vid.duration-.05}catch(e){}},{once:true})}
+ requestAnimationFrame(loop);
+ /* today's hours + open status on the visit card */
+ {const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,close=d===1?16:(d>=2&&d<=5?17:0),open=d>=1&&d<=5&&h>=10&&h<close,el=$('#hvOpen');
+  el.textContent=open?`Open now · until ${close-12}pm`:(d===6?'Saturday by appointment':'Closed now');el.style.setProperty('--c',open?'#2e9d5b':'#c0392b');
+  $$('#hvHrs [data-d]').forEach(r=>{const v=r.dataset.d;r.classList.toggle('today',v.includes('-')?(d>=+v[0]&&d<=+v[2]):+v===d)})}
+}
 /* ---------- MONTHLY SPECIAL ---------- */
 {const now=4.29,was=5.19,el=$('#spNow');$('#spSave').textContent='Save '+Math.round((1-now/was)*100)+'%';
  new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();let t0=null;const st=t=>{t0??=t;const k=Math.min(1,(t-t0)/1500),v=was-(was-now)*(1-Math.pow(1-k,4));el.innerHTML='<sup>$</sup>'+v.toFixed(2);if(k<1)requestAnimationFrame(st)};setTimeout(()=>requestAnimationFrame(st),300)}),{threshold:.5}).observe(el);
