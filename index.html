@@ -2188,7 +2188,8 @@ calc();
 
 /* ---------- HERO SLIDER (slide 1 = drone video "visit us", then 3 rooms) ---------- */
 {const slides=$$('#heroBg .hs'),btns=$$('#htimer .ht'),box=$('#htimer'),root=document.documentElement,vid=$('#heroVid'),hcs=$$('#heroCopy .hc, #heroSide .hc');
- const T=k=>slides[k].classList.contains('hs-vid')?Math.max(8000,((vid&&vid.duration)||7.9)*1000+1800):7000;
+ const RATE=.92;if(vid){vid.defaultPlaybackRate=RATE;vid.playbackRate=RATE;vid.addEventListener('play',()=>{vid.playbackRate=RATE})}
+ const T=k=>slides[k].classList.contains('hs-vid')?Math.max(8000,((vid&&vid.duration)||7.9)*1000/RATE+1800):7000;
  let i=0,acc=0,last=performance.now(),mode=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduce;
  const setMode=m=>{if(m===mode)return;mode=m;hcs.forEach(h=>{const on=h.dataset.mode===m;h.classList.toggle('on',on);h.inert=!on;if(on)h.querySelectorAll('.ln span').forEach(sp=>{sp.style.animation='none';void sp.offsetWidth;sp.style.animation=''})})};
  const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on');if(!s.classList.contains('hs-vid'))s.classList.add('zoom')}else s.classList.remove('on')});
