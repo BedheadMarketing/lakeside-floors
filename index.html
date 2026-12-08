@@ -2189,16 +2189,17 @@ calc();
 /* ---------- HERO SLIDER (slide 1 = drone video "visit us", then 3 rooms) ---------- */
 {const slides=$$('#heroBg .hs'),btns=$$('#htimer .ht'),box=$('#htimer'),root=document.documentElement,vid=$('#heroVid'),hcs=$$('#heroCopy .hc, #heroSide .hc');
  const RATE=.92;if(vid){vid.defaultPlaybackRate=RATE;vid.playbackRate=RATE;vid.addEventListener('play',()=>{vid.playbackRate=RATE})}
- const T=k=>slides[k].classList.contains('hs-vid')?Math.max(8000,((vid&&vid.duration)||7.9)*1000/RATE+1800):7000;
+ /* video slide hands off ~0.9s BEFORE the clip ends, so the footage is still moving through the 1.6s crossfade */
+ const T=k=>slides[k].classList.contains('hs-vid')?Math.max(6000,((vid&&vid.duration)||7.9)*1000/RATE-900):7000;let vT;
  let i=0,acc=0,last=performance.now(),mode=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduce;
  const setMode=m=>{if(m===mode)return;mode=m;hcs.forEach(h=>{const on=h.dataset.mode===m;h.classList.toggle('on',on);h.inert=!on;if(on)h.querySelectorAll('.ln span').forEach(sp=>{sp.style.animation='none';void sp.offsetWidth;sp.style.animation=''})})};
  const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{if(k===i){s.classList.remove('zoom');void s.offsetWidth;s.classList.add('on');if(!s.classList.contains('hs-vid'))s.classList.add('zoom')}else s.classList.remove('on')});
   btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});acc=0;setMode(slides[i].dataset.mode);
-  if(vid){if(slides[i].classList.contains('hs-vid')){try{vid.currentTime=0}catch(e){}}else vid.pause()}};
+  if(vid){clearTimeout(vT);if(slides[i].classList.contains('hs-vid')){try{vid.currentTime=0}catch(e){}vid.play().catch(()=>{})}else vT=setTimeout(()=>{if(!slides[i].classList.contains('hs-vid'))vid.pause()},1800)}};
  btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.s)));
  const loop=now=>{const dt=now-last;last=now;const run=!paused&&!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight;
   const onVid=vid&&slides[i].classList.contains('hs-vid');
-  if(onVid){if(!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight&&!reduce){if(vid.paused&&!vid.ended)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
+  if(onVid){if(vid.ended){}else if(!root.classList.contains('intro-on')&&!document.hidden&&scrollY<innerHeight&&!reduce){if(vid.paused&&!vid.ended)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
   if(run)acc+=dt;const D=T(i);if(acc>=D)go(i+1);box.style.setProperty('--hp',Math.min(1,acc/D).toFixed(4));requestAnimationFrame(loop)};
  setMode(slides[0].dataset.mode);if(vid&&reduce){vid.addEventListener('loadeddata',()=>{try{vid.currentTime=vid.duration-.05}catch(e){}},{once:true})}
  requestAnimationFrame(loop);
