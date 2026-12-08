@@ -5,7 +5,6 @@ hero-living-room.jpg https://images.unsplash.com/photo-1763827513396-5917fc6c84f
 hoyt-family-2022.jpg https://lakesidefloors.com/-/media/ftg/membersiteimages/8256/about/lakeside-floors-to-go-family-photo-2022.jpg
 ind-builders.jpg https://images.unsplash.com/photo-1656733911001-16912b79d2bf?auto=format&fit=crop&w=1400&q=82&fm=jpg
 ind-education.jpg https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=82&fm=jpg
-ind-government.jpg https://images.unsplash.com/photo-1762246433153-f928cc4e234a?auto=format&fit=crop&w=1400&q=82&fm=jpg
 ind-healthcare.jpg https://images.unsplash.com/photo-1777269749032-d8d458ae594d?auto=format&fit=crop&w=1400&q=82&fm=jpg
 ind-multifamily.jpg https://images.unsplash.com/photo-1738168246881-40f35f8aba0a?auto=format&fit=crop&w=1400&q=82&fm=jpg
 ind-office.jpg https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=82&fm=jpg
@@ -41,3 +40,4 @@ story-installer.jpg https://images.unsplash.com/photo-1624574470112-46944be68409
 story-samples.jpg https://images.unsplash.com/photo-1655457397686-4dd23e78a918?auto=format&fit=crop&w=1200&q=82&fm=jpg
 unfold-room.jpg https://images.unsplash.com/photo-1682184805271-11671b7ecf4c?auto=format&fit=crop&w=2400&q=82&fm=jpg
 hero-finance.jpg https://images.unsplash.com/photo-1714647212067-2fd0fa63ccf4?auto=format&fit=crop&w=2400&q=82&fm=jpg
+ind-government-v2.jpg https://images.unsplash.com/photo-1614652329423-5d133131551f?auto=format&fit=crop&w=1400&q=82&fm=jpg
