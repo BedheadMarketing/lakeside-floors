@@ -89,6 +89,20 @@ p{margin:0}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--lake);flex:none}
 .av.oak{background:var(--oak)}.av.ink{background:var(--ink)}
 
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:18px}
+.crumbs a,.crumbs button{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;background:none;border:0;padding:4px 8px;border-radius:8px;font-weight:600;font-size:13px}
+.crumbs a:hover,.crumbs button:hover{background:var(--sand);color:var(--ink)}
+.crumbs svg{width:14px;height:14px}
+.crumbs .sep{opacity:.45}
+.crumbs [aria-current]{color:var(--ink);font-weight:800;padding:4px 8px}
+.crumbs .back{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:99px;margin-right:6px}
+.crumbs .back:hover{background:var(--ink);color:#fff}
+.side .brand{text-decoration:none;color:inherit}
+.side-links{display:flex;flex-direction:column;gap:2px;margin:12px 0 14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.side-links a,.side-links button{display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:9px 12px;border-radius:10px;color:#a8b4ba;font-weight:600;font-size:14px;text-decoration:none}
+.side-links a:hover,.side-links button:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-links svg{width:18px;height:18px}
+.top .mlogo{display:none;height:30px;width:auto}
 .view{display:none;padding:clamp(20px,3vw,36px);padding-bottom:80px;animation:fade .45s var(--ease)}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -288,6 +302,7 @@ tr:last-child td{border-bottom:0}
   .side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:35;transform:translateX(-100%);transition:transform .35s var(--ease)}
   .side.on{transform:none}
   .top .menu{display:block}
+  .top .mlogo{display:block}
   .g-2,.g-3{grid-template-columns:1fr}
   .proj{grid-template-columns:56px 1fr;gap:12px}
   .proj .th{width:56px;height:48px}
@@ -327,7 +342,7 @@ tr:last-child td{border-bottom:0}
 <!-- ================= App ================= -->
 <div class="app" id="app" hidden>
   <aside class="side" id="side">
-    <div class="brand"><img src="img/logo-white.png" alt="Lakeside Floors To Go"><span>Partner<br>Portal</span></div>
+    <a class="brand" href="#dash" data-go="dash" aria-label="Partner portal dashboard"><img src="img/logo-white.png" alt="Lakeside Floors To Go"><span>Partner<br>Portal</span></a>
     <div class="acct">
       <b>Northshore Custom Homes</b>
       <span>Builder · Partner since 2023</span><br>
@@ -342,6 +357,10 @@ tr:last-child td{border-bottom:0}
       <button data-v="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Messages<span class="badge" id="nb-msg">2</span></button>
       <button data-v="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Documents</button>
     </nav>
+    <div class="side-links">
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Back to website</a>
+      <button type="button" id="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
+    </div>
     <div class="help">
       <b>Need something fast?</b>
       <span>Your partner line answers in under 15 minutes during business hours.</span><br>
@@ -352,6 +371,7 @@ tr:last-child td{border-bottom:0}
   <div class="main">
     <header class="top">
       <button class="menu" id="menuBtn" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a href="#dash" data-go="dash" aria-label="Dashboard"><img class="mlogo" src="img/logo-1x.png" alt="Lakeside Floors To Go"></a>
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Search</span><input placeholder="Search projects, lots, orders, invoices…" id="q"></label>
       <div class="sp"></div>
       <span class="demo">Demo account</span>
@@ -558,7 +578,7 @@ const P=[
  {id:"eagle",name:"Eagle Springs Model Home",city:"Atascocita",img:"img/hero-living-room.jpg",sqft:2860,product:"Hallmark hardwood, wide plank oak",step:4,status:"ok",statusText:"Arrives Dec 19",pm:"Ana Lopez",list:31460,price:27680,dates:["Nov 18","Nov 20","Nov 22","Nov 25","Nov 26","Dec 19","Jan 8","Jan 10"],photos:["img/mat-hardwood-living.jpg","img/showroom-hardwood.jpg","img/off-hallmark.jpg"]},
  {id:"summerwood",name:"Summerwood Clubhouse",city:"Humble",img:"img/ind-multifamily.jpg",sqft:4180,product:"Daltile porcelain + carpet tile",step:2,status:"act",statusText:"Needs your approval",pm:"Jordan Reyes",list:43660,price:38420,dates:["Dec 1","Dec 3","Dec 8","—","—","—","Jan 6","Jan 9"],photos:["img/mat-tile-bath.jpg","img/showroom-tile.jpg","img/split-commercial.jpg"]},
  {id:"crosby",name:"Crosby Office, Suite 200",city:"Crosby",img:"img/ind-office.jpg",sqft:2240,product:"Commercial LVT, gray oak",step:5,status:"ok",statusText:"Delivered, install Jan 6",pm:"Jordan Reyes",list:14560,price:12810,dates:["Nov 12","Nov 13","Nov 15","Nov 18","Nov 19","Dec 5","Jan 6","Jan 7"],photos:["img/mat-laminate.jpg","img/ind-office.jpg","img/showroom-vinyl.jpg"]},
- {id:"lakeshore",name:"Lakeshore Lot 7",city:"Huffman",img:"img/split-residential.jpg",sqft:2410,product:"Karndean LVP, Builder Standard",step:1,status:"ok",statusText:"Measured Dec 8",pm:"Ana Lopez",list:16820,price:14800,dates:["Dec 5","Dec 8","Dec 11","—","—","—","Jan 20","Jan 22"],photos:["img/prod-karndean.jpg","img/local-new-home.jpg","img/off-measure.jpg"]},
+ {id:"lakeshore",name:"Lakeshore Lot 7",city:"Huffman",img:"img/split-residential.jpg",sqft:2410,product:"Karndean LVP, Builder Standard",step:2,status:"ok",statusText:"Measured Dec 8",pm:"Ana Lopez",list:16820,price:14800,dates:["Dec 5","Dec 8","Dec 11","—","—","—","Jan 20","Jan 22"],photos:["img/prod-karndean.jpg","img/local-new-home.jpg","img/off-measure.jpg"]},
  {id:"fallcreek",name:"Fall Creek Lot 22",city:"Humble",img:"img/lifestyle-room.jpg",sqft:3020,product:"Coretec LVP, Builder Standard",step:8,status:"done",statusText:"Complete · signed off",pm:"Ana Lopez",list:21950,price:19320,dates:["Oct 2","Oct 4","Oct 6","Oct 7","Oct 8","Oct 24","Oct 29","Oct 31"],photos:["img/mat-vinyl-kitchen.jpg","img/lifestyle-room.jpg","img/story-installer.jpg"]}
 ];
 const CHIP={sched:"c-sched",ok:"c-ok",act:"c-act",done:"c-done"};
@@ -566,7 +586,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n.toLocaleString("en-US");
 
 /* ---------------- Login ---------------- */
-$("#loginForm").addEventListener("submit",e=>{e.preventDefault();$("#login").classList.add("hide");$("#app").hidden=false;boot();});
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();$("#login").classList.add("hide");$("#app").hidden=false;boot();route();});
+$("#signOut").addEventListener("click",()=>{closeDrawer();$("#app").hidden=true;$("#login").classList.remove("hide");history.replaceState(null,"",location.pathname);window.scrollTo({top:0});});
 const h=new Date().getHours();$("#greet").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
 
 /* ---------------- Projects ---------------- */
@@ -711,7 +732,21 @@ $("#threads").addEventListener("click",e=>{const b=e.target.closest("[data-t]");
 $("#callBtn").addEventListener("click",()=>toast(`${TH[cur].n} will call you within 15 minutes.`));
 
 /* ---------------- Navigation ---------------- */
-function go(v){
+const VIEWS={dash:"Dashboard",projects:"Projects",savings:"Savings & tier",orders:"Orders & invoices",specs:"Spec library",messages:"Messages",docs:"Documents"};
+const HOME_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
+function crumbs(v){
+  const html = v==="dash"
+   ? `<a href="index.html">${HOME_IC}Lakeside home</a><span class="sep">›</span><span aria-current="page">Partner portal</span>`
+   : `<button class="back" data-go="dash">← Dashboard</button><a href="index.html">${HOME_IC}Lakeside home</a><span class="sep">›</span><button data-go="dash">Partner portal</button><span class="sep">›</span><span aria-current="page">${VIEWS[v]}</span>`;
+  const sec=$("#v-"+v);let n=sec.querySelector(".crumbs");
+  if(!n){n=document.createElement("nav");n.className="crumbs";n.setAttribute("aria-label","Breadcrumb");sec.prepend(n);}
+  n.innerHTML=html;
+}
+function route(){const v=(location.hash||"#dash").slice(1);go(VIEWS[v]?v:"dash",true);}
+window.addEventListener("hashchange",()=>{if(!$("#app").hidden)route();});
+function go(v,fromHash){
+  if(!fromHash&&location.hash!=="#"+v){location.hash=v;return;}
+  closeDrawer();crumbs(v);document.title=(v==="dash"?"Partner Portal":VIEWS[v]+" | Partner Portal")+" | Lakeside Floors To Go";
   $$(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   $("#side").classList.remove("on");window.scrollTo({top:0});
