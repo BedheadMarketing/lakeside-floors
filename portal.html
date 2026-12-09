@@ -103,6 +103,13 @@ p{margin:0}
 .side-links a:hover,.side-links button:hover{background:rgba(255,255,255,.06);color:#fff}
 .side-links svg{width:18px;height:18px}
 .top .mlogo{display:none;height:30px;width:auto}
+.to-site{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .25s}
+.to-site:hover{background:var(--lake)}
+.to-site svg{width:16px;height:16px;flex:none}
+.to-site .s{display:none}
+.lg-back{position:absolute;top:24px;right:24px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.lg-back:hover{background:var(--ink);color:#fff}
+.lg-form{position:relative}
 .view{display:none;padding:clamp(20px,3vw,36px);padding-bottom:80px;animation:fade .45s var(--ease)}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -313,7 +320,7 @@ tr:last-child td{border-bottom:0}
   .login{grid-template-columns:1fr}.lg-art{display:none}
   .search{display:none}
 }
-@media (max-width:620px){.alert{flex-wrap:wrap;align-items:flex-start}.alert>div:nth-child(2){flex:1 1 0}.alert .act{margin-left:56px;width:100%}.g-kpi{grid-template-columns:1fr 1fr}.kpi.hero{grid-column:span 2}.specs{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.me span{display:none}.two{grid-template-columns:1fr}.demo{display:none}}
+@media (max-width:620px){.to-site{padding:0 12px;gap:6px}.to-site .l{display:none}.to-site .s{display:inline}.alert{flex-wrap:wrap;align-items:flex-start}.alert>div:nth-child(2){flex:1 1 0}.alert .act{margin-left:56px;width:100%}.g-kpi{grid-template-columns:1fr 1fr}.kpi.hero{grid-column:span 2}.specs{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.me span{display:none}.two{grid-template-columns:1fr}.demo{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -330,6 +337,7 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
   <form class="lg-form" id="loginForm">
+    <a class="lg-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back to website</a>
     <img src="img/logo-1x.png" alt="Lakeside Floors To Go">
     <h2>Partner sign in</h2>
     <div class="field"><label for="em">Email</label><input id="em" type="email" value="mike@northshorehomes.example" autocomplete="off"></div>
@@ -374,6 +382,7 @@ tr:last-child td{border-bottom:0}
       <a href="#dash" data-go="dash" aria-label="Dashboard"><img class="mlogo" src="img/logo-1x.png" alt="Lakeside Floors To Go"></a>
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Search</span><input placeholder="Search projects, lots, orders, invoices…" id="q"></label>
       <div class="sp"></div>
+      <a class="to-site" href="index.html" aria-label="Back to website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg><span class="l">Back to website</span><span class="s">Website</span></a>
       <span class="demo">Demo account</span>
       <button class="icon-btn" aria-label="Notifications" id="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i></i></button>
       <div class="me"><div class="av oak">MC</div><span>Mike Carter</span></div>
