@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Portal | Lakeside Floors To Go</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAKESIDE FLOORS TO GO — Partner Portal (demo, no real login) */
+:root{
+  --ink:#121a1f;--ink2:#1b262d;--lake:#1c4f66;--lake2:#2f7593;--mist:#e8eef0;--paper:#fbfaf7;--sand:#f1ebe2;
+  --oak:#a9773f;--oakd:#8a5f2e;--oak2:#d8b48a;--red:#d1222f;--red2:#a3121d;--green:#2f7d4f;--amber:#c2570c;
+  --line:rgba(18,26,31,.12);--soft:#5f6b72;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:18px;--shadow:0 20px 50px -24px rgba(18,26,31,.35);--ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--lake2);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Sign-in (demo) ---------- */
+.login{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper)}
+.login.hide{display:none}
+.lg-art{position:relative;overflow:hidden;background:var(--ink)}
+.lg-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,22,.35),rgba(12,18,22,.85))}
+.lg-copy{position:absolute;left:48px;right:48px;bottom:56px;z-index:1;color:#fff}
+.lg-copy .k{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--oak2)}
+.lg-copy h1{font-size:clamp(40px,4.4vw,64px);margin-top:12px}
+.lg-copy h1 em{color:var(--oak2)}
+.lg-copy p{margin-top:14px;max-width:46ch;opacity:.85}
+.lg-form{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,6vw,96px);gap:18px}
+.lg-form img{height:54px;width:auto;align-self:flex-start}
+.lg-form h2{font-size:40px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--soft)}
+.field input,.field select,.field textarea{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:14px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:#fff;border:1.5px solid var(--line)}
+.btn-sm{min-height:36px;padding:0 16px;font-size:13px}
+.demo-note{font-size:12px;color:var(--soft);background:var(--sand);border-radius:10px;padding:10px 14px}
+
+/* ---------- App shell ---------- */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--ink);color:#e9eef0;display:flex;flex-direction:column;padding:22px 16px}
+.side .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.side .brand img{height:38px;width:auto}
+.side .brand span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oak2);line-height:1.2}
+.acct{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.acct b{display:block;font-size:14px}
+.acct span{font-size:12px;color:#a8b4ba}
+.acct .tier{color:var(--ink);font-size:11px}
+.tier{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--oak2);border-radius:99px;padding:3px 10px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:11px 12px;border-radius:10px;color:#c9d3d8;font-weight:600}
+.nav button svg{width:20px;height:20px;flex:none;opacity:.85}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:rgba(216,180,138,.16);color:#fff}
+.nav button.on svg{color:var(--oak2);opacity:1}
+.nav .badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.side .help{margin-top:auto;background:linear-gradient(135deg,rgba(169,119,63,.35),rgba(28,79,102,.35));border-radius:14px;padding:14px}
+.side .help b{display:block;font-size:14px}
+.side .help span{font-size:12px;color:#c9d3d8}
+.side .help a{display:inline-block;margin-top:8px;font-weight:800;font-size:13px;color:var(--oak2);text-decoration:none}
+
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px clamp(18px,3vw,36px);background:rgba(251,250,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .menu{display:none;background:none;border:0;padding:6px}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--soft)}
+.search input{border:0;outline:0;font:inherit;flex:1;background:none}
+.top .sp{flex:1}
+.demo{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:#fbeee2;border-radius:99px;padding:5px 12px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.icon-btn i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.me{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;font-weight:700;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--lake);flex:none}
+.av.oak{background:var(--oak)}.av.ink{background:var(--ink)}
+
+.view{display:none;padding:clamp(20px,3vw,36px);padding-bottom:80px;animation:fade .45s var(--ease)}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.vh .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oak)}
+.vh h1{font-size:clamp(34px,3.6vw,52px);margin-top:6px}
+.vh h1 em{color:var(--oakd)}
+.vh p{color:var(--soft);margin-top:6px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h2{font-size:28px}
+.card .ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card .ch a,.linkbtn{font-size:13px;font-weight:800;color:var(--lake);text-decoration:none;background:none;border:0;padding:0}
+.grid{display:grid;gap:18px}
+.g-kpi{grid-template-columns:repeat(5,1fr)}
+.g-2{grid-template-columns:1.55fr 1fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+
+/* KPI */
+.kpi{position:relative;overflow:hidden}
+.kpi .l{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.kpi .n{font-family:var(--serif);font-size:44px;line-height:1;margin-top:10px}
+.kpi .s{font-size:13px;color:var(--soft);margin-top:6px}
+.kpi .up{color:var(--green);font-weight:800}
+.kpi.hero{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpi.hero .l{color:var(--oak2)}.kpi.hero .n{color:#fff;font-size:52px}.kpi.hero .s{color:#b9c4c9}
+.kpi.hero::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,138,.35),transparent 70%)}
+
+/* Action banner */
+.alert{display:flex;align-items:center;gap:16px;background:#fff6ec;border:1px solid #f0d5b5;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.alert .dot{width:40px;height:40px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;flex:none;font-weight:800}
+.alert b{display:block}
+.alert span{font-size:13px;color:var(--soft)}
+.alert .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.alert.done{background:#eef7f1;border-color:#bfe0cb}.alert.done .dot{background:var(--green)}
+
+/* Project rows */
+.proj{display:grid;grid-template-columns:72px minmax(0,1.7fr) minmax(0,1.2fr) auto 14px;gap:18px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;border-radius:0}
+.proj:first-of-type{border-top:0}
+.proj:hover{background:#fcfaf6}
+.proj .th{width:72px;height:56px;border-radius:10px;object-fit:cover}
+.proj b{display:block;font-size:15px}
+.proj .meta{font-size:12.5px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-ok{background:#e9f5ee;color:var(--green)}.c-act{background:#fdf0e4;color:var(--amber)}.c-done{background:var(--mist);color:var(--lake)}.c-sched{background:#f3ece2;color:var(--oakd)}
+.prog .pt{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:6px}
+.prog .pt b{color:var(--ink);font-size:12px;display:inline}
+.bar{height:8px;border-radius:99px;background:#efe9df;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--oak),var(--oak2));width:0;transition:width 1.2s var(--ease)}
+.bar.green i{background:linear-gradient(90deg,var(--lake),var(--lake2))}
+.steps{display:flex;gap:4px;margin-top:8px}
+.steps span{flex:1;height:4px;border-radius:2px;background:#efe9df}
+.steps span.on{background:var(--oak)}
+.steps span.now{background:var(--red)}
+.chev{color:var(--soft)}
+
+/* Install schedule */
+.sched{display:flex;flex-direction:column;gap:10px}
+.si{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:12px;background:var(--paper)}
+.si .d{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:6px 0}
+.si .d small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--red)}
+.si .d b{font-family:var(--serif);font-size:26px;line-height:1;font-weight:400}
+.si b{font-size:14px}
+.si span{font-size:12.5px;color:var(--soft)}
+
+/* Savings */
+.sav-chart{display:flex;align-items:flex-end;gap:10px;height:220px;padding-top:10px}
+.sav-chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.sav-chart .stk{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;height:0;transition:height 1.1s var(--ease)}
+.sav-chart .stk i{display:block}
+.sav-chart .stk .a{background:var(--oak)}
+.sav-chart .stk .b{background:var(--lake2)}
+.sav-chart small{font-size:11px;color:var(--soft)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--soft);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--oak)}
+.legend span.b::before{background:var(--lake2)}
+.tierbox{background:linear-gradient(135deg,#1b262d,#121a1f);color:#fff;border-color:transparent}
+.tierbox .ch h2{color:#fff}
+.tierbox p{color:#b9c4c9;font-size:13.5px}
+.tierbox .big{font-family:var(--serif);font-size:44px;color:var(--oak2);line-height:1;margin:8px 0}
+.perks{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.perks div{display:flex;gap:10px;font-size:13.5px;color:#dbe3e6}
+.perks div::before{content:"✓";color:var(--oak2);font-weight:800}
+.perks div.lock{color:#7f8d94}.perks div.lock::before{content:"🔒";font-size:11px}
+.tierbar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 6px}
+.tierbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oak),var(--oak2));transition:width 1.4s var(--ease)}
+.tiermeta{display:flex;justify-content:space-between;font-size:12px;color:#a8b4ba}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+
+/* Spec library */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.spec{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.spec img{height:120px;width:100%;object-fit:cover}
+.spec .b{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.spec .b small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--oak)}
+.spec .b b{font-size:14px}
+.spec .b span{font-size:12.5px;color:var(--soft)}
+.spec .b .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.spec .b .row s{font-size:12px;color:var(--soft)}
+.spec .b .row em{font-style:normal;font-weight:800}
+
+/* Messages */
+.msg-wrap{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 220px);min-height:520px;padding:0;overflow:hidden}
+.threads{border-right:1px solid var(--line);overflow:auto}
+.thread{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.thread.on{background:var(--sand)}
+.thread b{display:block;font-size:14px}
+.thread span{font-size:12.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.chat{display:flex;flex-direction:column;min-height:0}
+.chat-h{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.chat-h b{display:block}
+.chat-h span{font-size:12.5px;color:var(--green);font-weight:700}
+.chat-h .sp{flex:1}
+.log{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.m{max-width:72%;display:flex;flex-direction:column;gap:4px}
+.m p{padding:11px 15px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:14px}
+.m small{font-size:11px;color:var(--soft);padding:0 6px}
+.m.mine{align-self:flex-end;align-items:flex-end}
+.m.mine p{background:var(--ink);color:#fff;border-color:var(--ink);border-bottom-right-radius:4px}
+.m.them p{border-bottom-left-radius:4px}
+.m .att{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
+.typing{display:none;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.typing.on{display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.quick{display:flex;gap:8px;padding:10px 20px 0;flex-wrap:wrap;background:#fff}
+.quick button{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px}
+.compose{display:flex;gap:10px;padding:12px 20px 16px;background:#fff}
+.compose input{flex:1;font:inherit;padding:12px 16px;border-radius:999px;border:1px solid var(--line)}
+
+/* Docs */
+.doc{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.doc:first-child{border-top:0}
+.doc .ic{width:42px;height:42px;border-radius:10px;background:var(--sand);display:grid;place-items:center;color:var(--oakd);font-size:11px;font-weight:800;flex:none}
+.doc b{display:block;font-size:14px}
+.doc span{font-size:12.5px;color:var(--soft)}
+.doc .btn{margin-left:auto}
+
+/* Team */
+.team{display:flex;flex-direction:column;gap:12px}
+.tm{display:flex;align-items:center;gap:12px}
+.tm b{display:block;font-size:14px}
+.tm span{font-size:12.5px;color:var(--soft)}
+.tm .btn{margin-left:auto}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(12,18,22,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--paper);z-index:31;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;}
+.drawer.on{box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.dr-hero{position:relative;height:220px;flex:none}
+.dr-hero img{width:100%;height:100%;object-fit:cover}
+.dr-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,22,.1),rgba(12,18,22,.8))}
+.dr-hero .t{position:absolute;left:28px;right:28px;bottom:20px;color:#fff;z-index:1}
+.dr-hero .t h2{font-size:38px}
+.dr-hero .t span{font-size:13px;opacity:.85}
+.dr-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px}
+.dr-body{overflow:auto;padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.tl{display:flex;flex-direction:column}
+.tl .st{display:grid;grid-template-columns:28px 1fr auto;gap:14px;position:relative;padding-bottom:16px}
+.tl .st::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:#e6dfd3}
+.tl .st:last-child::before{display:none}
+.tl .st i{width:28px;height:28px;border-radius:50%;border:2px solid #d9cfc1;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;z-index:1}
+.tl .st.done i{background:var(--oak);border-color:var(--oak)}
+.tl .st.now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(209,34,47,.15)}
+.tl .st b{font-size:14px}
+.tl .st span{display:block;font-size:12.5px;color:var(--soft)}
+.tl .st em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kv small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.kv b{font-size:15px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photos img{height:110px;width:100%;object-fit:cover;border-radius:10px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:rgba(12,18,22,.5)}
+.modal.on{display:grid}
+.modal .box{width:min(560px,100%);background:var(--paper);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.modal .box h2{font-size:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;transition:all .35s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1280px){.g-kpi{grid-template-columns:repeat(3,1fr)}.kpi.hero{grid-column:span 3}.specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:35;transform:translateX(-100%);transition:transform .35s var(--ease)}
+  .side.on{transform:none}
+  .top .menu{display:block}
+  .g-2,.g-3{grid-template-columns:1fr}
+  .proj{grid-template-columns:56px 1fr;gap:12px}
+  .proj .th{width:56px;height:48px}
+  .proj .prog,.proj .chipcell{grid-column:2}
+  .proj .chev{display:none}
+  .msg-wrap{grid-template-columns:1fr}
+  .threads{display:none}
+  .login{grid-template-columns:1fr}.lg-art{display:none}
+  .search{display:none}
+}
+@media (max-width:620px){.alert{flex-wrap:wrap;align-items:flex-start}.alert>div:nth-child(2){flex:1 1 0}.alert .act{margin-left:56px;width:100%}.g-kpi{grid-template-columns:1fr 1fr}.kpi.hero{grid-column:span 2}.specs{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.me span{display:none}.two{grid-template-columns:1fr}.demo{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= Demo sign-in ================= -->
+<section class="login" id="login" aria-label="Partner sign in">
+  <div class="lg-art">
+    <img src="img/ind-builders.jpg" alt="">
+    <div class="lg-copy">
+      <div class="k">Lakeside Partner Program</div>
+      <h1>Every project, every order, <em>one place.</em></h1>
+      <p>Built for builders, property managers and commercial partners who buy with us all year: live project progress, partner pricing, savings and a direct line to your team.</p>
+    </div>
+  </div>
+  <form class="lg-form" id="loginForm">
+    <img src="img/logo-1x.png" alt="Lakeside Floors To Go">
+    <h2>Partner sign in</h2>
+    <div class="field"><label for="em">Email</label><input id="em" type="email" value="mike@northshorehomes.example" autocomplete="off"></div>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" value="demo-password" autocomplete="off"></div>
+    <button class="btn btn-red" type="submit">Sign in to your portal</button>
+    <p class="demo-note"><b>Demo only.</b> No real account or login. Press sign in to explore a sample partner account with example data.</p>
+  </form>
+</section>
+
+<!-- ================= App ================= -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><img src="img/logo-white.png" alt="Lakeside Floors To Go"><span>Partner<br>Portal</span></div>
+    <div class="acct">
+      <b>Northshore Custom Homes</b>
+      <span>Builder · Partner since 2023</span><br>
+      <span class="tier">★ Gold partner</span>
+    </div>
+    <nav class="nav" aria-label="Portal">
+      <button data-v="dash" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button data-v="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Projects<span class="badge" id="nb-proj">1</span></button>
+      <button data-v="savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Savings &amp; tier</button>
+      <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 15h4"/></svg>Orders &amp; invoices</button>
+      <button data-v="specs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Spec library</button>
+      <button data-v="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Messages<span class="badge" id="nb-msg">2</span></button>
+      <button data-v="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Documents</button>
+    </nav>
+    <div class="help">
+      <b>Need something fast?</b>
+      <span>Your partner line answers in under 15 minutes during business hours.</span><br>
+      <a href="#" data-go="messages">Message your team →</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="menu" id="menuBtn" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Search</span><input placeholder="Search projects, lots, orders, invoices…" id="q"></label>
+      <div class="sp"></div>
+      <span class="demo">Demo account</span>
+      <button class="icon-btn" aria-label="Notifications" id="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i></i></button>
+      <div class="me"><div class="av oak">MC</div><span>Mike Carter</span></div>
+    </header>
+
+    <!-- ===== Dashboard ===== -->
+    <section class="view on" id="v-dash">
+      <div class="vh">
+        <div><div class="k" id="greet">Good morning</div><h1>Welcome back, <em>Mike.</em></h1><p>Here’s where every Northshore project stands today.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-line" data-open="reorder">Reorder a spec</button><button class="btn btn-red" data-open="newproj">+ Start a new project</button></div>
+      </div>
+
+      <div class="alert" id="actAlert">
+        <div class="dot">!</div>
+        <div><b>Quote ready for your approval: Summerwood Clubhouse</b><span>$38,420 · 4,180 sq ft of tile and carpet tile · approve by Dec 12 to hold the Jan 6 install slot</span></div>
+        <div class="act"><button class="btn btn-line btn-sm" data-proj="summerwood">Review quote</button><button class="btn btn-red btn-sm" id="approveBtn">Approve</button></div>
+      </div>
+
+      <div class="grid g-kpi">
+        <div class="card kpi hero"><div class="l">Saved this year</div><div class="n" data-count="48620" data-pre="$">$0</div><div class="s"><span class="up" style="color:var(--oak2)">▲ 22%</span> vs. 2025 · partner pricing + volume rebates</div></div>
+        <div class="card kpi"><div class="l">Active projects</div><div class="n" data-count="5">0</div><div class="s">2 installing this month</div></div>
+        <div class="card kpi"><div class="l">Sq ft installed (2026)</div><div class="n" data-count="41860">0</div><div class="s"><span class="up">▲ 18%</span> vs. last year</div></div>
+        <div class="card kpi"><div class="l">On-time installs</div><div class="n" data-count="96" data-post="%">0</div><div class="s">23 of 24 on schedule</div></div>
+        <div class="card kpi"><div class="l">Open balance</div><div class="n" data-count="18740" data-pre="$">$0</div><div class="s">2 invoices · next due Dec 20</div></div>
+      </div>
+
+      <div class="grid g-2" style="margin-top:18px">
+        <div class="card">
+          <div class="ch"><h2>Active projects</h2><button class="linkbtn" data-go="projects">View all →</button></div>
+          <div id="projListDash"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card">
+            <div class="ch"><h2>Next installs</h2><button class="linkbtn" data-go="projects">Calendar →</button></div>
+            <div class="sched" id="sched"></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h2>Your team</h2></div>
+            <div class="team">
+              <div class="tm"><div class="av">JR</div><div><b>Jordan Reyes</b><span>Partner success manager</span></div><button class="btn btn-line btn-sm" data-go="messages">Message</button></div>
+              <div class="tm"><div class="av oak">AL</div><div><b>Ana Lopez</b><span>Project coordinator</span></div><button class="btn btn-line btn-sm" data-go="messages">Message</button></div>
+              <div class="tm"><div class="av ink">DT</div><div><b>Dale Turner</b><span>Install lead</span></div><button class="btn btn-line btn-sm" data-go="messages">Message</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-3" style="margin-top:18px">
+        <div class="card">
+          <div class="ch"><h2>Savings, 2026</h2><button class="linkbtn" data-go="savings">Details →</button></div>
+          <div class="sav-chart" id="miniChart" style="height:150px"></div>
+        </div>
+        <div class="card tierbox">
+          <div class="ch"><h2>Gold partner</h2></div>
+          <p>Spend this year</p>
+          <div class="big">$412,300</div>
+          <div class="tierbar"><i data-w="82.5"></i></div>
+          <div class="tiermeta"><span>Gold · 12% off list</span><span>$87,700 to Platinum</span></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>Recent activity</h2></div>
+          <div class="team" id="activity"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="view" id="v-projects">
+      <div class="vh">
+        <div><div class="k">Projects</div><h1>Every lot, <em>every stage.</em></h1><p>Tap any project for its full timeline, selections, photos and documents.</p></div>
+        <button class="btn btn-red" data-open="newproj">+ Start a new project</button>
+      </div>
+      <div class="card"><div id="projListAll"></div></div>
+    </section>
+
+    <!-- ===== Savings ===== -->
+    <section class="view" id="v-savings">
+      <div class="vh"><div><div class="k">Savings &amp; tier</div><h1>$48,620 saved <em>this year.</em></h1><p>Your partner pricing and volume rebates versus standard list price.</p></div></div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="ch"><h2>Monthly savings</h2><span class="chip c-ok">On pace for $53K</span></div>
+          <div class="sav-chart" id="bigChart"></div>
+          <div class="legend"><span>Partner pricing (12% off list)</span><span class="b">Volume rebates</span></div>
+        </div>
+        <div class="card tierbox">
+          <div class="ch"><h2>Your tier</h2><span class="tier">★ Gold</span></div>
+          <p>2026 spend</p>
+          <div class="big">$412,300</div>
+          <div class="tierbar"><i data-w="82.5"></i></div>
+          <div class="tiermeta"><span>Gold: $250K+</span><span>Platinum: $500K+</span></div>
+          <div class="perks">
+            <div>12% off list on all flooring</div>
+            <div>Free in-home and on-site measures</div>
+            <div>Priority install scheduling</div>
+            <div>Net-30 terms</div>
+            <div class="lock">Platinum: 15% off list + quarterly rebate</div>
+            <div class="lock">Platinum: dedicated install crew</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="ch"><h2>Savings by project</h2></div>
+        <table><thead><tr><th>Project</th><th class="num">List price</th><th class="num">Your price</th><th class="num">Saved</th></tr></thead><tbody id="savTable"></tbody></table>
+      </div>
+    </section>
+
+    <!-- ===== Orders & invoices ===== -->
+    <section class="view" id="v-orders">
+      <div class="vh"><div><div class="k">Orders &amp; invoices</div><h1>Clear numbers, <em>net-30 terms.</em></h1><p>Track material orders and pay invoices in one place.</p></div><button class="btn btn-ink" id="payAll">Pay open balance · $18,740</button></div>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="ch"><h2>Invoices</h2></div>
+          <table><thead><tr><th>Invoice</th><th>Project</th><th>Due</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody id="invTable"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>Material orders</h2></div>
+          <div class="sched" id="orders"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Spec library ===== -->
+    <section class="view" id="v-specs">
+      <div class="vh"><div><div class="k">Spec library</div><h1>Your standard selections, <em>ready to reorder.</em></h1><p>Saved finishes for your plans, with partner pricing built in.</p></div><button class="btn btn-red" data-open="reorder">Reorder for a lot</button></div>
+      <div class="specs" id="specs"></div>
+    </section>
+
+    <!-- ===== Messages ===== -->
+    <section class="view" id="v-messages">
+      <div class="vh"><div><div class="k">Messages</div><h1>Your direct line <em>to Lakeside.</em></h1><p>A real person on your account, not a call center. Typical reply: under 15 minutes.</p></div></div>
+      <div class="card msg-wrap">
+        <div class="threads" id="threads"></div>
+        <div class="chat">
+          <div class="chat-h"><div class="av" id="chatAv">JR</div><div><b id="chatName">Jordan Reyes</b><span>● Online · Partner success</span></div><div class="sp"></div><button class="btn btn-line btn-sm" id="callBtn">Request a call</button></div>
+          <div class="log" id="log"></div>
+          <div class="quick" id="quick">
+            <button>Can we move an install date?</button><button>Send me a reorder quote</button><button>Request samples for a new plan</button><button>Where’s my delivery?</button>
+          </div>
+          <form class="compose" id="compose"><input id="msgIn" placeholder="Message your team…" autocomplete="off"><button class="btn btn-red" type="submit">Send</button></form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Documents ===== -->
+    <section class="view" id="v-docs">
+      <div class="vh"><div><div class="k">Documents</div><h1>Paperwork, <em>always on file.</em></h1><p>Quotes, warranties, insurance and pricing, ready when your team or lender asks.</p></div></div>
+      <div class="grid g-2">
+        <div class="card"><div class="ch"><h2>Project documents</h2></div><div id="docsProj"></div></div>
+        <div class="card"><div class="ch"><h2>Account documents</h2></div><div id="docsAcct"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Project details"></aside>
+
+<!-- New project modal -->
+<div class="modal" id="m-newproj" role="dialog" aria-label="Start a new project">
+  <form class="box" data-done="Project request sent. Ana will confirm your measure time within 2 hours.">
+    <h2>Start a new project</h2>
+    <div class="two">
+      <div class="field"><label>Project or lot name</label><input placeholder="e.g. Riverstone Lot 18" required></div>
+      <div class="field"><label>Type</label><select><option>New build</option><option>Model home</option><option>Remodel</option><option>Commercial</option><option>Multifamily turn</option></select></div>
+    </div>
+    <div class="field"><label>Address</label><input placeholder="Street, city"></div>
+    <div class="two">
+      <div class="field"><label>Approx. sq ft</label><input type="number" placeholder="3,000"></div>
+      <div class="field"><label>Use a saved spec</label><select><option>Builder Standard package</option><option>Model Home Upgrade package</option><option>Commercial common area</option><option>New selections</option></select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>Preferred measure date</label><input type="date"></div>
+      <div class="field"><label>Target install</label><input type="date"></div>
+    </div>
+    <div class="field"><label>Notes for the team</label><textarea rows="3" placeholder="Gate code, superintendent contact, special requests…"></textarea></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-line" data-close>Cancel</button><button class="btn btn-red" type="submit">Send request</button></div>
+  </form>
+</div>
+
+<!-- Reorder modal -->
+<div class="modal" id="m-reorder" role="dialog" aria-label="Reorder a spec">
+  <form class="box" data-done="Reorder quote requested. You’ll have it in your inbox and here within the hour.">
+    <h2>Reorder a spec</h2>
+    <div class="field"><label>Spec package</label><select><option>Builder Standard package · $4.62/sq ft installed</option><option>Model Home Upgrade package · $6.85/sq ft installed</option><option>Commercial common area · $5.10/sq ft installed</option></select></div>
+    <div class="two">
+      <div class="field"><label>For project</label><input placeholder="Lot or project name" required></div>
+      <div class="field"><label>Sq ft</label><input type="number" placeholder="2,800"></div>
+    </div>
+    <p class="demo-note">Partner pricing (Gold, 12% off list) is applied automatically.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-line" data-close>Cancel</button><button class="btn btn-red" type="submit">Request quote</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- Demo data (fictional) ---------------- */
+const STAGES=["Request","Measure","Quote","Approved","Ordered","Delivered","Install","Walkthrough"];
+const P=[
+ {id:"riverstone",name:"Riverstone Lot 14",city:"Kingwood",img:"img/local-new-home.jpg",sqft:3250,product:"Coretec LVP + Infinity carpet (bedrooms)",step:6,status:"sched",statusText:"Install Dec 16",pm:"Ana Lopez",list:24180,price:21280,dates:["Nov 4","Nov 6","Nov 7","Nov 8","Nov 11","Dec 9","Dec 16","Dec 18"],photos:["img/mat-vinyl-kitchen.jpg","img/mat-carpet-bedroom.jpg","img/story-installer.jpg"]},
+ {id:"eagle",name:"Eagle Springs Model Home",city:"Atascocita",img:"img/hero-living-room.jpg",sqft:2860,product:"Hallmark hardwood, wide plank oak",step:4,status:"ok",statusText:"Arrives Dec 19",pm:"Ana Lopez",list:31460,price:27680,dates:["Nov 18","Nov 20","Nov 22","Nov 25","Nov 26","Dec 19","Jan 8","Jan 10"],photos:["img/mat-hardwood-living.jpg","img/showroom-hardwood.jpg","img/off-hallmark.jpg"]},
+ {id:"summerwood",name:"Summerwood Clubhouse",city:"Humble",img:"img/ind-multifamily.jpg",sqft:4180,product:"Daltile porcelain + carpet tile",step:2,status:"act",statusText:"Needs your approval",pm:"Jordan Reyes",list:43660,price:38420,dates:["Dec 1","Dec 3","Dec 8","—","—","—","Jan 6","Jan 9"],photos:["img/mat-tile-bath.jpg","img/showroom-tile.jpg","img/split-commercial.jpg"]},
+ {id:"crosby",name:"Crosby Office, Suite 200",city:"Crosby",img:"img/ind-office.jpg",sqft:2240,product:"Commercial LVT, gray oak",step:5,status:"ok",statusText:"Delivered, install Jan 6",pm:"Jordan Reyes",list:14560,price:12810,dates:["Nov 12","Nov 13","Nov 15","Nov 18","Nov 19","Dec 5","Jan 6","Jan 7"],photos:["img/mat-laminate.jpg","img/ind-office.jpg","img/showroom-vinyl.jpg"]},
+ {id:"lakeshore",name:"Lakeshore Lot 7",city:"Huffman",img:"img/split-residential.jpg",sqft:2410,product:"Karndean LVP, Builder Standard",step:1,status:"ok",statusText:"Measured Dec 8",pm:"Ana Lopez",list:16820,price:14800,dates:["Dec 5","Dec 8","Dec 11","—","—","—","Jan 20","Jan 22"],photos:["img/prod-karndean.jpg","img/local-new-home.jpg","img/off-measure.jpg"]},
+ {id:"fallcreek",name:"Fall Creek Lot 22",city:"Humble",img:"img/lifestyle-room.jpg",sqft:3020,product:"Coretec LVP, Builder Standard",step:8,status:"done",statusText:"Complete · signed off",pm:"Ana Lopez",list:21950,price:19320,dates:["Oct 2","Oct 4","Oct 6","Oct 7","Oct 8","Oct 24","Oct 29","Oct 31"],photos:["img/mat-vinyl-kitchen.jpg","img/lifestyle-room.jpg","img/story-installer.jpg"]}
+];
+const CHIP={sched:"c-sched",ok:"c-ok",act:"c-act",done:"c-done"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString("en-US");
+
+/* ---------------- Login ---------------- */
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();$("#login").classList.add("hide");$("#app").hidden=false;boot();});
+const h=new Date().getHours();$("#greet").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+
+/* ---------------- Projects ---------------- */
+function projRow(p){
+  const pct=Math.round(p.step/STAGES.length*100);
+  const steps=STAGES.map((_,i)=>`<span class="${i<p.step-1?'on':i===p.step-1?(p.step===8?'on':'now'):''}"></span>`).join("");
+  return `<button class="proj" data-proj="${p.id}">
+    <img class="th" src="${p.img}" alt="">
+    <div><b>${p.name}</b><div class="meta">${p.city} · ${fmt(p.sqft)} sq ft · ${p.product}</div></div>
+    <div class="prog"><div class="pt"><span>Stage: <b>${STAGES[p.step-1]}</b></span><span>${pct}%</span></div><div class="bar ${p.step===8?'green':''}"><i data-w="${pct}"></i></div><div class="steps">${steps}</div></div>
+    <div class="chipcell"><span class="chip ${CHIP[p.status]}">${p.statusText}</span></div>
+    <span class="chev">›</span></button>`;
+}
+function renderProjects(){
+  $("#projListDash").innerHTML=P.filter(p=>p.step<8).slice(0,4).map(projRow).join("");
+  $("#projListAll").innerHTML=P.map(projRow).join("");
+  animateBars();
+}
+function animateBars(){requestAnimationFrame(()=>setTimeout(()=>$$("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%"),60));}
+
+/* Schedule */
+function renderSched(){
+  const s=[["DEC","16","Riverstone Lot 14","Coretec LVP · crew of 4 · Dale T.","c-sched","Install"],["DEC","19","Eagle Springs Model","Hardwood delivery · 8–10 am","c-ok","Delivery"],["JAN","6","Crosby Office, Ste 200","Commercial LVT · after hours","c-ok","Install"]];
+  $("#sched").innerHTML=s.map(x=>`<div class="si"><div class="d"><small>${x[0]}</small><b>${x[1]}</b></div><div><b>${x[2]}</b><br><span>${x[3]}</span></div><span class="chip ${x[4]}">${x[5]}</span></div>`).join("");
+  const o=[["DEC","5","Commercial LVT, 2,240 sq ft","Crosby Office · delivered to site","c-done","Delivered"],["DEC","19","Hallmark oak, 2,860 sq ft","Eagle Springs · on truck Dec 18","c-ok","In transit"],["DEC","9","Coretec LVP + carpet","Riverstone 14 · staged in garage","c-done","Delivered"]];
+  $("#orders").innerHTML=o.map(x=>`<div class="si"><div class="d"><small>${x[0]}</small><b>${x[1]}</b></div><div><b>${x[2]}</b><br><span>${x[3]}</span></div><span class="chip ${x[4]}">${x[5]}</span></div>`).join("");
+  const a=[["AL","oak","Ana Lopez","Riverstone 14 materials delivered and staged · 1d"],["JR","","Jordan Reyes","Summerwood quote is ready for you · 1d"],["DT","ink","Dale Turner","Fall Creek 22 walkthrough signed off · Oct 31"]];
+  $("#activity").innerHTML=a.map(x=>`<div class="tm"><div class="av ${x[1]}">${x[0]}</div><div><b>${x[2]}</b><span>${x[3]}</span></div></div>`).join("");
+}
+
+/* Savings chart */
+const MONTHS=["J","F","M","A","M","J","J","A","S","O","N","D"];
+const SAV=[[2100,400],[2600,500],[3400,700],[3100,600],[3900,900],[4200,1000],[3600,800],[4400,1100],[3800,900],[4300,1100],[3900,1000],[1800,420]];
+function chart(el,small){
+  const max=6000;
+  el.innerHTML=SAV.map((v,i)=>`<div class="col"><div class="stk" data-h="${(v[0]+v[1])/max*100}" title="$${fmt(v[0]+v[1])}"><i class="a" style="height:${v[0]/(v[0]+v[1])*100}%"></i><i class="b" style="height:${v[1]/(v[0]+v[1])*100}%"></i></div>${small?'':`<small>${MONTHS[i]}</small>`}</div>`).join("");
+  requestAnimationFrame(()=>setTimeout(()=>el.querySelectorAll(".stk").forEach(s=>s.style.height=s.dataset.h+"%"),80));
+}
+function savTable(){
+  $("#savTable").innerHTML=P.map(p=>`<tr><td><b>${p.name}</b><br><span style="color:var(--soft);font-size:12.5px">${p.city}</span></td><td class="num">$${fmt(p.list)}</td><td class="num">$${fmt(p.price)}</td><td class="num" style="color:var(--green);font-weight:800">$${fmt(p.list-p.price)}</td></tr>`).join("");
+}
+
+/* Invoices */
+const INV=[["INV-20418","Riverstone Lot 14","Dec 20","Open","10,640"],["INV-20402","Crosby Office, Ste 200","Dec 27","Open","8,100"],["INV-20377","Fall Creek Lot 22","Nov 30","Paid","19,320"],["INV-20351","Northshore warranty fix","Nov 15","Paid","640"]];
+function invTable(){
+  $("#invTable").innerHTML=INV.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="chip ${r[3]==="Paid"?"c-done":"c-act"}">${r[3]}</span></td><td class="num">$${r[4]}</td></tr>`).join("");
+}
+
+/* Specs */
+const SPECS=[
+ ["Builder Standard","Coretec waterproof LVP","Main living, kitchen, baths","img/prod-coretec.jpg","$4.62","$5.25"],
+ ["Builder Standard","Infinity carpet + pad","Bedrooms and closets","img/prod-infinity-carpet.jpg","$3.18","$3.61"],
+ ["Model Home Upgrade","Hallmark hardwood","Wide plank oak, living areas","img/prod-hallmark.jpg","$8.40","$9.55"],
+ ["Model Home Upgrade","Daltile porcelain","Primary bath and laundry","img/prod-daltile.jpg","$6.10","$6.93"],
+ ["Pet-friendly option","PetDefense carpet","Upgrade for buyers with pets","img/prod-petdefense.jpg","$3.95","$4.49"],
+ ["Kitchen package","Vicostone quartz","Counters, 3 cm, eased edge","img/prod-vicostone.jpg","$58","$66"],
+ ["Commercial","Karndean LVT","Clubhouses and offices","img/prod-karndean.jpg","$5.10","$5.80"],
+ ["Rugs","Designer’s Choice rugs","Model home staging","img/prod-designers-choice.jpg","$289","$329"]
+];
+function specs(){
+  $("#specs").innerHTML=SPECS.map(s=>`<div class="spec"><img src="${s[3]}" alt=""><div class="b"><small>${s[0]}</small><b>${s[1]}</b><span>${s[2]}</span><div class="row"><span><em>${s[4]}</em> <s>${s[5]}</s> <span style="font-size:11px;color:var(--soft)">/sq ft inst.</span></span><button class="btn btn-line btn-sm" data-open="reorder">Reorder</button></div></div></div>`).join("");
+}
+
+/* Docs */
+function docs(){
+  const pd=[["PDF","Summerwood Clubhouse quote","$38,420 · issued Dec 8"],["PDF","Riverstone Lot 14 install schedule","Crew, dates and prep checklist"],["PDF","Fall Creek Lot 22 warranty certificate","Coretec lifetime residential"],["IMG","Eagle Springs selections board","Approved Nov 25"]];
+  const ad=[["PDF","2027 partner price sheet","Gold tier · effective Jan 1"],["PDF","Certificate of insurance","Lakeside Floors To Go · exp. Aug 2027"],["PDF","W-9","For your accounts payable"],["PDF","Partner program agreement","Net-30 terms · signed Feb 2023"]];
+  const row=d=>`<div class="doc"><div class="ic">${d[0]}</div><div><b>${d[1]}</b><span>${d[2]}</span></div><button class="btn btn-line btn-sm" data-toast="Demo: download disabled">Download</button></div>`;
+  $("#docsProj").innerHTML=pd.map(row).join("");$("#docsAcct").innerHTML=ad.map(row).join("");
+}
+
+/* KPI count-up */
+function countUp(){
+  $$("[data-count]").forEach(el=>{const t=+el.dataset.count,pre=el.dataset.pre||"",post=el.dataset.post||"";const t0=performance.now(),d=1400;
+    const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(Math.round(t*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);});
+}
+
+/* ---------------- Drawer ---------------- */
+function openProj(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const pct=Math.round(p.step/STAGES.length*100);
+  const tl=STAGES.map((s,i)=>{const cls=i<p.step-1||p.step===8?'done':i===p.step-1?'now':'';const notes=["Project request received","Site measured by our team","Quote sent with partner pricing","You approved selections and price","Material ordered from manufacturer","Delivered and staged on site","Install by Lakeside crew","Final walkthrough and sign-off"];
+    return `<div class="st ${cls}"><i>${cls==='done'?'✓':i+1}</i><div><b>${s}</b><span>${notes[i]}</span></div><em>${p.dates[i]}</em></div>`}).join("");
+  $("#drawer").innerHTML=`
+   <div class="dr-hero"><img src="${p.img}" alt=""><button class="dr-x" aria-label="Close">×</button><div class="t"><span>${p.city} · ${fmt(p.sqft)} sq ft</span><h2>${p.name}</h2></div></div>
+   <div class="dr-body">
+     <div class="prog"><div class="pt"><span>Stage: <b>${STAGES[p.step-1]}</b> · ${p.statusText}</span><span>${pct}%</span></div><div class="bar ${p.step===8?'green':''}"><i data-w="${pct}"></i></div></div>
+     ${p.status==="act"?`<div class="alert" style="margin:0"><div class="dot">!</div><div><b>Your approval is needed</b><span>Approve by Dec 12 to hold the Jan 6 install slot.</span></div><div class="act"><button class="btn btn-red btn-sm" data-approve>Approve quote</button></div></div>`:""}
+     <div class="kv"><div><small>Selections</small><b>${p.product}</b></div><div><small>Your price</small><b>$${fmt(p.price)}</b><br><span style="font-size:12px;color:var(--green);font-weight:800">Saved $${fmt(p.list-p.price)}</span></div><div><small>Project manager</small><b>${p.pm}</b></div></div>
+     <div class="card"><div class="ch"><h2 style="font-size:24px">Timeline</h2></div><div class="tl">${tl}</div></div>
+     <div class="card"><div class="ch"><h2 style="font-size:24px">Site photos</h2><button class="linkbtn" data-toast="Demo: uploads disabled">+ Add photo</button></div><div class="photos">${p.photos.map(s=>`<img src="${s}" alt="">`).join("")}</div></div>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ink" data-go="messages" data-close-drawer>Message ${p.pm.split(" ")[0]}</button><button class="btn btn-line" data-toast="Change request sent to ${p.pm}">Request a change</button><button class="btn btn-line" data-toast="Demo: download disabled">Download quote</button></div>
+   </div>`;
+  $("#drawer").classList.add("on");$("#scrim").classList.add("on");animateBars();
+}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#scrim").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$$(".modal").forEach(m=>m.classList.remove("on"));}});
+
+/* ---------------- Approve flow ---------------- */
+function approve(){
+  const p=P.find(x=>x.id==="summerwood");if(p.step>=4)return;
+  p.step=4;p.status="ok";p.statusText="Approved · ordering";p.dates[3]="Today";
+  const a=$("#actAlert");a.classList.add("done");a.innerHTML=`<div class="dot">✓</div><div><b>Summerwood Clubhouse approved</b><span>Material is being ordered today. Your Jan 6 install slot is locked in.</span></div>`;
+  $("#nb-proj").remove();renderProjects();toast("Quote approved. Jan 6 install locked in.");
+  if($("#drawer").classList.contains("on"))openProj("summerwood");
+}
+$("#approveBtn").addEventListener("click",approve);
+
+/* ---------------- Messages ---------------- */
+const TH={
+ jr:{n:"Jordan Reyes",a:"JR",c:"",role:"Partner success",msgs:[["them","Morning Mike! Summerwood quote is in your portal. I held Jan 6 for the install, just need your approval by Friday.","Yesterday 4:12 PM"],["them","Also attached the 2027 price sheet. Gold pricing carries over Jan 1.","Yesterday 4:13 PM",true]]},
+ al:{n:"Ana Lopez",a:"AL",c:"oak",role:"Project coordinator",msgs:[["them","Riverstone 14 materials were delivered and staged in the garage. Crew starts Tuesday the 16th at 7 am.","Today 8:05 AM"],["mine","Perfect. Super is Luis, gate code 4417.","Today 8:20 AM"],["them","Got it, added to the work order. 👍","Today 8:21 AM"]]},
+ dt:{n:"Dale Turner",a:"DT",c:"ink",role:"Install lead",msgs:[["them","Fall Creek 22 is done and signed off. Photos are in the project folder.","Oct 31"]]}
+};
+let cur="jr";
+const REPLIES=[
+ [/install|date|move|reschedul/i,"Can do. I have Dec 17 or Dec 18 open for that crew. Want me to lock one in?"],
+ [/reorder|quote/i,"On it. Which lot and roughly how many square feet? I’ll have a reorder quote with your Gold pricing back within the hour."],
+ [/sample/i,"Happy to. I’ll pull samples from your spec library and drop them at the model home tomorrow. Any new finishes you want to see?"],
+ [/deliver|truck|where/i,"Eagle Springs hardwood is on the truck Dec 18 and arrives Dec 19, 8–10 am. I’ll text you when it leaves the warehouse."],
+ [/./,"Thanks Mike, got it. I’ll take care of it and update you here shortly."]
+];
+function renderThreads(){
+  $("#threads").innerHTML=Object.entries(TH).map(([k,t])=>`<button class="thread ${k===cur?'on':''}" data-t="${k}"><div class="av ${t.c}">${t.a}</div><div><b>${t.n}</b><span>${t.msgs[t.msgs.length-1][1]}</span></div></button>`).join("");
+}
+function renderLog(){
+  const t=TH[cur];$("#chatName").textContent=t.n;const av=$("#chatAv");av.textContent=t.a;av.className="av "+t.c;
+  $("#log").innerHTML=t.msgs.map(m=>`<div class="m ${m[0]}"><p>${m[1]}</p>${m[3]?`<div class="att"><span class="ic" style="background:var(--sand);border-radius:8px;padding:6px 8px;font-size:11px">PDF</span>2027 partner price sheet</div>`:""}<small>${m[2]}</small></div>`).join("")+`<div class="typing" id="typing"><i></i><i></i><i></i></div>`;
+  $("#log").scrollTop=1e6;
+}
+function send(text){
+  if(!text.trim())return;
+  const t=TH[cur];t.msgs.push(["mine",text,"Just now"]);renderLog();renderThreads();
+  const ty=$("#typing");ty.classList.add("on");$("#log").scrollTop=1e6;
+  const r=REPLIES.find(x=>x[0].test(text))[1];
+  setTimeout(()=>{t.msgs.push(["them",r,"Just now"]);renderLog();renderThreads();},1600);
+}
+$("#compose").addEventListener("submit",e=>{e.preventDefault();send($("#msgIn").value);$("#msgIn").value="";});
+$("#quick").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")send(e.target.textContent);});
+$("#threads").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){cur=b.dataset.t;renderThreads();renderLog();}});
+$("#callBtn").addEventListener("click",()=>toast(`${TH[cur].n} will call you within 15 minutes.`));
+
+/* ---------------- Navigation ---------------- */
+function go(v){
+  $$(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("#side").classList.remove("on");window.scrollTo({top:0});
+  if(v==="savings")chart($("#bigChart"));
+  if(v==="messages"){const b=$("#nb-msg");if(b)b.remove();renderThreads();renderLog();}
+  animateBars();
+}
+$$(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+$("#menuBtn").addEventListener("click",()=>$("#side").classList.toggle("on"));
+$("#bell").addEventListener("click",()=>toast("2 new messages · 1 quote awaiting approval"));
+$("#payAll").addEventListener("click",()=>toast("Demo: payments are disabled"));
+
+document.addEventListener("click",e=>{
+  const pj=e.target.closest("[data-proj]");if(pj){openProj(pj.dataset.proj);return;}
+  if(e.target.closest(".dr-x")){closeDrawer();return;}
+  if(e.target.closest("[data-approve]")){approve();return;}
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();if(g.hasAttribute("data-close-drawer"))closeDrawer();go(g.dataset.go);return;}
+  const o=e.target.closest("[data-open]");if(o){$("#m-"+o.dataset.open).classList.add("on");return;}
+  if(e.target.closest("[data-close]")||e.target.classList.contains("modal")){$$(".modal").forEach(m=>m.classList.remove("on"));return;}
+  const t=e.target.closest("[data-toast]");if(t)toast(t.dataset.toast);
+});
+$$(".modal form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.closest(".modal").classList.remove("on");toast(f.dataset.done);f.reset();}));
+
+/* Search filter */
+$("#q").addEventListener("input",e=>{const q=e.target.value.toLowerCase();go("projects");$$("#projListAll .proj").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none");});
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800);}
+
+function boot(){renderProjects();renderSched();chart($("#miniChart"),true);savTable();invTable();specs();docs();countUp();renderThreads();renderLog();}
+</script>
+</body>
+</html>
