@@ -9,6 +9,7 @@
     src     base URL of the site to preview (default below)
     client  client name shown in the bar
     page    "site" (default) or "portal" — which page opens first
+    height  optional, e.g. 900 or 90vh (default: full screen height)
 */
 (function () {
   const BASE = "https://bedheadmarketing.github.io/lakeside-floors/";
@@ -22,7 +23,7 @@
   const WIDTHS = { desktop: "100%", tablet: "820px", mobile: "390px" };
 
   class LakesidePreview extends HTMLElement {
-    static get observedAttributes() { return ["src", "client", "page"]; }
+    static get observedAttributes() { return ["src", "client", "page", "height"]; }
     constructor() {
       super();
       this.attachShadow({ mode: "open" });
@@ -36,12 +37,13 @@
     url() { return this.base + (this.page === "portal" ? "portal.html" : "index.html"); }
 
     render() {
+      const h = this.getAttribute("height"); if (h) this.style.setProperty("--lp-h", /^\d+$/.test(h) ? h + "px" : h); else this.style.removeProperty("--lp-h");
       const client = this.getAttribute("client") || "Lakeside Floors To Go";
       this.shadowRoot.innerHTML = `
 <style>
-  :host{display:block;width:100%;height:100%;min-height:640px;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#121a1f}
+  :host{display:block;width:100%;height:var(--lp-h,100vh);height:var(--lp-h,100svh);min-height:640px;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#121a1f}
   *{box-sizing:border-box}
-  .shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:inherit;background:#e9e5de;border-radius:18px;overflow:hidden;border:1px solid rgba(18,26,31,.12)}
+  .shell{display:flex;flex-direction:column;width:100%;height:100%;background:#e9e5de;border-radius:18px;overflow:hidden;border:1px solid rgba(18,26,31,.12)}
   .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#121a1f;color:#fff}
   .dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
   .title{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
@@ -54,11 +56,11 @@
   .act{display:inline-flex;align-items:center;gap:6px;border:0;background:#d1222f;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none}
   .act.ghost{background:rgba(255,255,255,.08)}
   .act svg{width:15px;height:15px}
-  .stage{flex:1;display:flex;justify-content:center;align-items:stretch;padding:0;overflow:auto;background:#e9e5de;transition:padding .3s}
+  .stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:stretch;padding:0;overflow:hidden;background:#e9e5de;transition:padding .3s}
   .stage.framed{padding:18px}
-  .frame{width:100%;max-width:100%;height:100%;min-height:560px;background:#fff;transition:width .45s cubic-bezier(.2,.7,.1,1)}
+  .frame{display:flex;flex-direction:column;width:100%;max-width:100%;background:#fff;transition:width .45s cubic-bezier(.2,.7,.1,1)}
   .stage.framed .frame{border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);overflow:hidden;border:8px solid #121a1f}
-  iframe{display:block;width:100%;height:100%;border:0}
+  iframe{display:block;flex:1 1 auto;width:100%;min-height:0;border:0}
   .note{font-size:11px;color:#6b767c;text-align:center;padding:6px;background:#e9e5de}
   @media (max-width:760px){.seg.dev{display:none}.title span{display:none}.act span{display:none}}
 </style>
