@@ -1,6 +1,6 @@
 /*
   Because Marketing — client preview custom element for Wix
-  Tag name:   lakeside-preview
+  Tag name:   lakeside-preview (or leave Wix's default tag)
   Server URL: https://bedheadmarketing.github.io/lakeside-floors/preview-embed.js
 
   Shows the Lakeside Floors To Go concept site (and partner portal demo)
@@ -88,4 +88,6 @@
     }
   }
   if (!customElements.get("lakeside-preview")) customElements.define("lakeside-preview", LakesidePreview);
+  // Also answer to Wix's default tag, so it works even if Tag Name is left as the default
+  if (!customElements.get("wix-default-custom-element")) customElements.define("wix-default-custom-element", class extends LakesidePreview {});
 })();
