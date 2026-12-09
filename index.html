@@ -180,7 +180,10 @@ img.fail{opacity:0}
 .cart-btn.bump{animation:bump .5s var(--ease)}
 @keyframes bump{40%{transform:scale(1.18)}}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit}
-@media(max-width:1260px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav-cta .btn{display:none}}
+.p-login{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:inherit;text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;transition:background .25s}
+.p-login svg{width:16px;height:16px}
+.p-login:hover{background:rgba(127,127,127,.14)}
+@media(max-width:1260px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav-cta .btn,.nav-cta .p-login{display:none}}
 .mnav{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:80;padding:100px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease)}
 .mnav.open{transform:none}
 .mnav{overflow:auto}
@@ -208,6 +211,7 @@ img.fail{opacity:0}
       <span class="nav-ind" id="navInd"></span>
     </div>
     <div class="nav-cta">
+      <a class="p-login" href="portal.html" title="Partner portal for builders and commercial accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Partner login</a>
       <a class="btn btn-red" href="#estimate">Free in-home measure</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open your project cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
@@ -313,6 +317,10 @@ img.fail{opacity:0}
 .mduo h4{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 4px;line-height:1}
 .mduo p{font-size:13px;opacity:.85;margin:0;max-width:30ch}
 .mind{display:grid}
+.mportal{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;transition:background .3s}
+.mportal:hover{background:var(--lake)}
+.mportal b{font-size:15px}.mportal span{grid-column:1;font-size:12.5px;opacity:.75}
+.mportal i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:800;font-size:13px;color:var(--oak2)}
 .mind a{display:grid;grid-template-columns:30px 1fr 16px;gap:10px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14.5px;transition:padding .35s var(--ease),color .3s}
 .mind a span{font-family:var(--serif);color:var(--oak);font-size:16px}
 .mind a i{font-style:normal;opacity:0;transition:.3s;color:var(--oak)}
@@ -352,7 +360,7 @@ img.fail{opacity:0}
 </div>
 <div class="mnav" id="mnav" aria-hidden="true">
   <button class="close" id="mClose" aria-label="Close menu">✕</button>
-  <a href="#shop">Shop floors</a><div class="mtiles" id="mTiles"></div><a href="#services">Services</a><a href="#story">Our story</a><a href="#spaces">Commercial</a><a href="#industries">Industries</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#offers">Sale</a>
+  <a href="#shop">Shop floors</a><div class="mtiles" id="mTiles"></div><a href="#services">Services</a><a href="#story">Our story</a><a href="#spaces">Commercial</a><a href="#industries">Industries</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#offers">Sale</a><a href="portal.html">Partner login</a>
   <a class="btn btn-red" style="margin-top:24px;font-family:var(--sans);font-size:16px" href="tel:2813249032">Call (281) 324-9032</a>
 </div>
 
@@ -1757,7 +1765,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="f-top">
       <div><a class="logo" href="#top"><span class="logo-pill"><img src="img/logo-1x.png" alt="Lakeside Floors To Go" width="172" height="43"><span class="wm">Lakeside <b>Floors To Go</b></span></span></a><p style="margin-top:18px;max-width:34ch">Family-owned flooring, countertops and remodeling for Huffman, Kingwood and greater Houston.</p></div>
       <div><h5>Shop</h5><ul><li><a href="#shop">Carpet</a></li><li><a href="#shop">Hardwood</a></li><li><a href="#shop">Luxury vinyl</a></li><li><a href="#shop">Tile &amp; stone</a></li><li><a href="#shop">Laminate</a></li><li><a href="#shop">Area rugs</a></li></ul></div>
-      <div><h5>Why Lakeside</h5><ul><li><a href="#story">Our story</a></li><li><a href="#offers">Lifetime warranty</a></li><li><a href="#offers">60-day guarantee</a></li><li><a href="#estimate">Financing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>Why Lakeside</h5><ul><li><a href="#story">Our story</a></li><li><a href="#offers">Lifetime warranty</a></li><li><a href="#offers">60-day guarantee</a></li><li><a href="#estimate">Financing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li><li><a href="portal.html">Partner portal login</a></li></ul></div>
       <div><h5>Visit</h5><ul><li>12118 FM 1960 E<br>Huffman, TX 77336</li><li><a href="tel:2813249032">(281) 324-9032</a></li><li>Mon 10–4 · Tue–Fri 10–5<br>Sat by appointment</li></ul></div>
     </div>
     
@@ -1944,7 +1952,7 @@ const svc=`<section class="mp" id="mp-svc" data-k="svc"><div class="wrap mgrid m
 </div></section>`;
 const com=`<section class="mp" id="mp-com" data-k="com"><div class="wrap mgrid m-com">
  <div class="mduo st" style="--k:0"><a href="#spaces"><img src="img/split-residential.jpg" alt=""><h4>Residential</h4><p>Homes, remodels and new builds.</p></a><a href="#spaces"><img src="img/split-commercial.jpg" alt=""><h4>Commercial</h4><p>Offices, schools and public spaces built for traffic.</p></a></div>
- <div><p class="mh st" style="--k:1">Industries we serve</p><div class="mind">${INDUSTRIES.map((x,i)=>`<a class="st${i?'':' on'}" style="--k:${i+2}" href="#industries" data-ind="${i}"><span>${String(i+1).padStart(2,'0')}</span>${x.n}${arrow}</a>`).join('')}</div></div>
+ <div><p class="mh st" style="--k:1">Industries we serve</p><div class="mind">${INDUSTRIES.map((x,i)=>`<a class="st${i?'':' on'}" style="--k:${i+2}" href="#industries" data-ind="${i}"><span>${String(i+1).padStart(2,'0')}</span>${x.n}${arrow}</a>`).join('')}</div><a class="mportal st" style="--k:12" href="portal.html"><b>Partner portal</b><span>Builders &amp; commercial accounts: track projects, savings and messages</span><i>Log in →</i></a></div>
  <div class="mcirc st" style="--k:3" id="mCirc">${INDUSTRIES.map((x,i)=>`<img src="${x.img}" alt="${x.n}" class="${i?'':'on'}">`).join('')}<div class="lbl" id="mCircL">${INDUSTRIES[0].c.join(' · ')}</div></div>
 </div></section>`;
 const about=`<section class="mp" id="mp-about" data-k="about"><div class="wrap mgrid m-about">
